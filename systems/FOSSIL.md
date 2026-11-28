@@ -50,12 +50,9 @@ rm -rfI *
 
 ## .. "sibling" vendor drop (i.e. vendor uses Fossil)
 
-TODO
-<!-- using `git subtree` as example. Maybe Fossil does not have similar provision, the the "alien" drop might be the alternative -->
 ```
-TODO git subtree add / pull --prefix=$LOCAL_VENDOR_DIR $URL $VERSION
+import a bundle or a patch?
 ```
-
 
 ## .. "alien" vendor drop (vendor does not use Fossil)
 
