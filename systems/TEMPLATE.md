@@ -129,5 +129,5 @@ push vendor tag
 
 ## todo
 
-How to deal with vendors that were initially copy-pasted without using the VB pattern?
+How to deal with vendors that were initially copy-pasted without using the VB pattern
 

@@ -206,3 +206,5 @@ When modifying vendor code, stick to the vendor coding style/conventions. Rewrit
 	- https://www.andrlik.org/dispatches/all-in-on-uv/ -> https://astral.sh/ -> https://docs.astral.sh/uv/
 	- https://www.activestate.com/platform/supported-languages/python
 
+- https://blog.palantir.com/renaming-and-deep-directory-hierarchies-in-git-f8e96d5e39a9
+

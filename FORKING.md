@@ -4,8 +4,6 @@ You know what forking means. So why a separate page for this?
 
 Because my own "forks" apply the vendor branching pattern.
 
-### Forks:
-
 These are the current forks:
 
 ## 1. [GitHub](https://github.com/axd1967/vendor-branching) 
@@ -14,12 +12,14 @@ These are the current forks:
 
 ## 2. [GitLab](https://gitlab.com/axd/vendor-branching) 
 
-- this one imports the GitHub version as a vendor branch
-- and modifies it locally
+- **this is not a clone**
+- it imports the GitHub version as a vendor branch (using `git subtree`)
+- and modifies it locally. (compare [this](../README.md) to [that](https://gitlab.com/axd/vendor-branching/-/blob/master/vendor/vendor-branching/README.md).)
 
 ## 3. [ChiselApp](https://chiselapp.com/user/axd/repository/vendor-branching) 
 
-- imports the GitHub version as a zipfile`
+- imports the GitHub version **as a zipfile**
 
-What's up next? Make the circle complete by modifying things in repos 2 and 3, and contribute those modifications back to repo 1.
+What's up next? 
+- Make the circle complete by modifying things in repos 2 and 3, and contribute those modifications back to repo 1.
 
