@@ -1,8 +1,8 @@
 # Examples
 
-(Projects that came on the radar, in the order in which we became aware of them)
+(Projects that came on the radar, in the reverse order in which we became aware of them)
 
-Feel free to suggest more examples. I'm specially looking for GOOD examples.
+Feel free to suggest more examples. I'm especially looking for GOOD examples.
 
 ## good
 
@@ -24,11 +24,12 @@ Projects that identified the vb issue and chose to delegate vendoring to tools *
 
 These still copy-paste or clone etc but the artefacts are not stored in the repo.
 
-## bad
+## bad/copy-pasta
 
-Examples how not to deal with vendor artefacts.
 Note that these and following examples are likely "lost causes"... Because it is not easy to change a project once a direction has been chosen.
 
+- see also the [special cases](cases/README.md)
+- [extsrc/](https://fossil-scm.org/home/dir?ci=trunk&name=extsrc)
 - https://github.com/Stellarium/stellarium/discussions/1856
 
 ## ugly
