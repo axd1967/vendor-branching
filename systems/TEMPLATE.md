@@ -14,7 +14,8 @@
 	REPO=vendor-branching
 	VENDOR=axd1967/$REPO
 	URL=https://github.com/$VENDOR
-	VERSION=master # this should be an argument to the script
+
+	VERSION=master # this could be an argument to the script
 
 	LOCAL_VENDOR_DIR=vendor/$VENDOR
 	VENDOR_BRANCH=vendor/$VENDOR/source # to distinguish from /contrib branches
@@ -24,7 +25,7 @@
 	ZIPFILE=$VERSION.zip
 	ZIPFILE_URL=$URL/archive/refs/heads/$ZIPFILE
 `
-	and possibly
+	# and possibly
 	LOCAL_ROOT=(root of repo)
 
 -->
