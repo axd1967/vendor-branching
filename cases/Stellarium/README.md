@@ -113,9 +113,11 @@ A branch has been pushed [here](https://github.com/axd1967/stellarium/tree/PR-49
 - [SPICE](https://naif.jpl.nasa.gov/naif/)
 	- https://naif.jpl.nasa.gov/naif/toolkit.html
 	- https://naif.jpl.nasa.gov/pub/naif/ (!!)
-- contributed scripts, see https://stellarium.org/scripts.html. These are very likely to change over time... 
+- [contributed scripts](https://stellarium.org/scripts.html)
+	- These are very likely to change over time
+	- most of them don't mention where they can be found
 
-Some random googling shows that this problem exists in other projects too (e.g. Celestia):
+Some random googling shows that the VB problem exists in other projects too (e.g. Celestia):
 
 - star catalogs are being corrected after publication (even if they are unlikely to be updated from within Stellarium, so an update might be no more than a basic copy-paste...):
 	- [Gaia DR3](stars/hip_gaia3/) (see the [release notes](https://www.cosmos.esa.int/web/gaia-users/archive/release-notes), look for "VERSION 3.2.1 [2023-02-07]")
