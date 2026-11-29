@@ -165,10 +165,8 @@ See also
 	- https://github.com/git/git/blob/master/contrib/subtree/git-subtree.adoc
 	- https://david.rothlis.net/vendor-branch/
 	- https://www.atlassian.com/git/tutorials/git-subtree
-- https://github.com/git/git/blob/master/Documentation/technical/unit-tests.adoc
-- how to correctly vendor drop: https://github.com/git/git/blob/master/Documentation/git-rm.adoc#using-git-add--a
-
-see ``git help git-rm`` for details, search for "[vendor](https://github.com/git/git/blob/master/Documentation/git-rm.adoc#using-git-add--a)". *Do notice BTW that the concept is mentioned in Git*
+- https://github.com/git/git/blob/acba8bf9753134d9bde89f94369f775838a8c5fe/Documentation/technical/unit-tests.adoc?plain=1#L92-L94
+- how to correctly vendor drop: search for "vendor" at https://github.com/git/git/blob/master/Documentation/git-rm.adoc#using-git-add--a ; see also ``git help git-rm`` for details. *Do notice BTW that the concept is mentioned in Git*.
 - https://git-man-page-generator.lokaltog.net/
 
 ---
