@@ -85,6 +85,7 @@ See also
 ## TODO
 
 - https://github.com/csete/gpredict
+	- https://github.com/csete/gpredict/tree/master/src/sgpsdp refers to the - guess what - dead link http://leonardo.spidernet.net/Copernicus/22420
 - https://tracksat.space/
 - https://hawklogicsystems.com/tools/ground-track (explicit references to Vallado)
 - https://stltracker.github.io/
