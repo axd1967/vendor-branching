@@ -99,6 +99,8 @@ See also
 - https://pypi.org/search/?q=OMM&o=-created&c=Topic+%3A%3A+Scientific%2FEngineering+%3A%3A+Astronomy
 - https://pypi.org/search/?q=satellite&o=-created&c=Topic+%3A%3A+Scientific%2FEngineering+%3A%3A+Astronomy
 
+-  https://rhodesmill.org/skyfield/earth-satellites.html -> https://github.com/skyfielders/python-skyfield/
+
 - [Wikipedia](https://en.wikipedia.org/wiki/Simplified_perturbations_models) also mentions revisions of the models.
 
 ## Probably dead... 
