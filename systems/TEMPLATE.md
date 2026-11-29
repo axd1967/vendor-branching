@@ -9,16 +9,20 @@
 	2. replace XXX with your favourite VCS name: CVS, SVN, ... 
 	3. to include this in the vendor-branch project, use https://github.com/axd1967/vendor-branching as an example vendor drop
 
-	A VENDOR file or script could define following variables:
+	A VENDOR file should define at least following similar variables:
 `	
 	REPO=vendor-branching
 	VENDOR=axd1967/$REPO
 	URL=https://github.com/$VENDOR
 
-	VERSION=master # this could be an argument to the script
+	###############################################################
+	# a vendor drop script file might simplify life of fellow developers and could probably also use these:
+
+	# one of https://github.com/axd1967/vendor-branching/tags ...
+	VERSION=vb-gt/v/2
 
 	LOCAL_VENDOR_DIR=vendor/$VENDOR
-	VENDOR_BRANCH=vendor/$VENDOR/source # to distinguish from /contrib branches
+	VENDOR_BRANCH=vendor/$VENDOR/source # to distinguish from $VENDOR/contrib branches
 	TAG=vendor/$VENDOR/$VERSION
 
 	# use this if you plan an alien vendor drop
@@ -27,6 +31,12 @@
 `
 	# and possibly
 	LOCAL_ROOT=(root of repo)
+
+	###############################################################
+	# example vendor scripts can be found at:
+
+	# https://gitlab.com/axd/vendor-branching/-/blob/master/vendor/vendor-branching/VENDOR.sh?ref_type=heads
+	# https://chiselapp.com/user/axd/repository/vendor-branching/file?name=vendor/axd1967/vendor-branching/VENDOR.sh&ci=tip
 
 -->
 
