@@ -2,7 +2,7 @@
 
 ## fundamental VCS issue?
 
-I'm beginning to suspect that this is a fundamental pattern that should be know more widely.
+I'm beginning to suspect that this is a fundamental pattern that should be known more widely.
 
 See, for example,
 
