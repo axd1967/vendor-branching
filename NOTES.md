@@ -230,7 +230,7 @@ When modifying vendor code, stick to the vendor coding style/conventions. Rewrit
 
 ## To be evaluated:
 
-- an [interesting question](https://stackoverflow.com/questions/25375400/svn-vendor-branch-with-out-of-order-releases) to deal with: how to deal with major/minor vendor releases (eg the chronological sequence is v1 - v2 - v3 - and then v1.1 - v4 - v2.1 - ...). Probably to use "vendor sub branches"!
+- an [interesting question](https://stackoverflow.com/questions/25375400/svn-vendor-branch-with-out-of-order-releases) to deal with: how to deal with major/minor vendor or maintenance releases (eg the chronological sequence is v1 - v2 - v3 - and then v1.1 - v4 - v2.1 - ...). Probably to use "vendor sub branches"!
 
 - [git subtree merging](https://git-scm.com/book/en/v2/Git-Tools-Advanced-Merging.html#_subtree_merge) (which is not the same as the `git subtree` command), applies to vendors using Git only ("sibling vendors").
 - how to convert existing (modified or not) code to a vendor branch`
