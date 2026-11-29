@@ -25,7 +25,7 @@
 	VENDOR_BRANCH=vendor/$VENDOR/source # to distinguish from $VENDOR/contrib branches
 	TAG=vendor/$VENDOR/$VERSION
 
-	# use this if you plan an alien vendor drop
+	# use this if you plan an alien vendor drop (the "poor man's" approach)
 	ZIPFILE=$VERSION.zip
 	ZIPFILE_URL=$URL/archive/refs/heads/$ZIPFILE
 `
@@ -67,7 +67,7 @@ rm -rfI * # be careful...
 
 ## .. "sibling" vendor drop (i.e. vendor uses XXX)
 
-<!-- using `git subtree` as example. Maybe XXX does not have similar provision, the the "alien" drop might be the alternative -->
+<!-- using `git subtree` as example. Maybe XXX does not have similar provision, the "alien" drop might be the alternative -->
 ```
 git subtree add / pull --prefix=$LOCAL_VENDOR_DIR $URL $VERSION
 ```
