@@ -21,6 +21,7 @@ It should be made part of every VCS, even if several other VCS do mention it:
 	- according to [this nightly SVN book page](https://svnbook.red-bean.com/nightly/en/svn.advanced.vendorbr.html) 
 	- [svn copy](https://svnbook.red-bean.com/nightly/en/svn.ref.svn.c.copy.html) seems to offer support 
 	- and [this post](https://subversion.apache.org/blog/2013-06-28-foreign-repository-copies.html)
+	- there might be issues with remote svn props
 - Fossil mentions it vaguely in the [addremove command](https://fossil-scm.org/home/help/addremove)
 - Mercurial might have support for it:
 	- https://wiki.mercurial-scm.org/subrepos
