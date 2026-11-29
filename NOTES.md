@@ -14,6 +14,13 @@ It should be made part of every VCS, even if several other VCS do mention it:
 - CVS is the only VCS I'm aware of that explicitly deals with vendor branching via the [import](https://www.gnu.org/software/trans-coord/manual/cvs/html_node/import.html#import) command. (See also [Tracking sources](https://www.gnu.org/software/trans-coord/manual/cvs/html_node/Tracking-sources.html#Tracking-sources))
 - [`git subtree`](https://github.com/git/git/blob/master/contrib/subtree/git-subtree.adoc) is a first attempt in that direction
 - Git mentions it in the [git-rm](https://git-scm.com/docs/git-rm#_using_git_add_a) command
+- SVN has extensive docs on the pattern:
+	- the original (v1.7) page (see ["Vendor Branches - Chapter 4. Branching and Merging"](https://svnbook.red-bean.com/en/1.7/svn.advanced.vendorbr.html)) is almost a reference.
+	- the [version 1.8 page](https://svnbook.red-bean.com/en/1.8/svn.advanced.vendorbr.html#svn.advanced.vendorbr.foreign-repos) (DRAFT as of 2026-11-29)
+		- quote: *"Unfortunately, there is no single best way to manage vendor branches in Subversion."*. It looks like this is a fundamental issue for all VCS.
+	- according to [this nightly SVN book page](https://svnbook.red-bean.com/nightly/en/svn.advanced.vendorbr.html) 
+	- [svn copy](https://svnbook.red-bean.com/nightly/en/svn.ref.svn.c.copy.html) seems to offer support 
+	- and [this post](https://subversion.apache.org/blog/2013-06-28-foreign-repository-copies.html)
 - Fossil mentions it vaguely in the [addremove command](https://fossil-scm.org/home/help/addremove)
 - Mercurial might have support for it:
 	- https://wiki.mercurial-scm.org/subrepos

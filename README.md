@@ -117,7 +117,9 @@ Prior note: it is obvious that the problem is widespread, and it is unlikely tha
 The concept already exists:
 
 - in the venerable [CVS](https://www.gnu.org/software/trans-coord/manual/cvs/cvs.html), branch 1.1.1 is the branch that holds vendor code. The ["Cederqvist" PDF](https://www.gnu.org/software/trans-coord/manual/cvs/html_node/Tracking-sources.html) is delicious lecture.
-- And [SVN](https://subversion.apache.org/blog/) (under ["Vendor Branches - Chapter 4. Branching and Merging"](https://svnbook.red-bean.com/en/1.8/svn.advanced.vendorbr.html)) is almost a reference.
+- And [SVN](https://subversion.apache.org/blog/) 
+	- (under ["Vendor Branches - Chapter 4. Branching and Merging"](https://svnbook.red-bean.com/en/1.8/svn.advanced.vendorbr.html)) is almost a reference.
+	- see also https://svnbook.red-bean.com/nightly/en/svn.advanced.vendorbr.html
 - [FreeBSD](https://github.com/freebsd/freebsd-doc/blob/main/documentation/content/en/articles/committers-guide/_index.adoc#54-vendor-imports-with-git) also explains the Vendor Branch concept (BTW - it uses `git subtree`).
 
 Importing external artifacts requires a specific (and in this case a *simple* - believe me, it is not rocket science - as well as generic) and approach: the **Vendor Branch** approach. The proposed approach is KISS: *simple to apply to novice programmers*. By the way, the approach is valid in any VCS, such as SVN, Git, Mercurial, ClearCase, Fossil, TFS, CVS (where it already exists), you name it.
