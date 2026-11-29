@@ -82,13 +82,23 @@ Also, package managers are not always the easiest way to deal with vendors, some
 ### Examples
 <!-- more examples needed! -->
 
+- C
+	- CPM
 - Python
 	- `pip -e` is a great example of this. Modifying the vendor code [is less great](https://stackoverflow.com/questions/37668773/edit-package-installed-by-pip).
 	- https://pip.pypa.io/en/stable/development/vendoring-policy/
 	- https://pip.pypa.io/en/stable/cli/pip_wheel/
 	- https://www.andrlik.org/dispatches/all-in-on-uv/ -> https://astral.sh/ -> https://docs.astral.sh/uv/
 	- https://www.activestate.com/platform/supported-languages/python
-- CPM
+- PHP
+	- https://getcomposer.org/
+- Java
+	- http://maven.apache.org/
+	- http://ant.apache.org/ivy/
+	- http://www.jfrog.com/
+	- ...
+- .Net
+	- http://nuget.codeplex.com/
 
 And sometimes there will be no package manager provided with the artefact. Often, the artefacts will live in zip or PDF files or HTML pages...
 

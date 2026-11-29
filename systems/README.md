@@ -6,7 +6,7 @@ Recipes to implement vendor branching using various VCS.
 1. CVS? It's antiquated, but has the vendor branch pattern baked in
 1. SVN
 1. ClearCase?
-1. Mercurial?
+1. Mercurial? (see maybe https://wiki.mercurial-scm.org/subrepos ? but seems to work for sibling repos only and doesn't look very evolved)
 
 If you want to add your own VCS page, start off the [template](TEMPLATE.md) and issue a pull/merge request.
 

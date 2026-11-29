@@ -15,7 +15,11 @@ It should be made part of every VCS, even if several other VCS do mention it:
 - [`git subtree`](https://github.com/git/git/blob/master/contrib/subtree/git-subtree.adoc) is a first attempt in that direction
 - Git mentions it in the [git-rm](https://git-scm.com/docs/git-rm#_using_git_add_a) command
 - Fossil mentions it vaguely in the [addremove command](https://fossil-scm.org/home/help/addremove)
-- a Hg [post](https://lists.mercurial-scm.org/pipermail/mercurial/2012-August/096977.html)?
+- Mercurial might have support for it:
+	- https://wiki.mercurial-scm.org/subrepos
+	- https://wiki.mercurial-scm.org/ForestExtension
+	- https://mercurial.aragost.com/kick-start/en/subrepositories/
+	- a Hg [post](https://lists.mercurial-scm.org/pipermail/mercurial/2012-August/096977.html)?
 - a [post](https://acme.bradapp.net/clearcase/) related to ClearCase
 
 A VCS should provide support to import sibling as well as alien repository artifacts (entire directories as well as single files).
@@ -229,4 +233,4 @@ When modifying vendor code, stick to the vendor coding style/conventions. Rewrit
 - remember to check whether the license may or may not allow vendor branching
 
 - https://blog.palantir.com/renaming-and-deep-directory-hierarchies-in-git-f8e96d5e39a9
-
+- https://github.com/jmnavarrol/simplest-git-subrepos
