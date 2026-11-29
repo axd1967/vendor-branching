@@ -22,7 +22,8 @@ It should be made part of every VCS, even if several other VCS do mention it:
 	- [svn copy](https://svnbook.red-bean.com/nightly/en/svn.ref.svn.c.copy.html) seems to offer support 
 	- and [this post](https://subversion.apache.org/blog/2013-06-28-foreign-repository-copies.html)
 	- there might be issues with remote svn props
-	- https://svnbook.red-bean.com/nightly/en/svn.advanced.externals.html
+	- https://svnbook.red-bean.com/nightly/en/svn.advanced.externals.html: externals are only for "read-only" vendoring.
+	- TortoiseSVN might not be able to do svn foreign copy
 - Fossil mentions it vaguely in the [addremove command](https://fossil-scm.org/home/help/addremove)
 - Mercurial might have support for it:
 	- https://wiki.mercurial-scm.org/subrepos
@@ -228,6 +229,8 @@ This is a delicate step, as the "pristine copy" requirement is no longer fulfill
 When modifying vendor code, stick to the vendor coding style/conventions. Rewriting for readbility etc. will likely lead to massive conflicts at the next vendor drop.
 
 ## To be evaluated:
+
+- an [interesting question](https://stackoverflow.com/questions/25375400/svn-vendor-branch-with-out-of-order-releases) to deal with: how to deal with major/minor vendor releases (eg the chronological sequence is v1 - v2 - v3 - and then v1.1 - v4 - v2.1 - ...). Probably to use "vendor sub branches"!
 
 - [git subtree merging](https://git-scm.com/book/en/v2/Git-Tools-Advanced-Merging.html#_subtree_merge) (which is not the same as the `git subtree` command), applies to vendors using Git only ("sibling vendors").
 - how to convert existing (modified or not) code to a vendor branch`

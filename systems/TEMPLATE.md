@@ -97,6 +97,8 @@ switch <taskbranch>
 
 ## . merge vendor branch
 
+Note: this is the step where things could get hairy or even ugly, when the vendor does lot's of refactoring, renaming, etc.
+
 ```
 merge $VENDOR_BRANCH
 handle conflicts...
