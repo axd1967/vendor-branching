@@ -15,7 +15,8 @@ FIXME: image scaling...
 > Someday ImageMagick will finally break for good and we'll have a long period of scrambling as we try to reassemble civilization from the rubble. [explainxkcd](https://www.explainxkcd.com/wiki/index.php/2347:_Dependency)
 
 ## TL;DR?
-Just read the (very short) [Wikipedia article](https://en.wikipedia.org/wiki/Branching_\(version_control\)#Vendor_branching).
+Just read the (very short) [Wikipedia paragraph](https://en.wikipedia.org/wiki/Branching_\(version_control\)#Vendor_branching).
+Stioll here? Read another [Wikipedia paragraph](https://en.wikipedia.org/wiki/Software_rot#Forked_online_forum_example).
 
 # Fork it [here](FORKING.md)!
 
@@ -46,8 +47,9 @@ The external (source) version of such artifacts will often continue to evolve, b
 
 ## What can go wrong
 
+- https://en.wikipedia.org/wiki/Supply_chain_attack
 - https://github.com/tudat-team/tudat-resources/issues/11
-- the "npm left-pad incident" demonstrates what can go wrong when one doesn't vendor: 
+- the Kik case on npm ("left-pad incident") demonstrates what can go wrong when one doesn't vendor: 
 	- https://en.wikipedia.org/wiki/Npm_left-pad_incident
 	- https://www.theregister.com/2016/03/23/npm_left_pad_chaos/
 	- https://qz.com/646467/how-one-programmer-broke-the-internet-by-deleting-a-tiny-piece-of-code
@@ -69,15 +71,26 @@ More examples can be found [here](EXAMPLES.md).
 
 ## A solution: [package managers](https://en.wikipedia.org/wiki/Package_manager)
 
-Sometimes this can be solved by using package managers that automate the importing and updating of external "stuff" (typically code) and - important - allow to fine tune which version is to be imported.
-But package managers do not allow to modify the imported code out of the box *and* benefit from external updates. Also, package managers are not always the easiest way to deal with vendors, sometimes due to a lack of experience of contributing C++ developers. **Vendor branching is far easier to work with** than configuring package managers, as all the required knowledge resides in how to deal with branching. 
+Sometimes this can be solved by using package managers that automate the importing and updating of external "stuff" (typically code) and - important - allow to fine tune / pin which version is to be imported.
 
-Python's `pip -e` is a great example of this. Modifying the vendor code [is less great](https://stackoverflow.com/questions/37668773/edit-package-installed-by-pip).
-Artefacts that can be managed by package managers are not discussed here. An inconvenience of package managers might be that *local modifications* might be more difficult to manage. This is precisely what vendor branching has been designed for.
+But package managers do not allow to modify the imported code out of the box *and* benefit from external updates. 
+
+Also, package managers are not always the easiest way to deal with vendors, sometimes due to a lack of experience of contributing developers (that often are volunteers with diverse backgrounds and often come and go with drive-by contributions).
+
+**Vendor branching is far easier to work with** than configuring package managers, as all the required knowledge resides in how to deal with branching. 
+
+### Examples
+<!-- more examples needed! -->
+
+- Python
+	- `pip -e` is a great example of this. Modifying the vendor code [is less great](https://stackoverflow.com/questions/37668773/edit-package-installed-by-pip).
+	- https://pip.pypa.io/en/stable/development/vendoring-policy/
+	- https://pip.pypa.io/en/stable/cli/pip_wheel/
+	- https://www.andrlik.org/dispatches/all-in-on-uv/ -> https://astral.sh/ -> https://docs.astral.sh/uv/
+	- https://www.activestate.com/platform/supported-languages/python
+- CPM
 
 And sometimes there will be no package manager provided with the artefact. Often, the artefacts will live in zip or PDF files or HTML pages...
-
-Package managers do not allow to modify the imported code out of the box *and* benefit from external updates. Also, package managers are not always the easiest way to deal with vendors, sometimes due to a lack of experience of contributing developers that often are volunteers - that come and go.
 
 ## Another solution: patches
 
@@ -101,7 +114,7 @@ Importing external artifacts requires a specific (and in this case a *simple* - 
 
 Importing external artefacts in vendor branches will also provide insight in what changed in those artefacts, just by inspecting the "diff" between successive vendor versions. Normally such changes should also be announced by the vendor.
 
-Even if yoy think you will never change anything (which cannot be guaranteed), applying the VB pattern will promote the practice.
+Even if you think you will never change anything (which cannot be guaranteed), applying the VB pattern will promote the practice.
 
 This is in fact an important version control pattern.
 
@@ -147,7 +160,7 @@ Interestingly, one could also use the same concept when "subcontracting" your co
 
 - clone the vendor into a separate repository
 	- inconvenience is that each developer has to do a clone
-	- git submodules do this
+	- git submodules do this (but are limited to Git)
 - the monorepo approach
 	- https://danluu.com/monorepo/; 
 	- https://en.wikipedia.org/wiki/Monorepo
@@ -185,8 +198,6 @@ Interestingly, one could also use the same concept when "subcontracting" your co
 
 ## still TODO
 
-- https://en.wikipedia.org/wiki/Software_supply_chain
-- https://en.wikipedia.org/wiki/Supply_chain_attack
 - https://en.wikipedia.org/wiki/Dependency_hell
 - https://shearer.org/articles/not-forking/
 - https://lumosql.org/src/not-forking/

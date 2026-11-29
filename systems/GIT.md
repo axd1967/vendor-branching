@@ -15,7 +15,7 @@ git commit --allow-empty -m "create vendor XXX"
 - The vendor branch is initially unrelated to your own repository, therefore it must start as an orphan.
 - You need an empty commit.
 
-## .. vendor drop - vendor uses Git
+## .. "sibling" vendor drop (vendor exposes Git repo)
 
 ```
 git subtree add (when creating) / pull (when updating) --prefix=<path to vendor dir> <vendor URL> <vendor Git ref>
@@ -27,7 +27,7 @@ Note about `git subtree --squash`:
 - avoid it when you intend to contribute back to the vendor. *We all want that, right?* 
 - use it to reduce disk space
 
-## .. ALIEN vendor drop - vendor does not use Git
+## .. "alien" vendor drop (vendor does not expose Git repo)
 
 ```
 cd <vendor dir>
@@ -96,7 +96,7 @@ Submodules are a bit hairy to deal with; the concept feels heavy.
 To expand further.
 
 - https://stackoverflow.com/questions/31871888/what-goes-wrong-when-using-git-worktree-with-git-submodules
-- note that the Git SCM book also explains [submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules) as a solution: *"The issue with copying the code into your own project [without using submodules] is that any custom changes you make are difficult to merge when upstream changes become available."*.
+- note that the Git SCM book also explains [submodules](https://git-scm.com/book/en/v2/Git-Tools-Submodules) as a solution to the VB issue: *"The issue with copying the code into your own project [without using submodules] is that any custom changes you make are difficult to merge when upstream changes become available."*.
 - https://git-scm.com/docs/gitsubmodules
 - https://git-scm.com/docs/git-submodule
 - https://git-scm.com/docs/gitmodules
@@ -167,6 +167,8 @@ See also
 
 see ``git help git-rm`` for details, search for "[vendor](https://github.com/git/git/blob/master/Documentation/git-rm.adoc#using-git-add--a)". *Do notice BTW that the concept is mentioned in Git*
 - https://git-man-page-generator.lokaltog.net/
+
+---
 
 https://sfconservancy.org/GiveUpGitHub/
 https://giveupgithub.org/

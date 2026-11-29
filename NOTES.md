@@ -1,5 +1,25 @@
 # Notes
 
+## fundamental VCS issue?
+
+I'm beginning to suspect that this is a fundamental pattern that should be know more widely.
+
+See, for example,
+
+- https://stackoverflow.com/questions/769786/vendor-branches-in-git/
+- https://stackoverflow.com/questions/tagged/vendor-branch
+
+It should be made part of every VCS, even if several other VCS do mention it:
+
+- CVS is the only VCS I'm aware of that explicitly deals with vendor branching via the [import](https://www.gnu.org/software/trans-coord/manual/cvs/html_node/import.html#import) command. (See also [Tracking sources](https://www.gnu.org/software/trans-coord/manual/cvs/html_node/Tracking-sources.html#Tracking-sources))
+- [`git subtree`](https://github.com/git/git/blob/master/contrib/subtree/git-subtree.adoc) is a first attempt in that direction
+- Git mentions it in the [git-rm](https://git-scm.com/docs/git-rm#_using_git_add_a) command
+- Fossil mentions it vaguely in the [addremove command](https://fossil-scm.org/home/help/addremove)
+- a Hg [post](https://lists.mercurial-scm.org/pipermail/mercurial/2012-August/096977.html)?
+- a [post](https://acme.bradapp.net/clearcase/) related to ClearCase
+
+A VCS should provide support to import sibling as well as alien repository artifacts (entire directories as well as single files).
+
 ## vendor tag naming
 
 When working with vendor branches, you will need to choose a tag to define the vendor versions.
@@ -48,6 +68,12 @@ Suggested vendor contribution branch naming:
 - if possible, include checsum GPG key fingerprint
 - this file also plays an important role for AI agents. At the time of writing was not aware of the filename convention
 - it is possible that this file will have to describe local modifications in order to help with merge conflicts
+- the vendor file could include [SBOM](https://en.wikipedia.org/wiki/Software_supply_chain#Software_Bill_of_Materials) information:
+	- name and version
+	- supplier info
+	- **LICENSE** confirmation
+	- its dependencies
+	- known issues
 
 ## Binary data files
 
@@ -190,21 +216,17 @@ When modifying vendor code, stick to the vendor coding style/conventions. Rewrit
 
 ## To be evaluated:
 
+- [git subtree merging](https://git-scm.com/book/en/v2/Git-Tools-Advanced-Merging.html#_subtree_merge) (which is not the same as the `git subtree` command), applies to vendors using Git only ("sibling vendors").
 - how to convert existing (modified or not) code to a vendor branch`
 - a [rebasing vendor branch workflow](https://talesfromthearmchair.net/a-rebasing-vendor-branch-workflow-for.html)
 	- if you read this far, we need to grok that
 	- because rebasing might give issues.
 	- looks very similar to [FreeBSD 5.4.6. Rebasing your change against latest FreeBSD source tree](https://github.com/freebsd/freebsd-doc/blob/main/documentation/content/en/articles/committers-guide/_index.adoc#546-rebasing-your-change-against-latest-freebsd-source-tree)
 - how to deal with huge repos, 
-	-such as the migration of TLE format to spacedatastandards OMM (see [SGP4](cases/SGP4/README.md): their repo is too big for the average developer to ingest *as a vendor branch*.
+	- such as the migration of TLE format to spacedatastandards OMM (see [SGP4](cases/SGP4/README.md): their repo is too big for the average developer to ingest *as a vendor branch*.
 	- an interesting approach is to make a mirror of the vendor, apply local changes, and import the branch with the modified files "somehow" (not sure [CPM](https://github.com/cpm-cmake/CPM.cmake/discussions/720) is needed) in the local project.
+	- what about vendor projects that are very active
 - remember to check whether the license may or may not allow vendor branching
-
-- Python
-	- https://pip.pypa.io/en/stable/development/vendoring-policy/
-	- https://pip.pypa.io/en/stable/cli/pip_wheel/
-	- https://www.andrlik.org/dispatches/all-in-on-uv/ -> https://astral.sh/ -> https://docs.astral.sh/uv/
-	- https://www.activestate.com/platform/supported-languages/python
 
 - https://blog.palantir.com/renaming-and-deep-directory-hierarchies-in-git-f8e96d5e39a9
 

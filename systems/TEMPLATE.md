@@ -38,6 +38,9 @@
 	# https://gitlab.com/axd/vendor-branching/-/blob/master/vendor/vendor-branching/VENDOR.sh?ref_type=heads
 	# https://chiselapp.com/user/axd/repository/vendor-branching/file?name=vendor/axd1967/vendor-branching/VENDOR.sh&ci=tip
 
+	###############################################################
+	# if you want to go deeper, also include SBOM info (see [NOTES](NOTES.md))
+
 -->
 
 The following sequence is almost identical for creating as well as updating a vendor and could serve as a compact generic checklist too.
