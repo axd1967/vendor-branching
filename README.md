@@ -16,7 +16,7 @@ FIXME: image scaling...
 
 ## TL;DR?
 Just read the (very short) [Wikipedia paragraph](https://en.wikipedia.org/wiki/Branching_\(version_control\)#Vendor_branching).
-Stioll here? Read another [Wikipedia paragraph](https://en.wikipedia.org/wiki/Software_rot#Forked_online_forum_example).
+Still here? Read another [Wikipedia paragraph](https://en.wikipedia.org/wiki/Software_rot#Forked_online_forum_example).
 
 # Fork it [here](FORKING.md)!
 
