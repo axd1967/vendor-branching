@@ -34,6 +34,8 @@ It should be made part of every VCS, even if several other VCS do mention it:
 
 A VCS should provide support to import sibling as well as alien repository artifacts (entire directories as well as single files).
 
+This is not the same as the initial import/conversion procedures that various VCS offer.
+
 ## vendor tag naming
 
 When working with vendor branches, you will need to choose a tag to define the vendor versions.
