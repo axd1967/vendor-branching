@@ -31,7 +31,7 @@ GitHub forks should be safe as long as they keep merging...
 
 - https://github.com/CelesTrak/fundamentals-of-astrodynamics/network
 
-But they too have to be merged somehow in their own project, and that's where Vendor Branching kicks in.
+But they too have to be merged somehow in their own project, and that's where Vendor Branching kicks in. Unknowingly, users modifying their version *are actually using the VB approach* because their vendor branch is no more than the remote branch.
 
 ## Celestrak: the SGP4 reference
 
