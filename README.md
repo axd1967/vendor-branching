@@ -18,9 +18,15 @@ FIXME: image scaling...
 Just read the (very short) [Wikipedia paragraph](https://en.wikipedia.org/wiki/Branching_\(version_control\)#Vendor_branching).
 Still here? Read another [Wikipedia paragraph](https://en.wikipedia.org/wiki/Software_rot#Forked_online_forum_example).
 
+The problem is comparable to people realizing they need tables for their business. So they think ... "spreadsheets that's what i need!" And many years later some still don't understand they should have chosen the database path. The brave ones face the challenge to convert spreadsheets to databases. Many will never make the shift.
+
+---
+
 # Fork it [here](FORKING.md)!
 
 *You may use vendor branching to do that :-J*
+
+---
 
 ## Introduction
 
