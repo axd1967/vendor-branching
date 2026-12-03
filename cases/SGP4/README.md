@@ -11,33 +11,21 @@ The picture that appears is that many developers try to re-invent the warm water
 - https://github.com/DigitalArsenal/spacedatastandards.org/issues/5
 - https://github.com/DigitalArsenal/spacedatastandards.org/issues/3
 
-**As a result, new developers are overwhelmed by implementations that try to call themselve a reference.** Which one should we use? Shall we fork *that one*?
+There are too many SGP4 forks to list them all.
 
 Forks are flooding the Internet and each vendor tries to position them as *THE* source. They create a dependency that could be fatal once they disappear. (See the [KIK case](../../README.md).)
 
-Also, CCSDS is actually promoting copy-pasta: [this page](https://spacedatastandards.org/#/schemas/OMM) invites to *download* artefacts, while the better way would be to run a minimal/modified vendor drop from [CCSDS GitHub](https://github.com/DigitalArsenal/spacedatastandards.org).
+**But as a result (and because forking is nowadays so easy), new developers are overwhelmed by implementations that try to call themselve a reference.** Which one should we use? Shall we fork *that one*?
 
-Note: https://spacedatastandards.org is a GitHub pages site from https://github.com/DigitalArsenal/spacedatastandards.org
+Also, CCSDS is actually promoting copy-pasta: [this page](https://spacedatastandards.org/#/schemas/OMM) invites to *download* artefacts, while the better way would be to run a minimal/modified vendor drop from [CCSDS GitHub](https://github.com/DigitalArsenal/spacedatastandards.org).
 
 I'm beginning to understand why: the original code was [published](https://celestrak.org/publications/) in a format ([PDF](https://celestrak.org/NORAD/documentation/spacetrk.pdf)) (1988) that was the norm back then but is not easy to ingest in software, so many developers went their way with the paper. The [update](https://celestrak.org/publications/AIAA/2006-6753/) (2006) mentions this flurry of new versions. **Nowadays the "reference" [Vallado's](https://github.com/CelesTrak/fundamentals-of-astrodynamics/) can be ingested by more efficient means than just copy-pasting.**
 
 To avoid forking off so far that updates in Vallado's require manual labour, a suggested approach is to use [Vendor Branching](../../README.md). The hard part - should you accept the mission - is to rip out your own code and start over from Vallado's. BUT ... not by simply copy-pasting code.
 
-If you think of writing an SGP propagator, please consider the [VB approach](../../README.md).
+If you think of writing an SGP propagator, please consider the [VB approach](../../README.md) rather than just copy files and hack away at them.
 
-The approach is documented [here](vendor/README.md). It shows vendor drops from
-
-- Celestrak
-	- query definition
-- CCSDS OMM
-	- OMM documentation
-	- OMM format definition
-	- OMM parsers/decoders
-
-Both cases are nontrivial vendor drops even if they are exposed as Git repositories:
-
-- from Celestrak, the query format is vendor dropped from an HTML page.
-- from CCSDS, a partial alien vendor drop is performed because the entire repo is too large.
+The detailed vendor branch approach is documented [here](vendor/README.md).
 
 Maybe this approach will also encourage users to explore the later models (SGP8/SDP8).
 
@@ -61,40 +49,6 @@ At least for the small fish, I'd say. I cannot imagine [SPICE](https://naif.jpl.
 But even [this Celestrak publication](https://celestrak.org/publications/AIAA/2006-6753/AIAA-2006-6753.zip) is already a first invitation to go copy-pasting. BTW - it is unclear how it relates to the [GitHub version](https://github.com/CelesTrak/fundamentals-of-astrodynamics/tree/main/software). **It is different**, for sure; so maybe Celestrak's GitHub could be made the reference and outdated documents removed. In other words, when publishing code, use a VCS (Git is highly recommended...), not a file format. The various copies should be centralised somehow.
 
 Note that I'm not a scientist and have participated in one single academic paper only (as an associated developer), so I might not fully understand the "paper" community.
-
-## The Celestrak URI template
-
-Celestrak explains how to query its database at https://celestrak.org/NORAD/documentation/gp-data-formats.php under the heading "The Implementation".
-This is a valuable file that should be vendored as it documents the interface and can change. An example of this can be found in this repo under [SGP4 related vendors](cases/SGP4/vendor/README.md).
-
-## TLE/OMM decoders of SDS
-
-TLE data is a major data source for SGP4.
-
-SDS provide the schema as well as decoders for various formats that replace the legacy TLE format. Therefore, if possible, use the VB approach rather than bluntly copy-paste their artefacts.
-
-See also
-
-- https://celestrak.org/NORAD/documentation/gp-data-formats.php
-- https://github.com/DigitalArsenal/spacedatastandards.org
-- https://ccsds.org/publications/moims/
-- https://github.com/DigitalArsenal/spacedatastandards.org/issues/33
-
-- upcoming SDS's [OMM schema](https://spacedatastandards.org/#/schemas/OMM)
-	- https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/src/
-	- https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/dist/OMM
-	- OTOH SDS will not go away soon... so maybe no immediate need for panic. But a vendor drop can also highlight *changes* that might have impact elsewhere in your project
-	- what works for now: 
-		- 62M: `git clone --no-checkout --verbose --shallow-submodules --single-branch --filter=blob:none -o da/sds/gh https://github.com/DigitalArsenal/spacedatastandards.org`
-		- but inflates to 2.3G (without .gitmodules)
-		- `git clone -o da/sds/gh-wiki https://github.com/DigitalArsenal/spacedatastandards.org.wiki.git wiki`
-	- more links...
-		- WASM: https://webassembly.github.io/spec/core/index.html
-		- https://github.com/WebAssembly/wasi-sdk
-		- https://webassembly.fr/en/
-		- https://doc.qt.io/qt-6/wasm.html
-		- https://algodaily.com/lessons/compiling-c-to-wasm-14b05d27
-		- https://github.com/google/flatbuffers, https://flatbuffers.dev/
 
 ## Issues raised in other projects
 

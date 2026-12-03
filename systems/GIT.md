@@ -2,9 +2,6 @@
 
 The following sequence is almost identical for creating as well as updating a vendor.
 
-```
-```
-
 ## . switch to vendor branch
 
 ```

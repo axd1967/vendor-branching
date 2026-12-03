@@ -77,7 +77,7 @@ git subtree add / pull --prefix=$LOCAL_VENDOR_DIR $URL $VERSION
 ```
 wget $ZIPFILE_URL
 unzip $ZIPFILE
-etc
+#etc
 ```
 
 Rename the directory if it contains version names!
