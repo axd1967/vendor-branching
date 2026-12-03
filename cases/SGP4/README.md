@@ -45,6 +45,11 @@ But even [this Celestrak publication](https://celestrak.org/publications/AIAA/20
 
 Note that I'm not a scientist and have participated in one single academic paper only (as an associated developer), so I might not fully understand the "paper" community.
 
+## The Celstrak URI template
+
+Celestrak explains how to query its database at https://celestrak.org/NORAD/documentation/gp-data-formats.php under the heading "The Implementation".
+This is a valuable file that should be vendored as it documents the interface and can change. An example of this can be found in this repo under [SGP4 related vendors](cases/SGP4/vendor/README.md).
+
 ## TLE/OMM decoders of SDS
 
 TLE data is a major data source for SGP4.

@@ -2,6 +2,9 @@
 
 The following sequence is almost identical for creating as well as updating a vendor.
 
+```
+```
+
 ## . switch to vendor branch
 
 ```
@@ -54,6 +57,8 @@ git switch taskbranch
 ```
 
 ## . merge vendor branch
+
+This is where merging can become ugly.
 
 ```
 git merge --allow-unrelated-histories --no-ff <vendor tag>
