@@ -74,7 +74,7 @@ First, there are cases that I'm personally interested in, and are discussed sepa
 *Don't take it personally: the issue is widespread and totally forgiveable, as the pattern is seldom taken into consideration when a solution is needed for this typical problem.*
 
 1. copy-paste issues in [Stellarium](cases/Stellarium/README.md) started the whole "vendor branching" project after [an interesting discussion](https://github.com/Stellarium/stellarium/discussions/1856)
-1. the [SGP4 copy-pasting](cases/SGP4/README.md) is a specific example inside Stellarium. I never thought it would become such an expanding oil spill
+1. the [SGP4 copy-pasting](cases/SGP4/README.md) is a specific example inside Stellarium but is actually a gigantic oil spill.
 1. a [subdirectory of the C47 project](https://gitlab.com/rpncalculators/c43/-/tree/master/tools/rejig) drew my attention: it imports and then patches the vendor [rejig](https://tangentsoft.com/rejig/dir?ci=tip)
 
 More examples can be found [here](EXAMPLES.md).

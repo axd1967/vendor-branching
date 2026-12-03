@@ -12,7 +12,6 @@ echo $VERSION
 
 REPO=vendor-branching
 VENDOR=Celestrak/$REPO
-URL=https://github.com/$VENDOR
 URL=https://celestrak.org/NORAD/documentation/gp-data-formats.php
 
 TAG=vendor/$VENDOR/$VERSION
