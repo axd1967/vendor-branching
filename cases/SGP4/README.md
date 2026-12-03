@@ -13,6 +13,10 @@ The picture that appears is that many developers try to re-invent the warm water
 
 **As a result, new developers are overwhelmed by implementations that try to call themselve a reference.** Which one should we use? Shall we fork *that one*?
 
+Also, CCSDS is actually promoting copy-pasta: [this page](https://spacedatastandards.org/#/schemas/OMM) invites to *download* artefacts, while the better way would be to run a minimal/modified vendor drop from [CCSDS GitHub](https://github.com/DigitalArsenal/spacedatastandards.org).
+
+Note: https://spacedatastandards.org is a GitHub pages site from https://github.com/DigitalArsenal/spacedatastandards.org
+
 Forks are flooding the Internet and each vendor tries to position them as *THE* source. They create a dependency that could be fatal once they disappear. (See the [KIK case](../../README.md).)
 
 I'm beginning to understand why: the original code was [published](https://celestrak.org/publications/) in a format ([PDF](https://celestrak.org/NORAD/documentation/spacetrk.pdf)) (1988) that was the norm back then but is not easy to ingest in software, so many developers went their way with the paper. The [update](https://celestrak.org/publications/AIAA/2006-6753/) (2006) mentions this flurry of new versions. **Nowadays the "reference" [Vallado's](https://github.com/CelesTrak/fundamentals-of-astrodynamics/) can be ingested by more efficient means than just copy-pasting.**
@@ -59,7 +63,8 @@ See also
 	- https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/dist/OMM
 	- OTOH SDS will not go away soon... so maybe no immediate need for panic. But a vendor drop can also highlight *changes* that might have impact elsewhere in your project
 	- what works for now: 
-		-`git clone --no-checkout --verbose --shallow-submodules --single-branch --filter=blob:none -o da/sds/gh https://github.com/DigitalArsenal/spacedatastandards.org`
+		- 62M: `git clone --no-checkout --verbose --shallow-submodules --single-branch --filter=blob:none -o da/sds/gh https://github.com/DigitalArsenal/spacedatastandards.org`
+		- but inflates to 2.3G (without .gitmodules)
 		- `git clone -o da/sds/gh-wiki https://github.com/DigitalArsenal/spacedatastandards.org.wiki.git wiki`
 	- more links...
 		- WASM: https://webassembly.github.io/spec/core/index.html
