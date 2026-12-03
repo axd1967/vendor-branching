@@ -30,7 +30,7 @@ It should be made part of every VCS, even if several other VCS do mention it:
 	- https://wiki.mercurial-scm.org/ForestExtension
 	- https://mercurial.aragost.com/kick-start/en/subrepositories/
 	- a Hg [post](https://lists.mercurial-scm.org/pipermail/mercurial/2012-August/096977.html)?
-- a [post](https://acme.bradapp.net/clearcase/) related to ClearCase
+- a [post](https://acme.bradapp.net/clearcase/) related to ClearCase. Search for "Vendor".
 
 A VCS should provide support to import sibling as well as alien repository artifacts (entire directories as well as single files).
 
@@ -54,6 +54,9 @@ git tag <your project>/v/<SEMVER...> <branch>
 
 This will separate your tags from imported tags. In fact you should always use a separate group for your project tags, in case someone else imports your tags.
 
+In at least one VCS client (Sourcetree), the slashes are use to build a nice tree.
+Also, I'm not sure future implementations of Git will off that same nice tree that you can find under `.git/refs/heads, .git/refs/remotes, ...` (look in `.git/packed-refs` for the tag hierarchy).
+
 ## vendor branch naming
 
 Suggested vendor branch naming: 
@@ -66,6 +69,8 @@ The `/source` suffix allows to also add conttributions branches (see next paragr
 If there are chances that your branches end up in other repos, consider prefixing with your project name (see tags above).
 
 A similar approach *could* be used for the vendor directory, but is not essential.
+
+As similar naming schema is recommended when you import several remotes.
 
 ## vendor contributions
 

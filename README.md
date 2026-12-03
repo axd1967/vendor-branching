@@ -14,10 +14,10 @@ FIXME: image scaling...
 ![image](images/xkcd/dependency_2x.png)
 > Someday ImageMagick will finally break for good and we'll have a long period of scrambling as we try to reassemble civilization from the rubble. [explainxkcd](https://www.explainxkcd.com/wiki/index.php/2347:_Dependency)
 
-Please go to https://axd1967.github.io/vendor-branching/ to enjoy a better read of this repo.
+Please go to https://axd1967.github.io/vendor-branching/ to enjoy a better read of this repo. 
 
 ## TL;DR?
-Just read the (very short) [Wikipedia paragraph](https://en.wikipedia.org/wiki/Branching_\(version_control\)#Vendor_branching).
+Just read [this very short Wikipedia paragraph](https://en.wikipedia.org/wiki/Branching_\(version_control\)#Vendor_branching).
 Still here? Read another [Wikipedia paragraph](https://en.wikipedia.org/wiki/Software_rot#Forked_online_forum_example).
 
 The problem is comparable to people realizing they need tables for their business. So they think ... "spreadsheets that's what i need!" And many years later some still don't understand they should have chosen the database path. The brave ones face the challenge to convert spreadsheets to databases. Many will never make the shift.
