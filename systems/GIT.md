@@ -72,6 +72,10 @@ edit VENDOR.md
 
 Remember to mention at the very least the vendor URL 
 
+Often, a script will better suit the future developer that will have to perform a new vendor drop.
+You can find an actual Git example in the GitLab fork on [this page](https://gitlab.com/axd/vendor-branching/-/blob/master/vendor/vendor-branching/VENDOR.sh).
+
+
 ## . tweak vendor code
 
 ```
