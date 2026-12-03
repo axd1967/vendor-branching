@@ -31,6 +31,8 @@ With thanks
 
 NOTE: Fossil recommends to create the branch at commit time
 
+See also the [Fossil fork](https://chiselapp.com/user/axd/repository/vendor-branching)!
+
 ## . switch to vendor branch
 
 ```

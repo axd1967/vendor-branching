@@ -1,6 +1,6 @@
 Recipes to implement vendor branching using various VCS.
 
-1. [AI](cases/AI/README.md) (busy)
+1. [AI](../cases/AI/README.md) (busy)
 1. [Git](GIT.md)
 1. [Fossil](FOSSIL.md) (almost finished)
 1. CVS? It's antiquated, but has the vendor branch pattern baked in
