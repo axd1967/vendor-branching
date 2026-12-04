@@ -13,8 +13,9 @@ Projects that use the Vendor Branching approach.
 ## "tooled"
 
 Projects that identified the vb issue and chose to delegate vendoring to tools *(other than package managers)*.
+
 - Projects using https://github.com/thejoshwolfe/git-vendor
-- Not-forking
+- Not-forking?
 	- https://shearer.org/articles/not-forking/
 	- https://codeberg.org/Not-forking/not-forking
 	- https://lumosql.org/src/not-forking/doc/trunk/README.md
