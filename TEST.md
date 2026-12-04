@@ -1,4 +1,4 @@
-# Do your collegues know the concept?
+# Do your colleagues know the concept?
 
 The test is small and should not take much time.
 The idea is to find out how well the concept is known.
@@ -19,6 +19,8 @@ The colleague should be able to explain that
 1. a branch is used to track the evolving external content
 2. a merge to main branch allows to combine own as well as remote content.
 3. the main branch allows to track own modifications
+
+The way the vendor drop is done is not relevant (even if it is not always trivial). 
 
 git submodules and git subtree could also be accepted as answers, but the concept should be understood. 
 
