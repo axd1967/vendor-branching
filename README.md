@@ -17,16 +17,16 @@ FIXME: image scaling...
 Please go to https://axd1967.github.io/vendor-branching/ to enjoy a better read of this repo. 
 
 ## TL;DR?
-Just read [this very short Wikipedia paragraph](https://en.wikipedia.org/wiki/Branching_\(version_control\)#Vendor_branching).
-Still here? Read another [Wikipedia paragraph](https://en.wikipedia.org/wiki/Software_rot#Forked_online_forum_example).
+Just read [this very short Wikipedia paragraph](https://en.wikipedia.org/wiki/Branching_\(version_control\)#Vendor_branching) that explains the concept.
+Still here? Read another [Wikipedia paragraph](https://en.wikipedia.org/wiki/Software_rot#Forked_online_forum_example) to find out why it is an important pattern.
 
 The problem is comparable to people realizing they need tables for their business. So they think ... "spreadsheets that's what i need!" And many years later some still don't understand they should have chosen the database path. The brave ones face the challenge to convert spreadsheets to databases. Many will never make the shift.
 
 This project is still WIP and expanding...
 
-# Do your colleagues know the concept?
+## Do your colleagues know the concept?
 
-Please read [TEST.md](TEST.md) to find out.
+Please read [this page](TEST.md) to find out.
 
 ---
 

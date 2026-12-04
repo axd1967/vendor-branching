@@ -13,4 +13,4 @@ Submit following situation.
 
 Now the question is: you want to incorporate these changes too, how do you do that?
 
-There is an anonyumous survey that you can fill in with the results: 
+Please consider filling in the anonymous [survey](https://docs.google.com/forms/d/e/1FAIpQLSd-cXMhKDxawUUUaBUl9JRiNM1swf-GBgToE8HjgAZC3ZnjCQ/viewform?usp=dialog)!
