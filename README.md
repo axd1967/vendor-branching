@@ -24,6 +24,10 @@ The problem is comparable to people realizing they need tables for their busines
 
 This project is still WIP and expanding...
 
+# Do your colleagues know the concept?
+
+Please read [TEST.md](TEST.md) to find out.
+
 ---
 
 # Fork it [here](FORKING.md)!
