@@ -14,4 +14,12 @@ Submit following situation.
 
 Now the question is: *you want to incorporate your colleague's new content while retaining your own corrections. How would you approach this?*
 
+The colleague should be able to explain that
+
+1. a branch is used to track the evolving external content
+2. a merge to main branch allows to combine own as well as remote content.
+3. the main branch allows to track own modifications
+
+git submodules and git subtree could also be accepted as answers, but the concept should be understood. 
+
 Please consider filling in the anonymous [survey](https://docs.google.com/forms/d/e/1FAIpQLSd-cXMhKDxawUUUaBUl9JRiNM1swf-GBgToE8HjgAZC3ZnjCQ/viewform?usp=dialog)!
