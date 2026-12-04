@@ -59,7 +59,7 @@ import a bundle or a patch?
 ## .. "alien" vendor drop (vendor does not use Fossil)
 
 ```
-wget $ZIPFILE
+wget $ZIPFILE_URL
 unzip $ZIPFILE
 etc
 

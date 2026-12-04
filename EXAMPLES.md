@@ -29,9 +29,10 @@ These still copy-paste or clone etc but the artefacts are not stored in the repo
 
 Note that these and following examples are likely "lost causes"... Because it is not easy to change a project once a direction has been chosen.
 
+- Neobot ;-)
 - see also the [special cases](cases/README.md)
+	- https://github.com/Stellarium/stellarium/discussions/1856
 - [extsrc/](https://fossil-scm.org/home/dir?ci=trunk&name=extsrc)
-- https://github.com/Stellarium/stellarium/discussions/1856
 
 ## ugly
 
