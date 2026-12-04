@@ -22,6 +22,7 @@ These are the current forks:
 - treats the GitHub version as an "alien VCS"
 - and therefore imports it **as a zipfile**
 - and also adds some modifications
+- unfortunately, I'm still struggling with Fossil, so not much will change there
 
 What's up next? 
 - Make the circle complete by modifying things in repos 2 and 3, and contribute those modifications back to repo 1.
