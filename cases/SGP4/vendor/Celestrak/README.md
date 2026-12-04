@@ -1,6 +1,9 @@
 # Celestrak as vendor
 
-Celestrak provides an API-like access that is needed by developers.
+Celestrak provides following:
+
+- the SGP4 routines (TODO)
+- an API-like access that is needed by developers wishing to get TLE data
  
 ## The Celestrak URI template
 
