@@ -22,6 +22,6 @@ The colleague should be able to explain that
 
 The way the vendor drop is done is not relevant (even if it is not always trivial). 
 
-git submodules and git subtree could also be accepted as answers, but the concept should be understood. 
+git submodules and git subtree could also be accepted as answers, but the concept should be understood. Ask what if subtree or submodules are not available.
 
 Please consider filling in the anonymous [survey](https://docs.google.com/forms/d/e/1FAIpQLSd-cXMhKDxawUUUaBUl9JRiNM1swf-GBgToE8HjgAZC3ZnjCQ/viewform?usp=dialog)!
