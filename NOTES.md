@@ -133,18 +133,12 @@ Remember to also include the documentation:
 - http://tdc-www.harvard.edu/catalogs/iras.header.html
 - http://tdc-www.harvard.edu/catalogs/iras.entry.html
 
-*This needs to be further worked out: how to ingest HTML? As txt? Full HTML can often be ok?*
+*This needs to be further worked out: how to ingest HTML? As txt? Full HTML can often be ok? html2text?*
 
 Other example: XML schema
 Sometimes a format is accompanied by a metadata section describing the format of the data. This metadata is an important artefact to commit to an vendor branch. *Changes to the schema will be readily identified as diffs in the vendor branch. That's why such files must be ingested too.*
 
 Sometimes, conversion routines need to be written or updated so that external data fits the project; maybe the data oitself is not needed, but only the generated data? These routines do not belong in the vendor branch, but in your project. 
-
-### How to deal with binaries when supplying patches
-
-If your patch adds/changes binary files, then supply those separately.
-
-TO CONFIRM: edit the patch file, remove the references to binaries(?), and mention this to the vendor.
 
 ## participating in the vendor project
 
@@ -212,7 +206,7 @@ Sometimes, artefacts are not available as ready to ingest source code. E.g. a pa
 
 Such artefacts cannot magically be turned into source code.
 
-The idea is to store the *original* artefact (PDF, binary file, ...) in a separate folder in the vendor directory, then painfully (yes...) extract the code into another separate folder. (And/or maybe ask the author to provide a git repo, a file, archive, ...)
+The idea is to store the *original* artefact (PDF, binary file, ...) in a separate folder (eg 'raw/') in the vendor directory, then painfully (yes...) extract the code into another separate folder. (And/or maybe ask the author to provide a git repo, a file, archive, ...)
 
 If there is no tarball to explode, do not empty the vendor directory, but *manually* update what changed. Often this can be accomplished via scripts. (??)
 

@@ -178,7 +178,8 @@ Interestingly, one could also use the same concept when "subcontracting" your co
 ## Other options, to discuss
 
 - clone the vendor into a separate repository
-	- inconvenience is that each developer has to do a clone
+	- and import that as a submodule
+	- inconvenience is that each developer has to do a clone or deal with subodules
 - the monorepo approach
 	- https://danluu.com/monorepo/; 
 	- https://en.wikipedia.org/wiki/Monorepo
