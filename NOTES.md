@@ -36,6 +36,7 @@ It should be made part of every VCS, even if several other VCS do mention it:
 		- but this is restricted to Git vendor repos
 		- nevertheless, this can be used to import alien vendor drops
 		- submodules feel hairy to use; RTFM is essential...
+  - in fact, I still can't find projects that are happy using submodules. Problems and limitations keep popping up.
 	- the concept is mentioned in the [git-rm](https://git-scm.com/docs/git-rm#_using_git_add_a) command
 	- [`git subtree`](https://github.com/git/git/blob/master/contrib/subtree/git-subtree.adoc) is a first attempt in that direction
 - SVN has extensive docs on the pattern:
