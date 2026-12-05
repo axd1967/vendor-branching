@@ -159,7 +159,7 @@ See also
 - https://github.com/thejoshwolfe/git-vendor
 	- a script to automate vendor branching
 	- an interesting and extensive discussion of alternatives: makes a comparison with 
-		- submodule, 
+		- submodules, 
 		- subtree, 
 		- [brettlangdon's git-vendor](https://github.com/brettlangdon/git-vendor) (dead?)
 	- can the `subdir` option deal with large vendors?

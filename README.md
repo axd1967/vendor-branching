@@ -176,7 +176,6 @@ Interestingly, one could also use the same concept when "subcontracting" your co
 
 - clone the vendor into a separate repository
 	- inconvenience is that each developer has to do a clone
-	- git submodules do this (but are limited to Git)
 - the monorepo approach
 	- https://danluu.com/monorepo/; 
 	- https://en.wikipedia.org/wiki/Monorepo
