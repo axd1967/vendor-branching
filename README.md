@@ -1,10 +1,10 @@
 # Vendor branching : importing external artifacts without copy-pasta
 
+Repo: https://github.com/axd1967/vendor-branching
+
 Webpage: https://axd1967.github.io/vendor-branching/
 
 Author: [alex](https://axd1967.github.io/)
-
-Repo: https://github.com/axd1967/vendor-branching
 
 ![image](images/xkcd/dependency_2x.png)
 > Someday ImageMagick will finally break for good and we'll have a long period of scrambling as we try to reassemble civilization from the rubble. [explainxkcd](https://www.explainxkcd.com/wiki/index.php/2347:_Dependency)
