@@ -1,5 +1,22 @@
 # Notes
 
+## Notes for vendors
+
+Vendors often have no idea how to publish artefacts so that they can easily be vendor dropped.
+
+Artefacts should be exposed as
+
+- repositories (any VCS should be fine)
+- otherwise, text files (example: https://ssd.jpl.nasa.gov/ftp/eph/planets/other_readers.txt )
+
+Rather than
+
+- PDF containing source code
+- HTML pages
+- tarballs
+
+## Notes for vendor dropping
+
 These notes apply to all VCS, even if Git is used frequently. (FIXME)
 
 ## fundamental VCS issue?
@@ -87,13 +104,14 @@ Suggested vendor contribution branch naming:
 
 ## about the VENDOR file
 
-- Add and commit a ``VENDOR.md`` file to the merged vendor directory that contains relevant **metadata**
+- Add and commit a ``VENDOR.md`` file to the merged vendor directory (NOT the original vendor directory) that contains relevant **metadata**
 	- consider including the keyword "VENDOR" somewhere so that it can also be grepped if needed
 	- add instructions to help finding back the source
 	- Make sure to include any PDF or comparable document that documents the vendor artefact but was not included by the vendor, as well as where that PDF, data file, ... can be found
-- provide an example CLI command (**especially when using `git subtree`!**) that can easily be pasted in a terminal to update the vendor.
+- provide example CLI commands (**especially when using `git subtree`!**) that can easily be pasted in a terminal to update the vendor.
 - **in fact, consider turning the VENDOR file into a script so that users can run vendor drops rather than having to type in commands**
-- if possible, include checsum GPG key fingerprint
+- sometimes the script will be too difficult to write. Start with simple instructions.
+- if possible, include checksum GPG key fingerprint
 - this file also plays an important role for AI agents. At the time of writing was not aware of the filename convention
 - it is possible that this file will have to describe local modifications in order to help with merge conflicts
 - the vendor file could include [SBOM](https://en.wikipedia.org/wiki/Software_supply_chain#Software_Bill_of_Materials) information:

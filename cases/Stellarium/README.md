@@ -18,7 +18,7 @@ A solution to this problem is called [Vendor Branching](../../README.md).
 Often this will be easier than CPM. For example, read the root [MAINTAINER_BUSINESS.md](https://github.com/Stellarium/stellarium/tree/master/MAINTAINER_BUSINESS.md); notice that the proposed approach becomes complicated when changes need to be made.
 
 ## artefacts that have been copy-pasted into Stellarium
-Please note: this was a common, if not standard approach by most contributors. 
+Please note: this was (and tends to still be) a common, if not standard approach by most contributors. 
 
 Notice how it is not always obvious to trace back original files. In the case of ephemeride routines, these reside in "ancient", core Stellarium files, it is extremely likely that they were copied (and *maybe* recent changes have been manually  and painfully incorporated in Stellarium). One aspect of the recommended vendor branch procedure details how to include such *meta information* so as to help find back the (original, root) source at all times.
 
@@ -29,7 +29,8 @@ All URLs below link to the `master` version, which - ideally - may have dealt wi
 Here are several existing artifacts that (still) get copy-pasted in Stellarium:
 
 - https://github.com/Stellarium/stellarium-data/ , examples:
-	- geonames data ([external changes](https://www.geonames.org/recent-changes.html)), stored in [Stellarium data repository](https://github.com/Stellarium/stellarium-data/tags)
+	- geonames data [Stellarium data repository](https://github.com/Stellarium/stellarium-data/tags)
+		- copy pasta from https://www.geonames.org/recent-changes.html
 - several places:
 	- a dependency to an external repo: https://github.com/axd1967/stellarium/commit/5f334842ec6205f2cc9d33dfbf6f3c5345c66b92
 	- https://github.com/Stellarium/stellarium/commit/7e2d7a952579cb88e214fd5bc275b5cc457dd94e
@@ -46,22 +47,29 @@ Here are several existing artifacts that (still) get copy-pasted in Stellarium:
 - the [JSON parser](https://github.com/Stellarium/stellarium/blob/74b6264d6541f261840a771820262b884a905249/src/core/StelJsonParser.hpp#L28)
 - [quasar data](https://github.com/Stellarium/stellarium/tree/master/plugins/Quasars/util/quasars.tsv)
 - Almagest data (minor fixes, of course - this is essentially frozen data)
-- HTC algorithms (Helene, Telesto, and Calypso (Lagrangian satellites of Dione) - taken from [IMCCE](ftp://ftp.imcce.fr/pub/ephem/satel/htc20/htc20.f) ? )
+- HTC algorithms (Helene, Telesto, and Calypso (Lagrangian satellites of Dione) 
+	- taken from [IMCCE](ftp://ftp.imcce.fr/pub/ephem/satel/htc20/htc20.f) ? )
 - The SPG4 routines
 	- please see also the [SGP4 case](../../SGP4/README.md)
 	- the [gsatellite directory](https://github.com/Stellarium/stellarium/tree/master/plugins/Satellites/src/gsatellite) seems to contain a lot of external code that has been modified locally.
 	- used in the [satellite plugin](https://github.com/Stellarium/stellarium/blob/e75b00e6c249747c198fe0e2badd77a4adab9415/plugins/Satellites/src/Satellites.hpp#L56-L57).
 	- It should be vendored and then adapted  (See Vallado link above)
 	- Even minor changes should receive the vendor treatment: an example in the [Satellite plugin](https://github.com/Stellarium/stellarium/blob/9910a2f05c52d4d9f351ff490c9bc4d99670df1f/plugins/Satellites/README#L61-L63)
-- and, of course, how could we forget: the [various ephemeris algorithms](https://github.com/Stellarium/stellarium/tree/master/src/core/planetsephems) (examples are also `jpleph.cpp`, `elp82b.h`, `gust86.h`, `htc20b.c` and `vsop87.c`). Their vendor is [JPL](https://ssd.jpl.nasa.gov/planets/eph_export.html) and VSOP ([FTP](ftp://ftp.imcce.fr/pub/ephem/planets/vsop87)).
-- (TODO: SOURCE) [SOFA sourcecode](https://www.iausofa.org/) (*Standards Of Fundamental Astronomy*), also mentioned in [Planet.cpp](https://github.com/Stellarium/stellarium/blob/ba80d33d4bc83d72fc15cca53f798cd9439482cf/src/core/modules/Planet.cpp#L1648).
-- tons of tools imported for the web version (https://github.com/Stellarium/stellarium-web-engine/tree/master/ext_src)
+- and, of course, how could we forget: the [various ephemeris algorithms](https://github.com/Stellarium/stellarium/tree/master/src/core/planetsephems) (examples are also `jpleph.cpp`, `elp82b.h`, `gust86.h`, `htc20b.c` and `vsop87.c`). 
+	- their vendor is [JPL](https://ssd.jpl.nasa.gov/planets/eph_export.html) 
+	- and VSOP ([FTP](ftp://ftp.imcce.fr/pub/ephem/planets/vsop87)).
+- [Planet.cpp](https://github.com/Stellarium/stellarium/blob/ba80d33d4bc83d72fc15cca53f798cd9439482cf/src/core/modules/Planet.cpp#L1648).
+	- from [SOFA sourcecode](https://www.iausofa.org/) (*Standards Of Fundamental Astronomy*), 
+- tons of tools imported in the web version (https://github.com/Stellarium/stellarium-web-engine/tree/master/ext_src)
 
-### example: VSOP87 data
+### example: VSOP87 data; IMCC
 
 VSOP87 is outdated, but the approach remains the same for VSOP2013 (as well as JPL).
 
-The data available as VSOP [FTP](ftp://ftp.imcce.fr/pub/ephem/planets/vsop87) has - a long time ago - been manually (and heroically) merged/transformed into a [sourcecode file](https://github.com/Stellarium/stellarium/blob/v0.21.2/src/core/planetsephems/vsop87.c). Such a transformed file is very difficult to update should a change appear in the original. Note that the current VSOP87 artifacts seem to be the ultimate (maybe only) version (and at first sight there were no modifications *- wow, code without bugs...*), later ephemeris iterations seem to take a different approach (eg VSOP2010, VSOP2013 using Chebyshev polynomials rather than elliptic elements). In 2013 (after VSOP2013), a small change happened in VSOP2010; such a change could have been identified with correct vendor branching (but was also [announced](ftp://ftp.imcce.fr/pub/ephem/planets/vsop2010/revision-notice.pdf).
+- long time ago, a manual (and heroical) merge/transform into [sourcecode file](https://github.com/Stellarium/stellarium/blob/v0.21.2/src/core/planetsephems/vsop87.c):
+	- from VSOP [FTP](ftp://ftp.imcce.fr/pub/ephem/planets/vsop87)
+
+Such a transformed file is very difficult to update should a change appear in the original. Note that the current VSOP87 artifacts seem to be the ultimate (maybe only) version (and at first sight there were no modifications *- wow, code without bugs...*), later ephemeris iterations seem to take a different approach (eg VSOP2010, VSOP2013 using Chebyshev polynomials rather than elliptic elements). In 2013 (after VSOP2013), a small change happened in VSOP2010; such a change could have been identified with correct vendor branching (but was also [announced](ftp://ftp.imcce.fr/pub/ephem/planets/vsop2010/revision-notice.pdf).
 
 Including the raw data files would be ideal, but a massive overkill with an unacceptable impact on executable size as well as startup time.
 
@@ -76,7 +84,15 @@ These files describe formats and algorithms and therefore represent the essentia
 
 **Optionally**, a copy of the data files *could* be stored at [Stellarium-data](https://github.com/Stellarium/stellarium-data/), but we may assume that [IMCCE](https://www.imcce.fr/) (*L’Institut de mécanique céleste et de calcul des éphémérides*) can offer sufficient guarantees to maintain the data for a very long time.
 
-A typical example is the set of [JPL DExxx development ephemerides](https://ssd.jpl.nasa.gov/planets/eph_export.html), that are accompanied by important documentation *that is to be stored in the vendor branch too*:
+But ... notice the redirect of https://www.imcce.fr/recherche/equipes/asd/calceph/ to https://calceph.imcce.fr/?
+
+https://www.imcce.fr/recherche/equipes/asd/ exposes several libraries:
+- https://www.imcce.fr/recherche/equipes/asd/inpop/
+- CALCEPH: https://calceph.imcce.fr/ (https://gitlab.obspm.fr/imcce_calceph/calceph)
+
+### JPL
+
+Another typical example is the set of [JPL DExxx development ephemerides](https://ssd.jpl.nasa.gov/planets/eph_export.html), that are accompanied by important documentation *that is to be stored in the vendor branch too*:
 
 - https://ssd.jpl.nasa.gov/ftp/eph/planets/ascii/ascii_format.txt
 - https://ssd.jpl.nasa.gov/ftp/eph/planets/fortran/ (complete!) (includes https://ssd.jpl.nasa.gov/ftp/eph/planets/fortran/userguide.txt)
@@ -86,7 +102,7 @@ Should any of those "other readers" be used in any way in Stellarium, then these
 
 ### Using config data from other users
 
-The vendor branch approach could also works for users that want to keep track of other user's configuration data (e.g. Ocular config) or scripts while at the same time apply local changes. However, this works better for file formats that are easily merged because being insensitive to *line numbers*, such as YAML or - even better, but neither are supported by Qt - KVN; a bad example is the (Qt backed) INI numbering format (e.g. [Ocular config files](https://github.com/Stellarium/stellarium/blob/ba80d33d4bc83d72fc15cca53f798cd9439482cf/plugins/Oculars/resources/default_ocular.ini)). An improvement is to use [Qt XML](https://doc.qt.io/qt-6/qtxml-index.html). See also https://www.surfsidemedia.in/post/what-are-some-alternatives-to-ini-files-for-configuration-management.
+The vendor branch approach could also work for users that want to keep track of other user's configuration data (e.g. Ocular config) or scripts while at the same time apply local changes. However, this works better for file formats that are easily merged because being insensitive to *line numbers*, such as YAML or - even better, but neither are supported by Qt - KVN; a bad example is the (Qt backed) INI numbering format (e.g. [Ocular config files](https://github.com/Stellarium/stellarium/blob/ba80d33d4bc83d72fc15cca53f798cd9439482cf/plugins/Oculars/resources/default_ocular.ini)). An improvement is to use [Qt XML](https://doc.qt.io/qt-6/qtxml-index.html). See also https://www.surfsidemedia.in/post/what-are-some-alternatives-to-ini-files-for-configuration-management.
 
 ## Future candidates
 
@@ -132,6 +148,7 @@ Although some examples above are unlikely to ever change - or be very ephemeral 
 ## external discussions
 
 ### Stellarium
+
 - https://github.com/Stellarium/stellarium/discussions/1856
 - https://github.com/Stellarium/stellarium/pull/1906
 - https://github.com/Stellarium/stellarium/wiki/Branching-Strategy (defunct but a copy exists)
