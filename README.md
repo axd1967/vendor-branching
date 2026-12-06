@@ -17,6 +17,13 @@ The problem is comparable to people realizing they need tables for their busines
 
 This project is still WIP and expanding...
 
+## Big projects that use VB
+
+- **FreeBSD** is probably the best example. [Here](https://cgit.freebsd.org/src/refs) is their vendor branch structure, just search for `vendor` on that page. [Here](https://docs.freebsd.org/en/books/developers-handbook/policies/#policies-contributed) and [here](https://docs.freebsd.org/en/articles/committers-guide/#vendor-import-git) they explain the vendor branch procedure. Notable vendors: **zlib**, **clang**, **gcc**, **libyaml**, ...
+<!-- - **GCC**: evidence [here](https://gcc.gnu.org/gitwrite.html?#vendor) -->
+- **MidnightBSD**: see [here](https://github-wiki-see.page/m/MidnightBSD/src/wiki/Git)
+- send me more!
+
 ## Do your colleagues know the concept?
 
 Please read [this page](TEST.md) to find out.
@@ -158,22 +165,9 @@ Interestingly, one could also use the same concept when "subcontracting" your co
 1. When changes come back you merge those changes in that vendor branch (without changing them); maybe revert some things your removed  earlier in the branch; 
 1. and finally merge to your own `main`.
 
-## The difference
+## external vendors that use your code
 
-1. Advantages
-	- easier for the average developer
-	- no manual patching, no need for separate patch scripts
-	- no dependency on the vendor (or even a network connection)
-1. Inconveniences
-	- the vendor creation might much more space than needed if the vendor drop is huge
-	- the repo will grow a bit larger
-		- for example, one simple test shows that (using Git and Fossil as a case)
-			1. a bare Fossil repo (=SQLite format) file (e.g. [rejig](https://tangentsoft.com/rpn/dir?ci=trunk)) is about ~6Mb (2026-11)
-			1. `fossil open` inflates to 17M
-			1. a `.git/` vendor drop of that repo takes 5.1M (8.3M but then cleaned by `git gc`)
-			1. git can further reduce disk space with a sparse checkout
-1. What barely changes
-	- a vendor drop ingests diffs on a branch first prior to the merge
+Example: https://gcc.gnu.org/git.html?#distrobranches
 
 ## Other options, to discuss
 
@@ -181,7 +175,7 @@ Interestingly, one could also use the same concept when "subcontracting" your co
 	- and import that as a submodule
 	- inconvenience is that each developer has to do a clone or deal with subodules
 - the monorepo approach
-	- https://danluu.com/monorepo/; 
+	- https://danluu.com/monorepo/
 	- https://en.wikipedia.org/wiki/Monorepo
 
 ## See also

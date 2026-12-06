@@ -7,7 +7,7 @@ Vendors often have no idea how to publish artefacts so that they can easily be v
 Artefacts should be exposed as
 
 - repositories (any VCS should be fine)
-- otherwise, text files (example: https://ssd.jpl.nasa.gov/ftp/eph/planets/other_readers.txt )
+- text files (example: https://ssd.jpl.nasa.gov/ftp/eph/planets/other_readers.txt)
 
 Rather than
 
@@ -28,23 +28,25 @@ See, for example,
 - https://stackoverflow.com/questions/769786/vendor-branches-in-git/
 - https://stackoverflow.com/questions/tagged/vendor-branch
 
-It should be made part of every VCS, even if several other VCS do mention it:
+Also, it is not that trivial; it demands focus to run all the steps.
+It should become explicit part of every VCS, even if several other VCS do mention it:
 
 - CVS is the only VCS I'm aware of that explicitly deals with vendor branching via the [import](https://www.gnu.org/software/trans-coord/manual/cvs/html_node/import.html#import) command. (See also [Tracking sources](https://www.gnu.org/software/trans-coord/manual/cvs/html_node/Tracking-sources.html#Tracking-sources)). But it is possible that CVS might not be able to handle file renamings?
-- Git has support:
+- Git has Git-specific support:
 	- submodules are designed to help in vendor management, 
 		- but this is restricted to Git vendor repos
 		- nevertheless, this can be used to import alien vendor drops
 		- submodules feel hairy to use; RTFM is essential...
-    - in fact, I still can't find projects that are happy using submodules. Problems and limitations keep popping up.
-    - the concept is mentioned in the [git-rm](https://git-scm.com/docs/git-rm#_using_git_add_a) command
-    - [`git subtree`](https://github.com/git/git/blob/master/contrib/subtree/git-subtree.adoc) is a first attempt in that direction
+		- submodules are hairy to use. for example, you can't use local submods, even for testing...
+	- in fact, I still can't find projects that are *happy* using submodules. Problems and limitations keep popping up.
+	- the concept is mentioned in the [git-rm](https://git-scm.com/docs/git-rm#_using_git_add_a) command
+	- [`git subtree`](https://github.com/git/git/blob/master/contrib/subtree/git-subtree.adoc) is a first attempt in that direction
+	- last but not least, [`git subtree`](https://github.com/git/git/blob/master/contrib/subtree/git-subtree.adoc) is an evolution
 - SVN has extensive docs on the pattern:
 	- the original (v1.7) page (see ["Vendor Branches - Chapter 4. Branching and Merging"](https://svnbook.red-bean.com/en/1.7/svn.advanced.vendorbr.html)) is almost a reference.
 	- the [version 1.8 page](https://svnbook.red-bean.com/en/1.8/svn.advanced.vendorbr.html#svn.advanced.vendorbr.foreign-repos) (DRAFT as of 2026-11-29)
-		- quote: *"Unfortunately, there is no single best way to manage vendor branches in Subversion."*. It looks like this is a fundamental issue for all VCS.
-	- according to [this nightly SVN book page](https://svnbook.red-bean.com/nightly/en/svn.advanced.vendorbr.html) 
-	- [svn copy](https://svnbook.red-bean.com/nightly/en/svn.ref.svn.c.copy.html) seems to offer support 
+	- quote: *"Unfortunately, there is no single best way to manage vendor branches in Subversion."* It looks like this is a fundamental issue for all VCS.
+	- according to [this nightly SVN book page](https://svnbook.red-bean.com/nightly/en/svn.advanced.vendorbr.html) [svn copy](https://svnbook.red-bean.com/nightly/en/svn.ref.svn.c.copy.html) seems to offer support 
 	- and [this post](https://subversion.apache.org/blog/2013-06-28-foreign-repository-copies.html)
 	- there might be issues with remote svn props
 	- https://svnbook.red-bean.com/nightly/en/svn.advanced.externals.html: externals are only for "read-only" vendoring.
@@ -57,7 +59,10 @@ It should be made part of every VCS, even if several other VCS do mention it:
 	- a Hg [post](https://lists.mercurial-scm.org/pipermail/mercurial/2012-August/096977.html)?
 - a [post](https://acme.bradapp.net/clearcase/) related to ClearCase. Search for "Vendor".
 
-A VCS should provide support to import sibling as well as alien repository artifacts (entire directories as well as single files).
+A VCS should provide support to import
+
+- from sibling repositories
+- "alien" repository artifacts (entire directories as well as single files)
 
 This is not the same as the initial import/conversion procedures that various VCS offer.
 
@@ -264,11 +269,11 @@ When modifying vendor code, stick to the vendor coding style/conventions. Rewrit
 - a [rebasing vendor branch workflow](https://talesfromthearmchair.net/a-rebasing-vendor-branch-workflow-for.html)
 	- if you read this far, we need to grok that
 	- because rebasing might give issues.
-	- looks very similar to [FreeBSD 5.4.6. Rebasing your change against latest FreeBSD source tree](https://github.com/freebsd/freebsd-doc/blob/main/documentation/content/en/articles/committers-guide/_index.adoc#546-rebasing-your-change-against-latest-freebsd-source-tree)
 - how to deal with huge repos, 
-	- such as the migration of TLE format to spacedatastandards OMM (see [SGP4](cases/SGP4/README.md): their repo is too big for the average developer to ingest *as a vendor branch*.
 	- an interesting approach is to make a mirror of the vendor, apply local changes, and import the branch with the modified files "somehow" (not sure [CPM](https://github.com/cpm-cmake/CPM.cmake/discussions/720) is needed) in the local project.
+	- such as the migration of TLE format to spacedatastandards OMM (see [SGP4](cases/SGP4/README.md): their repo is too big for the average developer to ingest *as a vendor branch*.
 	- what about vendor projects that are very active
+	- sometimes, the vendor drop needs to be trimmed
 - remember to check whether the license may or may not allow vendor branching
 
 - https://blog.palantir.com/renaming-and-deep-directory-hierarchies-in-git-f8e96d5e39a9

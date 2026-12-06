@@ -18,14 +18,16 @@ git commit --allow-empty -m "create vendor XXX"
 ## .. "sibling" vendor drop (vendor exposes Git repo)
 
 ```
-git subtree add (when creating) / pull (when updating) --prefix=<path to vendor dir> <vendor URL> <vendor Git ref>
+# create vendor
+git subtree add --prefix=<path to vendor dir> <vendor URL> <vendor Git ref>
+
+# update vendor
+git subtree pull --prefix=<path to vendor dir> <vendor URL> <vendor Git ref>
 ```
 
-Note that `git subtree` does not remember the vendor information, so that must be recorded in the upcoming VENDOR file. Also, '.' cannot be used as prefix.
-Note about `git subtree --squash`:
-
-- avoid it when you intend to contribute back to the vendor. *We all want that, right?* 
-- use it to reduce disk space
+Notes
+- `git subtree` does not remember the vendor information, so that must be recorded in the upcoming VENDOR file. Also, '.' cannot be used as prefix.
+- do not use `--squash`
 
 ## .. "alien" vendor drop (vendor does not expose Git repo)
 
@@ -34,8 +36,10 @@ cd <vendor dir>
 git ls-files -z | xargs -0 rm -f
 
 tar -xzf vendor.tgz
-git add -A
+git add -A -f
 ```
+
+https://github.com/MidnightBSD/src/wiki/Git#vendor-branches has several tips to improve vendor handling
 
 ## . commit & tag the vendor branch
 
@@ -45,6 +49,8 @@ git commit -m "import vendor XXX version YYY"
 
 # tag
 git tag <vendor tag> <vendor branch>
+git push --follow-tags remote <vendor tag>
+git push remote <vendor branch>
 ```
 
 ## . switch to task branch
@@ -55,7 +61,7 @@ git switch taskbranch
 
 ## . merge vendor branch
 
-This is where merging can become ugly.
+Unfortunately the integration is where things can become ugly. That's why you should do this in a task branch.
 
 ```
 git merge --allow-unrelated-histories --no-ff <vendor tag>
@@ -65,6 +71,7 @@ git merge --allow-unrelated-histories --no-ff <vendor tag>
 Use the vendor tag. It makes the vendor drop explicit.
 
 Notice how the log shows how the orphan branch rejoined the main branch. This can best be seen in the [network page of the GitLab fork](https://gitlab.com/axd/vendor-branching/-/network/master?ref_type=heads).
+- do not squash or rebase
 
 ## . update VENDOR file
 

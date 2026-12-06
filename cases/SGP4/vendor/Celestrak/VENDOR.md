@@ -32,7 +32,7 @@ wget $URL_DATAFORMATS | html2text -style pretty > gp-data-formats.md
 
 #####################################################
 # commit all artefacts
-git add -A 
+git add -A -f
 git commit # let user decide on commit message
 
 # tag

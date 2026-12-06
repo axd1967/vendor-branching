@@ -19,7 +19,7 @@
 	# a vendor drop script file might simplify life of fellow developers and could probably also use these:
 
 	# one of https://github.com/axd1967/vendor-branching/tags ...
-	VERSION=vb-gt/v/2
+	VERSION=`read -p 'which version do you want to import? ' VERSION` # vb-gt/v/3.1
 
 	LOCAL_VENDOR_DIR=vendor/$VENDOR
 	VENDOR_BRANCH=vendor/$VENDOR/source # to distinguish from $VENDOR/contrib branches
@@ -82,11 +82,13 @@ unzip $ZIPFILE
 
 Rename the directory if it contains version names!
 
-## . commit & tag the vendor branch
+## . commit - tag - publish the vendor branch
 
 ```
 commit $VENDOR_BRANCH
 tag $VENDOR_BRANCH $TAG
+push $VENDOR_BRANCH
+push $TAG
 ```
 
 ## . switch to your task branch
@@ -134,8 +136,6 @@ merge task branch
 ## . publish
 ```
 push main branch
-push vendor branch
-push vendor tag
 ```
 
 # Notes (if any)
