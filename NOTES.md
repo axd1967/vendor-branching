@@ -38,6 +38,7 @@ It should become explicit part of every VCS, even if several other VCS do mentio
 		- nevertheless, this can be used to import alien vendor drops
 		- submodules feel hairy to use; RTFM is essential...
 		- submodules are hairy to use. for example, you can't use local submods, even for testing...
+		- a quote from [git subtrac](https://github.com/apenwarr/git-subtrac) : *"git submodules have been very complicated and hard to use since the earliest days of git, and have not improved much. The complications stem from some major design issues..."*
 	- in fact, I still can't find projects that are *happy* using submodules. Problems and limitations keep popping up.
 	- the concept is mentioned in the [git-rm](https://git-scm.com/docs/git-rm#_using_git_add_a) command
 	- [`git subtree`](https://github.com/git/git/blob/master/contrib/subtree/git-subtree.adoc) is a first attempt in that direction

@@ -15,7 +15,7 @@ Still here? Read another [Wikipedia paragraph](https://en.wikipedia.org/wiki/Sof
 
 The problem is comparable to people realizing they need tables for their business. So they think ... "spreadsheets that's what i need!" And many years later some still don't understand they should have chosen the database path. The brave ones face the challenge to convert spreadsheets to databases. Many will never make the shift.
 
-This project is still WIP and expanding...
+*This project is WIP and keeps expanding. I need to refactor it into smaller chunks.*
 
 ## Big projects that use VB
 
