@@ -279,3 +279,4 @@ When modifying vendor code, stick to the vendor coding style/conventions. Rewrit
 
 - https://blog.palantir.com/renaming-and-deep-directory-hierarchies-in-git-f8e96d5e39a9
 - https://github.com/jmnavarrol/simplest-git-subrepos
+

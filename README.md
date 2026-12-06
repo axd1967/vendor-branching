@@ -6,16 +6,18 @@ Webpage: https://axd1967.github.io/vendor-branching/
 
 Author: [alex](https://axd1967.github.io/)
 
+*This project is WIP and keeps expanding. I need to refactor it into smaller chunks.*
+
 ![image](images/xkcd/dependency_2x.png)
 > Someday ImageMagick will finally break for good and we'll have a long period of scrambling as we try to reassemble civilization from the rubble. [explainxkcd](https://www.explainxkcd.com/wiki/index.php/2347:_Dependency)
+
+And an interactive one: https://nesbitt.io/xkcd-2347/
 
 ## TL;DR?
 Just read [this very short Wikipedia paragraph](https://en.wikipedia.org/wiki/Branching_\(version_control\)#Vendor_branching) that explains the concept.
 Still here? Read another [Wikipedia paragraph](https://en.wikipedia.org/wiki/Software_rot#Forked_online_forum_example) to find out why it is an important pattern.
 
-The problem is comparable to people realizing they need tables for their business. So they think ... "spreadsheets that's what i need!" And many years later some still don't understand they should have chosen the database path. The brave ones face the challenge to convert spreadsheets to databases. Many will never make the shift.
-
-*This project is WIP and keeps expanding. I need to refactor it into smaller chunks.*
+> The problem is comparable to people realizing they need tables to run their business. So they think ... *"Spreadsheets, that's what i need!"* And many years later some still don't understand they should have chosen the database path. The brave ones face the challenge to convert spreadsheets to databases. Many will never make the shift.
 
 ## Big projects that use VB
 
@@ -62,6 +64,7 @@ The external (source) version of such artifacts will often continue to evolve, b
 ## What can go wrong
 
 - https://en.wikipedia.org/wiki/Supply_chain_attack
+- https://nesbitt.io/2025/11/13/package-management-papers.html
 - https://github.com/tudat-team/tudat-resources/issues/11
 - the Kik case on npm ("left-pad incident") demonstrates what can go wrong when one doesn't vendor: 
 	- https://en.wikipedia.org/wiki/Npm_left-pad_incident
