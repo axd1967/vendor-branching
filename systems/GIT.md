@@ -123,7 +123,8 @@ To expand further.
 
 Git tips (TO CONFIRM and maybe to move out of this file):
 
-- a Git trick to go to to GITROOT:  cd `git rev-parse --show-toplevel` 
+- make file renaming a separate Git commit; see also https://blog.palantir.com/renaming-and-deep-directory-hierarchies-in-git-f8e96d5e39a9
+- a Git trick to go to GIT_ROOT:  cd `git rev-parse --show-toplevel` 
 - gitignore rules should relate to project files only, not developer habits. e.g. a `[Dd]esktop.ini` pattern does belongs in `~/.gitignore`
 - check your current global/local/worktree whitespace handling
 ```
@@ -156,10 +157,12 @@ Git tips (TO CONFIRM and maybe to move out of this file):
 
 See also
 
-- ``git help config``
+- `git help config`
 - https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration
 - https://adaptivepatchwork.com/2012/03/01/mind-the-end-of-your-line/
 - https://docs.github.com/en/get-started/git-basics/configuring-git-to-handle-line-endings
+
+---
 
 ## todo
 

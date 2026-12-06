@@ -125,7 +125,7 @@ The idea is not to import the vendor artefacts, but create (and store in the rep
 
 An advanced solution might be [Not-forking](https://lumosql.org/src/not-forking/doc/trunk/README.md).
 
-## and now the KISS solution: **vendor branching**!
+## And now the KISS solution: **vendor branching**!
 
 Prior note: it is obvious that the problem is widespread, and it is unlikely that the affected projects will change the chosen path *(don't fix what isn't broken?)*... So this whole discussion is mainly oriented to those who are still fresh in the discipline... And especially towards devs that are about to commit a "copy-paste offence".
 
@@ -175,8 +175,8 @@ Example: https://gcc.gnu.org/git.html?#distrobranches
 ## Other options, to discuss
 
 - clone the vendor into a separate repository
-	- and import that as a submodule
-	- inconvenience is that each developer has to do a clone or deal with subodules
+	- and import that as a submodule or vendor directory
+	- inconvenience is that each developer has to do a clone or deal with submodules
 - the monorepo approach
 	- https://danluu.com/monorepo/
 	- https://en.wikipedia.org/wiki/Monorepo
@@ -187,10 +187,6 @@ Example: https://gcc.gnu.org/git.html?#distrobranches
 
 ### vendor branching concept
 
-- https://stackoverflow.com/questions/tagged/vendor-branch?sort=votes
-- https://stackoverflow.com/questions/769786/vendor-branches-in-git
-- https://en.wikipedia.org/wiki/Branching_%28version_control%29#Motivations_for_branching
-- https://blog.bigsmoke.us/2009/07/20/svn-vendor-branches
 - https://portal.perforce.com/s/article/3374
 - https://stackoverflow.com/questions/1710027/arguments-for-and-against-including-3rd-party-libraries-in-version-control/1710050
 
@@ -214,6 +210,7 @@ Example: https://gcc.gnu.org/git.html?#distrobranches
 
 ## still TODO
 
+- https://en.wikipedia.org/wiki/Upstream_(software_development)
 - https://en.wikipedia.org/wiki/Dependency_hell
 - https://shearer.org/articles/not-forking/
 - https://lumosql.org/src/not-forking/

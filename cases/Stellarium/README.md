@@ -17,7 +17,7 @@ A solution to this problem is called [Vendor Branching](../../README.md).
 
 Often this will be easier than CPM. For example, read the root [MAINTAINER_BUSINESS.md](https://github.com/Stellarium/stellarium/tree/master/MAINTAINER_BUSINESS.md); notice that the proposed approach becomes complicated when changes need to be made.
 
-## artefacts that have been copy-pasted into Stellarium
+## Artefacts that have been copy-pasted into Stellarium
 Please note: this was (and tends to still be) a common, if not standard approach by most contributors. 
 
 Notice how it is not always obvious to trace back original files. In the case of ephemeride routines, these reside in "ancient", core Stellarium files, it is extremely likely that they were copied (and *maybe* recent changes have been manually  and painfully incorporated in Stellarium). One aspect of the recommended vendor branch procedure details how to include such *meta information* so as to help find back the (original, root) source at all times.
@@ -28,6 +28,7 @@ All URLs below link to the `master` version, which - ideally - may have dealt wi
 
 Here are several existing artifacts that (still) get copy-pasted in Stellarium:
 
+- the [Washington Double Star Catalog](https://www.astro.gsu.edu/wds/) gets copy-pasted (and without metadata). (issue [#425](https://github.com/Stellarium/stellarium/issues/425))
 - https://github.com/Stellarium/stellarium-data/ , examples:
 	- geonames data [Stellarium data repository](https://github.com/Stellarium/stellarium-data/tags)
 		- copy pasta from https://www.geonames.org/recent-changes.html

@@ -27,6 +27,7 @@ See, for example,
 
 - https://stackoverflow.com/questions/769786/vendor-branches-in-git/
 - https://stackoverflow.com/questions/tagged/vendor-branch
+- https://stackoverflow.com/questions/769786/vendor-branches-in-git
 
 Also, it is not that trivial; it demands focus to run all the steps.
 It should become explicit part of every VCS, even if several other VCS do mention it:
@@ -52,6 +53,7 @@ It should become explicit part of every VCS, even if several other VCS do mentio
 	- there might be issues with remote svn props
 	- https://svnbook.red-bean.com/nightly/en/svn.advanced.externals.html: externals are only for "read-only" vendoring.
 	- TortoiseSVN might not be able to do svn foreign copy
+	- https://blog.bigsmoke.us/2009/07/20/svn-vendor-branches
 - Fossil mentions it vaguely in the [addremove command](https://fossil-scm.org/home/help/addremove)
 - Mercurial might have support for it:
 	- https://wiki.mercurial-scm.org/subrepos
@@ -263,20 +265,22 @@ When modifying vendor code, stick to the vendor coding style/conventions. Rewrit
 
 ## To be evaluated:
 
-- an [interesting question](https://stackoverflow.com/questions/25375400/svn-vendor-branch-with-out-of-order-releases) to deal with: how to deal with major/minor vendor or maintenance releases (eg the chronological sequence is v1 - v2 - v3 - and then v1.1 - v4 - v2.1 - ...). Probably to use "vendor sub branches"!
+- an [interesting question](https://stackoverflow.com/questions/25375400/svn-vendor-branch-with-out-of-order-releases) ('ve created [this issue](https://github.com/axd1967/vendor-branching/issues/7)) to deal with: how to deal with major/minor vendor or maintenance releases (eg the chronological sequence is v1 - v2 - v3 - and then v1.1 - v4 - v2.1 - ...). 
+	- v1.1 should fork off v1 
+	- v2.1 off v2
+	- but how to integrate these into `master`?
 
 - [git subtree merging](https://git-scm.com/book/en/v2/Git-Tools-Advanced-Merging.html#_subtree_merge) (which is not the same as the `git subtree` command), applies to vendors using Git only ("sibling vendors").
 - how to convert existing (modified or not) code to a vendor branch`
 - a [rebasing vendor branch workflow](https://talesfromthearmchair.net/a-rebasing-vendor-branch-workflow-for.html)
 	- if you read this far, we need to grok that
 	- because rebasing might give issues.
-- how to deal with huge repos, 
+- how to deal with huge repos, (think also of extensive refactoring...) 
 	- an interesting approach is to make a mirror of the vendor, apply local changes, and import the branch with the modified files "somehow" (not sure [CPM](https://github.com/cpm-cmake/CPM.cmake/discussions/720) is needed) in the local project.
 	- such as the migration of TLE format to spacedatastandards OMM (see [SGP4](cases/SGP4/README.md): their repo is too big for the average developer to ingest *as a vendor branch*.
 	- what about vendor projects that are very active
 	- sometimes, the vendor drop needs to be trimmed
 - remember to check whether the license may or may not allow vendor branching
 
-- https://blog.palantir.com/renaming-and-deep-directory-hierarchies-in-git-f8e96d5e39a9
 - https://github.com/jmnavarrol/simplest-git-subrepos
 
