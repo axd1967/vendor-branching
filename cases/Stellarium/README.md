@@ -146,12 +146,14 @@ Some random googling shows that the VB problem exists in other projects too (e.g
 **do notice following phrase:** *"According to JPL fortran asc2eph.f (lines 101-102 and 197-198) I added new lines handling RPT and TPT arrays. "*. This is the typical meta issue that vendor branching tries to solve.
 Although some examples above are unlikely to ever change - or be very ephemeral (sic) - the reasoning is always: prevent rather than cure, and exercise a lot, until it becomes second nature. Just keep Murphy's Law in mind...
 
-## Actual example: Celestrak
+## Actual example related to the [Satellite Plugin](https://github.com/Stellarium/stellarium/tree/master/plugins/Satellites)
 
-See Celestrak's SGP4 case:
-- README.md
-- the [Celestrak vendor directory](/cases/SGP4/vendor/README.md) contains vendor artefacts
-- the [Celestrak vendor branch](https://github.com/axd1967/vendor-branching/tree/vendor/Celestrak) imports pristine vendor artefacts
+The plugin needs
+
+- OMM decoding, provided by CCSDS
+	- vendor artefacts are [here](cases/SGP4/vendor/CCSDS), vendor branch [here](https://github.com/axd1967/vendor-branching/tree/vendor/Celestrak)
+- Celestrak SGP4 propagator routines as well as TLE data, provided by Celestrak
+	- vendor artefacts are [here](cases/SGP4/vendor/Celestrak), vendor branch [here](https://github.com/axd1967/vendor-branching/tree/vendor/CCSDS)
 
 ## external discussions
 
