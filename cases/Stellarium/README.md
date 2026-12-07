@@ -37,7 +37,6 @@ Here are several existing artifacts that (still, and more and more) get copy-pas
 - more in https://github.com/Stellarium/stellarium-data/, examples:
 	- geonames data [Stellarium data repository](https://github.com/Stellarium/stellarium-data/tags)
 		- copy pasta from https://www.geonames.org/recent-changes.html
-- several places:
 	- https://github.com/Stellarium/stellarium-data/tree/master/hipster/ext_src
 		- [std_image.h has version 2.15 dating 2017](https://github.com/Stellarium/stellarium-data/blob/master/hipster/ext_src/stb/stb_image.h), vendor is at [version 2.34 dating 2026-11](https://github.com/nothings/stb/blob/master/stb_image.h)
 	- a dependency to an external repo: https://github.com/axd1967/stellarium/commit/5f334842ec6205f2cc9d33dfbf6f3c5345c66b92
