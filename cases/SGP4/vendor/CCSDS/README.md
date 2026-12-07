@@ -8,9 +8,9 @@ https://ccsds.org/publications/allpubs/entry/3073/
 The [GitHub CCSDS repo](https://github.com/DigitalArsenal/spacedatastandards.org/) is a huge (monorepo?) that seems to be focused on WASM.
 However , to implement an SGP4 app, only a subset of that repo is needed:
 
-	- OMM documentation
-	- OMM format definition
-	- OMM parsers/decoders
+- OMM documentation
+- OMM format definition
+- OMM parsers/decoders
 
 Relevant pages
 
@@ -20,6 +20,21 @@ Relevant pages
 - https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/src/cpp
 	 - contain the core converters
 - https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/wasm/fixtures
+
+```
+git sparse-checkout
+!/*
+dist/OMM/OMM.cpp*
+schema/OMM/*
+src/cpp/*
+src/cpp/include/ccsds/navigation/omm*
+src/cpp/include/ccsds/*.h
+wasm/fixtures/omm*
+#test/*
+test/fixtures/prod/expected/p7*
+#!/*/
+```
+
 
 ## OMM documentation
 ## OMM format def
