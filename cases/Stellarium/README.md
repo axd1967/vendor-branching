@@ -153,6 +153,7 @@ Although some examples above are unlikely to ever change - or be very ephemeral 
 - https://github.com/Stellarium/stellarium/discussions/1856
 - https://github.com/Stellarium/stellarium/pull/1906
 - https://github.com/Stellarium/stellarium/wiki/Branching-Strategy (defunct but a copy exists)
+- https://github.com/Stellarium/stellarium/pull/5151#issuecomment-7493376655
 
 - https://github.com/Stellarium/stellarium/issues?q=vendor_branching
 - Maybe https://github.com/Stellarium/stellarium/issues?q=label%3A%22dependencies%22
