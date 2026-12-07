@@ -22,7 +22,7 @@ Relevant pages
 - https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/wasm/fixtures
 
 ```
-git sparse-checkout
+git sparse-checkout << HERE
 !/*
 dist/OMM/OMM.cpp*
 schema/OMM/*
@@ -33,6 +33,7 @@ wasm/fixtures/omm*
 #test/*
 test/fixtures/prod/expected/p7*
 #!/*/
+HERE
 ```
 
 
