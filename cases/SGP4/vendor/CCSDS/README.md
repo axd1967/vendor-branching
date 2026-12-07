@@ -6,11 +6,11 @@ https://ccsds.org/publications/moims/
 https://ccsds.org/publications/allpubs/entry/3073/
 
 The [GitHub CCSDS repo](https://github.com/DigitalArsenal/spacedatastandards.org/) is a huge (monorepo?) that seems to be focused on WASM.
-However , to implement an SGP4 app, only a subset of that repo is needed:
+However, to implement an SGP4 app, only a subset of that repo is needed:
 
-- OMM documentation
-- OMM format definition
-- OMM parsers/decoders
+- [ ] OMM documentation
+- [x] OMM format definition
+- [x] OMM XML parsers/decoders
 
 Relevant pages
 
@@ -20,6 +20,13 @@ Relevant pages
 - https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/src/cpp
 	 - contain the core converters
 - https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/wasm/fixtures
+- https://ccsds.org/publications/moims/entry/3073/ (502x0b3e2tc11.pdf)
+
+Artefacts to import:
+NOTE: I'm not familiar with what exactly needs to be used, so this is a bit of a guesswork.
+The essence is: import what you need for your implementation, even if it is not directly compilable.
+
+filter https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/ :
 
 ```
 git sparse-checkout << HERE
@@ -36,14 +43,11 @@ test/fixtures/prod/expected/p7*
 HERE
 ```
 
-
-## OMM documentation
-## OMM format def
-## OMM decoding
-
 ## TLE/OMM decoders of SDS
 
 TLE data is a major data source for SGP4.
+
+- [ ] artefacts: todo
 
 ---
 
