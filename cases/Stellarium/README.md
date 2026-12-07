@@ -39,15 +39,9 @@ Here are several existing artifacts that (still, and more and more) get copy-pas
 		- copy pasta from https://www.geonames.org/recent-changes.html
 	- https://github.com/Stellarium/stellarium-data/tree/master/hipster/ext_src
 		- [std_image.h has version 2.15 dating 2017](https://github.com/Stellarium/stellarium-data/blob/master/hipster/ext_src/stb/stb_image.h), vendor is at [version 2.34 dating 2026-11](https://github.com/nothings/stb/blob/master/stb_image.h)
-	- a dependency to an external repo: https://github.com/axd1967/stellarium/commit/5f334842ec6205f2cc9d33dfbf6f3c5345c66b92
-	- https://github.com/Stellarium/stellarium/commit/7e2d7a952579cb88e214fd5bc275b5cc457dd94e
-	- https://github.com/Stellarium/stellarium/commit/186b06fa215bd28ea03cc291dc861b552af8d99a (especially https://github.com/Stellarium/stellarium/commit/186b06fa215bd28ea03cc291dc861b552af8d99a#diff-1e7de1ae2d059d21e1dd75d5812d5a34b0222cef273b7c3a2af62eb747f9d20aR756)
-	- https://github.com/Stellarium/stellarium/commit/01976bd723b66526f04f4e11bad3a70ec169ac1e
-	- https://github.com/Stellarium/stellarium/commit/b22283f63bbaa21482c66367d4ab325a7855f55a
-	- https://github.com/Stellarium/stellarium/commit/b3d6cee6e7338ec64ac77f79d93742f274fd5cd5
 - various libraries under [src/external](https://github.com/Stellarium/stellarium/tree/master/src/external)
 - references to CdC (eg https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/skychart/cu_catalog.pas#L6572-L6586)
-- [CPM.cmake](https://github.com/cpm-cmake/CPM.cmake). This is a simple example where vendoring can further simplify things. For example, the history of [CPM.cmake](https://github.com/Stellarium/stellarium/commits/master/cmake/modules/CPM.cmake) is no more than a series of *manual* updates that can perfectly be done with successive vendor drops.
+- [CPM.cmake](https://github.com/cpm-cmake/CPM.cmake). This is a simple example where vendoring can further simplify things. For example, the local history of [CPM.cmake](https://github.com/Stellarium/stellarium/commits/master/cmake/modules/CPM.cmake) is no more than a series of *manual* updates that can perfectly be done with successive vendor drops.
 - copying code
 	- from [Celestia](https://github.com/Stellarium/stellarium/blob/e0750c36b5becfe8704424edb6fd40e5c51531af/ChangeLog#L1444) *(TODO: find out which code that is)*
 	- note: [src/external/qtcompress/qzip.cpp](https://github.com/Stellarium/stellarium/tree/master/src/external/qtcompress/qzip.cpp) is a copy from QtGui 2013 and which has itself (sic) been modified
