@@ -51,7 +51,7 @@ Here are several existing artifacts that (still, and more and more) get copy-pas
 - HTC algorithms (Helene, Telesto, and Calypso (Lagrangian satellites of Dione) 
 	- taken from [IMCCE](ftp://ftp.imcce.fr/pub/ephem/satel/htc20/htc20.f) ? )
 - The SPG4 routines
-	- please see also the [SGP4 case](../../SGP4/README.md)
+	- please see also the [SGP4 case](cases/SGP4/README.md)
 	- the [gsatellite directory](https://github.com/Stellarium/stellarium/tree/master/plugins/Satellites/src/gsatellite) seems to contain a lot of external code that has been modified locally.
 	- used in the [satellite plugin](https://github.com/Stellarium/stellarium/blob/e75b00e6c249747c198fe0e2badd77a4adab9415/plugins/Satellites/src/Satellites.hpp#L56-L57).
 	- It should be vendored and then adapted  (See Vallado link above)
@@ -150,7 +150,7 @@ Although some examples above are unlikely to ever change - or be very ephemeral 
 
 See Celestrak's SGP4 case:
 - README.md
-- the [Celestrak vendor directory](cases/SGP4/vendor/README.md) contains vendor artefacts
+- the [Celestrak vendor directory](/cases/SGP4/vendor/README.md) contains vendor artefacts
 - the [Celestrak vendor branch](https://github.com/axd1967/vendor-branching/tree/vendor/Celestrak) imports pristine vendor artefacts
 
 ## external discussions
