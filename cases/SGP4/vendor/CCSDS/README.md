@@ -1,5 +1,7 @@
 # CCSDS as vendor
 
+This is an example vendor drop. I'm not sure what exactly needs to be used, so this is a bit of a guesswork. The essence is: import what you need for your implementation, even if it is not directly compilable.
+
 The Consultative Committee for Space Data Systems ([CCSDS](https://ccsds.org/)) is a multi-national forum for the development of communications & data systems standards for spaceflight.
 
 https://ccsds.org/publications/moims/
@@ -8,7 +10,7 @@ https://ccsds.org/publications/allpubs/entry/3073/
 The [GitHub CCSDS repo](https://github.com/DigitalArsenal/spacedatastandards.org/) is a huge (monorepo?) that seems to be focused on WASM.
 However, to implement an SGP4 app, only a subset of that repo is needed:
 
-- [ ] OMM documentation
+- [x] OMM documentation
 - [x] OMM format definition
 - [x] OMM XML parsers/decoders
 
@@ -21,33 +23,6 @@ Relevant pages
 	 - contain the core converters
 - https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/wasm/fixtures
 - https://ccsds.org/publications/moims/entry/3073/ (502x0b3e2tc11.pdf)
-
-Artefacts to import:
-NOTE: I'm not familiar with what exactly needs to be used, so this is a bit of a guesswork.
-The essence is: import what you need for your implementation, even if it is not directly compilable.
-
-filter https://github.com/DigitalArsenal/spacedatastandards.org/tree/main/ :
-
-```
-git sparse-checkout << HERE
-!/*
-dist/OMM/OMM.cpp*
-schema/OMM/*
-src/cpp/*
-src/cpp/include/ccsds/navigation/omm*
-src/cpp/include/ccsds/*.h
-wasm/fixtures/omm*
-#test/*
-test/fixtures/prod/expected/p7*
-#!/*/
-HERE
-```
-
-## TLE/OMM decoders of SDS
-
-TLE data is a major data source for SGP4.
-
-- [ ] artefacts: todo
 
 ---
 
