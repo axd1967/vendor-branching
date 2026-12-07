@@ -105,7 +105,7 @@ Should any of those "other readers" be used in any way in Stellarium, then these
 
 The vendor branch approach could also work for users that want to keep track of other user's configuration data (e.g. Ocular config) or scripts while at the same time apply local changes. However, this works better for file formats that are easily merged because being insensitive to *line numbers*, such as YAML or - even better, but neither are supported by Qt - KVN; a bad example is the (Qt backed) INI numbering format (e.g. [Ocular config files](https://github.com/Stellarium/stellarium/blob/ba80d33d4bc83d72fc15cca53f798cd9439482cf/plugins/Oculars/resources/default_ocular.ini)). An improvement is to use [Qt XML](https://doc.qt.io/qt-6/qtxml-index.html). See also https://www.surfsidemedia.in/post/what-are-some-alternatives-to-ini-files-for-configuration-management.
 
-## Future candidates
+### Future candidates
 
 - The reference SGP4 implementation from Vallado/Celestrak (https://github.com/CelesTrak/fundamentals-of-astrodynamics). Please see [SGP4](../SGP/README.md).
 	- this will prevent having to correct bugs such as "Alpha5" issues.
@@ -119,7 +119,7 @@ See [Gaia DR3 PR](https://github.com/Stellarium/stellarium/pull/4991)... It refe
 	- `py/geodesic.py`
 Note: Henry Leung - whose repo is forked by SceneryMC - has a bad habit of renaming files. This makes vendoring more difficult although Git should be able to handle it.
 A branch has been pushed [here](https://github.com/axd1967/stellarium/tree/PR-4991-with-vendoring) to convert the Gaia DR3 PR to a "vendor compliant" approach.
-
+
 ## Potential candidates for using vendor branching, other examples
 
 -  Marc van der Sluys' [Constellation lines](https://github.com/MarcvdSluys/ConstellationLines) as a separate Sky Culture
@@ -145,6 +145,13 @@ Some random googling shows that the VB problem exists in other projects too (e.g
 - https://apollo.astro.amu.edu.pl/PAD/pmwiki.php?n=Dybol.JPLEph:  
 **do notice following phrase:** *"According to JPL fortran asc2eph.f (lines 101-102 and 197-198) I added new lines handling RPT and TPT arrays. "*. This is the typical meta issue that vendor branching tries to solve.
 Although some examples above are unlikely to ever change - or be very ephemeral (sic) - the reasoning is always: prevent rather than cure, and exercise a lot, until it becomes second nature. Just keep Murphy's Law in mind...
+
+## Actual example: Celestrak
+
+See Celestrak's SGP4 case:
+- README.md
+- the [Celestrak vendor directory](cases/SGP4/vendor/README.md) contains vendor artefacts
+- the [Celestrak vendor branch](https://github.com/axd1967/vendor-branching/tree/vendor/Celestrak) imports pristine vendor artefacts
 
 ## external discussions
 

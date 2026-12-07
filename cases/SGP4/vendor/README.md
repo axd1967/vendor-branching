@@ -12,8 +12,9 @@ Each vendor has its own VENDOR.md file.
 ## Celestrak
 
 Celestrak artefacts to vendor:
-	- query definition
-	- the SGP4 routines
+
+- query definition
+- the SGP4 routines (that corrected - for example - the alpha5 bug a while ago)
 
 ## CCSDS OMM
 
@@ -21,19 +22,22 @@ Celestrak artefacts to vendor:
 
 Note: https://spacedatastandards.org is the GitHub pages site of https://github.com/DigitalArsenal/spacedatastandards.org.
 
-This case is focused on SGP4, which needs OMM data.
+This case is focused on SGP4 + C++, which needs OMM data.
 
 Although CCSDS exposes a Git repo, we need only a subset. What we need to vendor are:
 
-	- OMM documentation
-	- OMM format definition
-	- OMM parsers/decoders
+- OMM documentation
+- OMM format definition
 
 ## TLE/OMM decoders of SDS
 
+- OMM XML parsers/decoders
+
 TLE data is a major data source for SGP4.
 
-SDS provide the schema as well as decoders for various formats that replace the legacy TLE format. Therefore, if possible, use the VB approach rather than bluntly copy-paste their artefacts.
+SDS provide the schema as well as decoders for various formats that replace the legacy TLE format. Therefore, if possible, use the VB approach rather than bluntly copy-paste their artefacts directly into your source tree. Instead, **merge** to your source tree and adapt.
+
+---
 
 See also
 

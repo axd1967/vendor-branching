@@ -39,9 +39,9 @@ GitHub forks should be safe as long as they keep merging...
 
 But they too have to be merged somehow in their own project, and that's where Vendor Branching kicks in. Unknowingly, users modifying their version *are actually using the VB approach* because their vendor branch is no more than the remote branch.
 
-## Celestrak: the SGP4 reference
+## Celestrak
 
-- [Celestrak.org](https://celestrak.org/) provides TLE data
+- [Celestrak.org](https://celestrak.org/) provides TLE data. To query it, one needs to use its HTTPS API.
 - the [Celestrak GitHub repository](https://github.com/CelesTrak/fundamentals-of-astrodynamics) provides SGP4 (and other) routines.
 
 At least for the small fish, I'd say. I cannot imagine [SPICE](https://naif.jpl.nasa.gov/naif/toolkit.html), [STK](https://en.wikipedia.org/wiki/Systems_Tool_Kit), NORAD or USAF even taking the slightest notice of the VB approach...
