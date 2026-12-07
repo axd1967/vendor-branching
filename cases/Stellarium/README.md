@@ -26,13 +26,20 @@ All URLs below link to the `master` version, which - ideally - may have dealt wi
 
 ### Examples:
 
-Here are several existing artifacts that (still) get copy-pasted in Stellarium:
+Here are several existing artifacts that (still, and more and more) get copy-pasted in Stellarium without the maintainers understanding the concept and its consequences:
 
-- the [Washington Double Star Catalog](https://www.astro.gsu.edu/wds/) gets copy-pasted (and without metadata). (issue [#425](https://github.com/Stellarium/stellarium/issues/425))
-- https://github.com/Stellarium/stellarium-data/ , examples:
+- the [Washington Double Star Catalog](https://www.astro.gsu.edu/wds/)
+	- issue [#425](https://github.com/Stellarium/stellarium/issues/425)
+	- [PR #5151](https://github.com/Stellarium/stellarium/pull/5151)
+	- gets copy-pasted
+	- without metadata
+	- transformation scripts are hopefully found in the [separate data repository](https://github.com/Stellarium/stellarium-data/tree/master/WDS) but the link is not mentioned
+- more in https://github.com/Stellarium/stellarium-data/, examples:
 	- geonames data [Stellarium data repository](https://github.com/Stellarium/stellarium-data/tags)
 		- copy pasta from https://www.geonames.org/recent-changes.html
 - several places:
+	- https://github.com/Stellarium/stellarium-data/tree/master/hipster/ext_src
+		- [std_image.h has version 2.15 dating 2017](https://github.com/Stellarium/stellarium-data/blob/master/hipster/ext_src/stb/stb_image.h), vendor is at [version 2.34 dating 2026-11](https://github.com/nothings/stb/blob/master/stb_image.h)
 	- a dependency to an external repo: https://github.com/axd1967/stellarium/commit/5f334842ec6205f2cc9d33dfbf6f3c5345c66b92
 	- https://github.com/Stellarium/stellarium/commit/7e2d7a952579cb88e214fd5bc275b5cc457dd94e
 	- https://github.com/Stellarium/stellarium/commit/186b06fa215bd28ea03cc291dc861b552af8d99a (especially https://github.com/Stellarium/stellarium/commit/186b06fa215bd28ea03cc291dc861b552af8d99a#diff-1e7de1ae2d059d21e1dd75d5812d5a34b0222cef273b7c3a2af62eb747f9d20aR756)
