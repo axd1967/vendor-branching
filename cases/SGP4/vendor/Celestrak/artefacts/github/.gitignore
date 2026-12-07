@@ -1,0 +1,24 @@
+.DS_Store
+.idea
+.ipynb_checkpoints/
+__pycache__/
+.coverage
+/venv
+
+# Visual Studio generated files
+.vs/
+FileContentIndex/
+v17/
+*.vsidx
+*.suo
+
+# Visual Studio / .NET build artifacts
+obj/
+bin/
+*.pdb
+*.cache
+*.dll
+*.exe
+*.FileListAbsolute.txt
+*.CopyComplete
+*.CoreCompileInputs.cache
