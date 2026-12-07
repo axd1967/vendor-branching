@@ -13,8 +13,11 @@ Each vendor has its own VENDOR.md file.
 
 Celestrak artefacts to vendor:
 	- query definition
+	- the SGP4 routines
 
 ## CCSDS OMM
+
+(TODO)
 
 Note: https://spacedatastandards.org is the GitHub pages site of https://github.com/DigitalArsenal/spacedatastandards.org.
 

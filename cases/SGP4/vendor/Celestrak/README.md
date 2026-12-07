@@ -2,8 +2,8 @@
 
 Celestrak provides following:
 
-- the SGP4 routines (TODO)
 - an API-like access that is needed by developers wishing to get TLE data
+- the SGP4 routines (TODO)
  
 ## The Celestrak URI template
 
