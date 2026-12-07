@@ -150,10 +150,10 @@ Although some examples above are unlikely to ever change - or be very ephemeral 
 
 The plugin needs
 
-- OMM decoding, provided by CCSDS
-	- vendor artefacts are [here](cases/SGP4/vendor/CCSDS), vendor branch [here](https://github.com/axd1967/vendor-branching/tree/vendor/Celestrak)
 - Celestrak SGP4 propagator routines as well as TLE data, provided by Celestrak
-	- vendor artefacts are [here](cases/SGP4/vendor/Celestrak), vendor branch [here](https://github.com/axd1967/vendor-branching/tree/vendor/CCSDS)
+	- vendor artefacts are [here](/cases/SGP4/vendor/Celestrak), vendor branch [here](https://github.com/axd1967/vendor-branching/tree/vendor/CCSDS)
+- OMM decoding, provided by CCSDS
+	- vendor artefacts are [here](/cases/SGP4/vendor/CCSDS), vendor branch [here](https://github.com/axd1967/vendor-branching/tree/vendor/Celestrak)
 
 ## external discussions
 
