@@ -14,6 +14,7 @@ Vendors often have no idea how to publish artefacts so that they can easily be v
 - PDF containing source code; prefer LaTeX
 - HTML pages
 - tarballs
+- copies of similar artefacts across various media (a combination of web pages, tarballs, repositories, ...) as this adds to the confusion where the latest version of the artfacts actually reside. This creates yet another layer of copy-pasta...
 
 ### Promote VB, combat pure copy-pasting
 
