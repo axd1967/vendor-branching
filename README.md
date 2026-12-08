@@ -167,9 +167,9 @@ Interestingly, one could also use the same concept when "subcontracting" your co
 1. When changes come back you merge those changes in that vendor branch (without changing them); maybe revert some things your removed  earlier in the branch; 
 1. and finally merge to your own `main`.
 
-## external vendors that use your code
+Another example: external vendors that are embedded in a project
 
-Example: https://gcc.gnu.org/git.html?#distrobranches
+In https://gcc.gnu.org/git.html?#distrobranches, vendors are assigned a branch *they* use.
 
 ## Other options, to discuss
 
