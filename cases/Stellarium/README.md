@@ -1,11 +1,11 @@
 # Vendor artifacts in Stellarium
 
-Stellarium is constantly benefiting from open source artifacts and being enriched with text/data/source files that are **copy-pasted** from places outside Stellarium.
+Stellarium was the project that drew my attention to this issue. It is constantly benefiting from open source artifacts and being enriched with text/data/source files that are **copy-pasted** from places outside Stellarium.
 
 This document discusses vendor branching issues in Stellarium.
 
 1. the recipe for a generic vendor branch (VB) strategy is explained [here](../../README.md).
-1. SGP4 related VB aspects are dealt with [here](../SGP4/README.md).
+1. SGP4 related VB aspects (used in the Satellite plugin) are dealt with [here](../SGP4/README.md).
 
 ### The problem
 
@@ -20,7 +20,7 @@ Often this will be easier than CPM. For example, read the root [MAINTAINER_BUSIN
 ## Artefacts that have been copy-pasted into Stellarium
 Please note: this was (and tends to still be) a common, if not standard approach by most contributors. 
 
-Notice how it is not always obvious to trace back original files. In the case of ephemeride routines, these reside in "ancient", core Stellarium files, it is extremely likely that they were copied (and *maybe* recent changes have been manually  and painfully incorporated in Stellarium). One aspect of the recommended vendor branch procedure details how to include such *meta information* so as to help find back the (original, root) source at all times.
+Notice how it is not always obvious to trace back original files. For example, in the case of ephemeride routines, these reside in "ancient", core Stellarium files. These routines likely were copied (and *maybe* recent changes have been manually  and painfully incorporated in Stellarium). One aspect of the recommended vendor branch procedure details how to include such *meta information* so as to help find back the (original, root) source at all times.
 
 All URLs below link to the `master` version, which - ideally - may have dealt with the VB issue...
 
@@ -28,40 +28,50 @@ All URLs below link to the `master` version, which - ideally - may have dealt wi
 
 Here are several existing artifacts that (still, and more and more) get copy-pasted in Stellarium without the maintainers understanding the concept and its consequences:
 
+- the [CREDITS](https://github.com/Stellarium/stellarium/blob/master/CREDITS.md) do list copied artefacts
 - the [Washington Double Star Catalog](https://www.astro.gsu.edu/wds/)
-	- issue [#425](https://github.com/Stellarium/stellarium/issues/425)
-	- [PR #5151](https://github.com/Stellarium/stellarium/pull/5151)
+	- updated in issue [#425](https://github.com/Stellarium/stellarium/issues/425) / [PR #5151](https://github.com/Stellarium/stellarium/pull/5151)
 	- gets copy-pasted
 	- without metadata
 	- transformation scripts are hopefully found in the [separate data repository](https://github.com/Stellarium/stellarium-data/tree/master/WDS) but the link is not mentioned
 - more in https://github.com/Stellarium/stellarium-data/, examples:
 	- geonames data [Stellarium data repository](https://github.com/Stellarium/stellarium-data/tags)
-		- copy pasta from https://www.geonames.org/recent-changes.html
+		- copy pasta from https://www.geonames.org/recent-changes.html ("recent changes"?)
 	- https://github.com/Stellarium/stellarium-data/tree/master/hipster/ext_src
 		- [std_image.h has version 2.15 dating 2017](https://github.com/Stellarium/stellarium-data/blob/master/hipster/ext_src/stb/stb_image.h), vendor is at [version 2.34 dating 2026-11](https://github.com/nothings/stb/blob/master/stb_image.h)
 - various libraries under [src/external](https://github.com/Stellarium/stellarium/tree/master/src/external)
-- references to CdC (eg https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/skychart/cu_catalog.pas#L6572-L6586)
+	- note: [src/external/qtcompress/qzip.cpp](https://github.com/Stellarium/stellarium/tree/master/src/external/qtcompress/qzip.cpp) is a copy from QtGui 2013 and which has itself (sic) been modified
+<!-- FIXME 
+- references to CdC (eg https://github.com/pchev/skychart/blob/b2e4038f70bdff0cf994846aea39dff2c05a03bc/skychart/cu_catalog.pas#L6572-L6586) 
+	- see also https://astronomy.stackexchange.com/questions/48492/how-can-i-convert-a-gaia-magnitude-g-to-johnson-v
+-->
 - [CPM.cmake](https://github.com/cpm-cmake/CPM.cmake). This is a simple example where vendoring can further simplify things. For example, the local history of [CPM.cmake](https://github.com/Stellarium/stellarium/commits/master/cmake/modules/CPM.cmake) is no more than a series of *manual* updates that can perfectly be done with successive vendor drops.
 - copying code
 	- from [Celestia](https://github.com/Stellarium/stellarium/blob/e0750c36b5becfe8704424edb6fd40e5c51531af/ChangeLog#L1444) *(TODO: find out which code that is)*
-	- note: [src/external/qtcompress/qzip.cpp](https://github.com/Stellarium/stellarium/tree/master/src/external/qtcompress/qzip.cpp) is a copy from QtGui 2013 and which has itself (sic) been modified
 - the [JSON parser](https://github.com/Stellarium/stellarium/blob/74b6264d6541f261840a771820262b884a905249/src/core/StelJsonParser.hpp#L28)
 - [quasar data](https://github.com/Stellarium/stellarium/tree/master/plugins/Quasars/util/quasars.tsv)
-- Almagest data (minor fixes, of course - this is essentially frozen data)
-- HTC algorithms (Helene, Telesto, and Calypso (Lagrangian satellites of Dione) 
-	- taken from [IMCCE](ftp://ftp.imcce.fr/pub/ephem/satel/htc20/htc20.f) ? )
+- Almagest data (minor fixes, of course - this is essentially frozen data). But is Stellarium the holder/manager for this data?
+- [HTC algorithms](https://github.com/Stellarium/stellarium/blob/master/src/core/planetsephems/htc20b.c) (Helene, Telesto, and Calypso (Lagrangian satellites of Dione) 
+	- based on [IMCCE](ftp://ftp.imcce.fr/pub/ephem/satel/htc20/htc20.f) ? )
 - The SPG4 routines
 	- please see also the [SGP4 case](cases/SGP4/README.md)
-	- the [gsatellite directory](https://github.com/Stellarium/stellarium/tree/master/plugins/Satellites/src/gsatellite) seems to contain a lot of external code that has been modified locally.
+	- the [gsatellite directory](https://github.com/Stellarium/stellarium/tree/master/plugins/Satellites/src/gsatellite) contains a lot of external code that has been modified locally
 	- used in the [satellite plugin](https://github.com/Stellarium/stellarium/blob/e75b00e6c249747c198fe0e2badd77a4adab9415/plugins/Satellites/src/Satellites.hpp#L56-L57).
-	- It should be vendored and then adapted  (See Vallado link above)
+	- It should be vendored and then adapted  (Vallado)
 	- Even minor changes should receive the vendor treatment: an example in the [Satellite plugin](https://github.com/Stellarium/stellarium/blob/9910a2f05c52d4d9f351ff490c9bc4d99670df1f/plugins/Satellites/README#L61-L63)
 - and, of course, how could we forget: the [various ephemeris algorithms](https://github.com/Stellarium/stellarium/tree/master/src/core/planetsephems) (examples are also `jpleph.cpp`, `elp82b.h`, `gust86.h`, `htc20b.c` and `vsop87.c`). 
 	- their vendor is [JPL](https://ssd.jpl.nasa.gov/planets/eph_export.html) 
+	- some stuff comes from "[Project Pluto](https://www.projectpluto.com/)"
+		- see also https://www.projectpluto.com/jpl_eph.htm
+		- https://www.projectpluto.com/jpl_eph.htm#eph_differences mentions local modifications due to noon/midnight issues: yet another example where VB might have helped
 	- and VSOP ([FTP](ftp://ftp.imcce.fr/pub/ephem/planets/vsop87)).
 - [Planet.cpp](https://github.com/Stellarium/stellarium/blob/ba80d33d4bc83d72fc15cca53f798cd9439482cf/src/core/modules/Planet.cpp#L1648).
 	- from [SOFA sourcecode](https://www.iausofa.org/) (*Standards Of Fundamental Astronomy*), 
 - tons of tools imported in the web version (https://github.com/Stellarium/stellarium-web-engine/tree/master/ext_src)
+
+All these copied artefacts will understandbly be difficult to convert to vendor branching, although possibly not impossible.
+But the idea should be that at least the *future* intakes of *other* artefacts go via VB.
+Meanwhile someone might one day tackle the task, but it is not urgent, as *"one shouldn't fix what ain't broken"*...
 
 ### example: VSOP87 data; IMCC
 

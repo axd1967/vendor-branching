@@ -1,19 +1,27 @@
 # Notes
 
-## Notes for vendors
+## Advice for vendors
 
 Vendors often have no idea how to publish artefacts so that they can easily be vendor dropped.
 
-Artefacts should be exposed as
+### Artefacts should be exposed as
 
 - repositories (any VCS should be fine)
 - text files (example: https://ssd.jpl.nasa.gov/ftp/eph/planets/other_readers.txt)
 
-Rather than
+### Avoid if possible
 
-- PDF containing source code
+- PDF containing source code; prefer LaTeX
 - HTML pages
 - tarballs
+
+### Promote VB, combat pure copy-pasting
+
+- promote the Vendor Branch approach rather than just let other projects copy your stuff
+- You can't prevent copy-pasting, but it will help THEM as well as YOU
+- It's a win-win situation
+
+Maybe add it to your CONTRIBUTING page?
 
 ## Notes for vendor dropping
 
