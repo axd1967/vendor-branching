@@ -121,14 +121,13 @@ The vendor branch approach could also work for users that want to keep track of 
 	- this will prevent having to correct bugs such as "Alpha5" issues.
 	- the original code was copy-pasted [here](https://github.com/Stellarium/stellarium/tree/master/plugins/Satellites/src/gsatellite).
 - An upcoming Gaia DR3 draft patch by SceneryMC uses explicit references to two external repositories.
-See [Gaia DR3 PR](https://github.com/Stellarium/stellarium/pull/4991)... It refers to forked code from
+See [Gaia DR3 PR](https://github.com/Stellarium/stellarium/pull/4991)... Refers to forked code from
 	- Henry Leung (https://github.com/henrysky/stellarium_star_catalogs)
 	- "SceneryMC" himself refers to artefacts in his repo (https://github.com/SceneryMC/stellarium_star_catalogs) (which - sic - forks off Leung's...)
 	- `parse_hip_catalog.py`
 	- `simbad_query_hipsaohdhr.py`
 	- `py/geodesic.py`
-Note: Henry Leung - whose repo is forked by SceneryMC - has a bad habit of renaming files. This makes vendoring more difficult although Git should be able to handle it.
-A branch has been pushed [here](https://github.com/axd1967/stellarium/tree/PR-4991-with-vendoring) to convert the Gaia DR3 PR to a "vendor compliant" approach.
+A branch with suggested vendoring has been pushed [here](https://github.com/axd1967/stellarium/tree/PR-4991-with-vendoring) to convert the Gaia DR3 PR to a "vendor compliant" approach.
 
 ## Potential candidates for using vendor branching, other examples
 
