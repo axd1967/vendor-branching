@@ -1,6 +1,6 @@
 # Vendor branching : importing external artifacts in a smarter way than only via copy-pasta
 
-Webpage: https://axd1967.github.io/vendor-branching/
+Webpage: https://axd1967.github.io/vendor-branching/  
 Should some links not work correctly, go to the repo: https://github.com/axd1967/vendor-branching
 
 Author: [alex](https://axd1967.github.io/)
@@ -36,6 +36,18 @@ Please read [this page](TEST.md) to find out.
 *You may use vendor branching to do that :-J*
 
 ---
+
+## The essential steps
+
+1. Track external changes in vendor branches by successive imports and vendor tags
+1. Do not modify anything in vendor branches
+1. **Vendor branches are merged to main**
+1. **... were changes can be applied if needed**
+1. A *local* file tracks *metadata* about the vendor artefacts so that the vendor artefacts can always be found (until they vanish).
+1. Feel for contributing to the vendor code? Branch off the vendor branch, send the patch and merge locally. (Remember that the next vendor drop might generate conflicts)
+1. All this needs basic VCS mastery.
+
+See the page [systems](systems/README.md) for the more detailed steps using various VCS.
 
 ## Introduction
 
@@ -145,19 +157,6 @@ Importing external artefacts in vendor branches will also provide insight in wha
 Even if you think you will never change anything (which cannot be guaranteed), applying the VB pattern will promote the practice.
 
 This is in fact an important version control pattern.
-
-## The essential steps
-
-1. Track external changes in vendor branches by successive imports and vendor tags
-1. Do not modify anything in vendor branches
-1. Updates in successive vendor artefact versions can be detected via diffs
-1. ... and merged to local branches (and finally end up in your project's `main` branch)
-1. **... where changes can be applied.**
-1. A *local* file (or script) tracks metadata about the vendor artefacts so that the vendor artefacts can always be found (until they vanish).
-1. Feel for contributing to the vendor code? Branch off the vendor branch, send the patch and merge locally. (Remember that the next vendor drop might generate conflicts)
-1. All this needs basic VCS mastery.
-
-See the page [systems](systems/README.md) for the more detailed steps using various VCS.
 
 ## As a side note: the reverse situation: you are the vendor
 

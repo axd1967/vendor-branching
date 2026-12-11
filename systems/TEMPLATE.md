@@ -17,7 +17,8 @@
 # (The `export V_` prefix allows `env|grep V_`)
 # (The default values should allow you to create a vendor branch of this project)
 
-# METADATA
+###############################################################
+# METADATA on the vendor
 
 export V_VENDOR=axd1967
 export V_REPO=vendor-branching
@@ -25,28 +26,30 @@ export V_VENDOR_REPO=$V_VENDOR/$V_REPO
 export V_URL=https://github.com/$V_VENDOR/$V_REPO
 
 ###############################################################
-# a vendor drop script file might simplify life of fellow developers and could probably also use these:
-
-###############################################################
 # when you already use Git
 
-git ls-remote $V_URL 
+git ls-remote $V_URL
 
 read -p 'select a ref to import: ' V_REF
 
 ###############################################################
 # use this if you plan an alien vendor drop (the "poor man's" approach)
-# - if you don't use Git
-# - or are using Git but still want to try an alien vendor drop
+# 	- if you don't use Git
+# 	- or are using Git but still want to try an alien vendor drop
 
-# navigate to 
-# https://github.com/axd1967/vendor-branching/tags
-# https://github.com/axd1967/vendor-branching/branches
+# find the needed zip files at 
+
+```
+- https://github.com/axd1967/vendor-branching/tags
+- https://github.com/axd1967/vendor-branching/branches (green Code button/dropdown of each branch)
+- (or use `HEAD`)
+
+```
 
 export V_ZIPFILE_URL=$V_URL/archive/$V_REF.zip
 
 ###############################################################
-# define some more variables
+# define local variables
 
 export V_LOCAL_VENDOR_DIR=vendor/$V_VENDOR/$V_REPO
 export V_VENDOR_BRANCH=vendor/$V_VENDOR/$V_REPO/source # to distinguish from $VENDOR/contrib branches
@@ -56,20 +59,12 @@ read -p 'how do you want to tag this drop? (eg vendor/$V_VENDOR/$V_REPO/$V_REF) 
 # and possibly
 export V_LOCAL_ROOT=(root of repo)
 
-###############################################################
-# example vendor scripts can be found at:
-
-# https://gitlab.com/axd/vendor-branching/-/blob/master/vendor/vendor-branching/VENDOR.sh?ref_type=heads
-# https://chiselapp.com/user/axd/repository/vendor-branching/file?name=vendor/axd1967/vendor-branching/VENDOR.sh&ci=tip
-
-###############################################################
-# if you want to go deeper, also include SBOM info (see [NOTES](NOTES.md))
-
-###############################################################
-# a vendor file should also list the successive vendor drops because that information is not available to someone not using the same VCS
-#
-
 ```
+
+Example vendor scripts can be found at:
+
+- https://gitlab.com/axd/vendor-branching/-/blob/master/vendor/vendor-branching/VENDOR.sh?ref_type=heads
+- https://chiselapp.com/user/axd/repository/vendor-branching/file?name=vendor/axd1967/vendor-branching/VENDOR.sh&ci=tip
 
 The following sequence is almost identical for creating as well as updating a vendor and could serve as a compact generic checklist too.
 
