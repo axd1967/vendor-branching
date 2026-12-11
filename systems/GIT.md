@@ -2,27 +2,42 @@
 
 The following sequence is almost identical for creating as well as updating a vendor.
 
+```
+export V_VENDOR=axd1967
+export V_REPO=vendor-branching
+export V_VENDOR_REPO=$V_VENDOR/$V_REPO
+export V_URL=https://github.com/$V_VENDOR/$V_REPO
+
+git ls-remote $V_URL 
+read -p 'select a ref to import: (without /refs/*/ if using git subtree) ' V_REF
+
+export V_LOCAL_VENDOR_DIR=vendor/$V_VENDOR/$V_REPO
+export V_VENDOR_BRANCH=vendor/$V_VENDOR/$V_REPO/source # to distinguish from $VENDOR/contrib branches
+
+read -p 'how do you want to tag this drop? (eg vendor/$V_VENDOR/$V_REPO/$V_REF) ' V_TAG
+
+```
+
 ## . switch to vendor branch
 
 ```
-git switch [--orphan=]<vendor branch> 
+git switch --orphan=$V_VENDOR_BRANCH
 # if you used the orphan option tro create the branch, you will notice that at this point your project directory is now empty
+# The vendor branch is initially unrelated to your own repository, therefore it must start as an orphan
 
-# only for the first commit
-git commit --allow-empty -m "create vendor XXX"
+# only for the first commit: Git requires an empty commit
+git commit --allow-empty # -m "create vendor $V_VENDOR_REPO"
 ```
 
-- The vendor branch is initially unrelated to your own repository, therefore it must start as an orphan.
-- You need an empty commit.
 
 ## .. "sibling" vendor drop (vendor exposes Git repo)
 
 ```
 # create vendor
-git subtree add --prefix=<path to vendor dir> <vendor URL> <vendor Git ref>
+git subtree add --prefix=$V_LOCAL_VENDOR_DIR $V_URL $V_REF
 
 # update vendor
-git subtree pull --prefix=<path to vendor dir> <vendor URL> <vendor Git ref>
+git subtree pull --prefix=$V_LOCAL_VENDOR_DIR $V_URL $V_REF
 ```
 
 Notes
@@ -32,10 +47,11 @@ Notes
 ## .. "alien" vendor drop (vendor does not expose Git repo)
 
 ```
-cd <vendor dir>
+cd $LOCAL_VENDOR_DIR
 git ls-files -z | xargs -0 rm -f
 
-tar -xzf vendor.tgz
+wget $V_ZIPFILE_URL
+unzip etc
 git add -A -f
 ```
 
@@ -45,12 +61,12 @@ https://github.com/MidnightBSD/src/wiki/Git#vendor-branches has several tips to 
 
 ```
 # only if you didn't use `git subtree`:
-git commit -m "import vendor XXX version YYY"
+git commit # -m "import vendor XXX version YYY"
 
 # tag
-git tag <vendor tag> <vendor branch>
-git push --follow-tags remote <vendor tag>
-git push remote <vendor branch>
+git tag $V_TAG $V_VENDOR_BRANCH
+git push --follow-tags $PROJECT_REMOTE $V_TAG
+git push $PROJECT_REMOTE $V_VENDOR_BRANCH
 ```
 
 ## . switch to task branch
@@ -64,7 +80,7 @@ git switch taskbranch
 Unfortunately the integration is where things can become ugly. That's why you should do this in a task branch.
 
 ```
-git merge --allow-unrelated-histories --no-ff <vendor tag>
+git merge --allow-unrelated-histories --no-ff $V_TAG
 ```
 
 `--allow-unrelated-histories` otherwise first vendor merge won't work.
@@ -81,7 +97,7 @@ edit VENDOR.md
 
 Remember to mention at the very least the vendor URL 
 
-Often, a script will better suit the future developer that will have to perform a new vendor drop.
+Often, a script (even if more hairy) might be better to suit the future developer that will have to perform a new vendor drop.
 You can find an actual Git example in the GitLab fork on [this page](https://gitlab.com/axd/vendor-branching/-/blob/master/vendor/vendor-branching/VENDOR.sh).
 
 

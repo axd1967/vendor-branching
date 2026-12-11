@@ -122,6 +122,7 @@ Suggested vendor contribution branch naming:
 
 ## about the VENDOR file
 
+- The VENDOR file should also list the history of vendor drops because VCS history might not be available (eg when publishing as tarfile).
 - Add and commit a ``VENDOR.md`` file to the merged vendor directory (NOT the original vendor directory) that contains relevant **metadata**
 	- consider including the keyword "VENDOR" somewhere so that it can also be grepped if needed
 	- add instructions to help finding back the source
