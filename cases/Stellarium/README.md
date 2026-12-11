@@ -127,7 +127,9 @@ See [Gaia DR3 PR](https://github.com/Stellarium/stellarium/pull/4991)... Refers 
 	- `parse_hip_catalog.py`
 	- `simbad_query_hipsaohdhr.py`
 	- `py/geodesic.py`
-A branch with suggested vendoring has been pushed [here](https://github.com/axd1967/stellarium/tree/PR-4991-with-vendoring) to convert the Gaia DR3 PR to a "vendor compliant" approach.
+	- A branch with suggested vendoring has been pushed [here](https://github.com/axd1967/stellarium/tree/PR-4991-with-vendoring) to convert the Gaia DR3 PR to a "vendor compliant" approach; 
+	- the vendor directory is [here](https://github.com/axd1967/stellarium/tree/vendor/henrysky/star-catalogs/src/external/stellarium-star-catalogs) and the vendor branch is [here](https://github.com/axd1967/stellarium/tree/PR-4991-with-vendoring/src/external/stellarium-star-catalogs). 
+	- the vendor branches were made without the --orphan option (but using the option is better)
 
 ## Potential candidates for using vendor branching, other examples
 

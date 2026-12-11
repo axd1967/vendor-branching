@@ -11,10 +11,12 @@
 
 -->
 	A VENDOR file should define at least following variables or similar info:
+
 ```
+
 # (The `export V_` prefix allows `env|grep V_`)
-# (The default vaules should allow you to create a vendor branch of this project)
-`	
+# (The default values should allow you to create a vendor branch of this project)
+
 # METADATA
 
 export V_VENDOR=axd1967
@@ -24,7 +26,7 @@ export V_URL=https://github.com/$V_VENDOR/$V_REPO
 
 ###############################################################
 # a vendor drop script file might simplify life of fellow developers and could probably also use these:
-`
+
 ###############################################################
 # when you already use Git
 
@@ -66,6 +68,7 @@ export V_LOCAL_ROOT=(root of repo)
 ###############################################################
 # a vendor file should also list the successive vendor drops because that information is not available to someone not using the same VCS
 #
+
 ```
 
 The following sequence is almost identical for creating as well as updating a vendor and could serve as a compact generic checklist too.
@@ -81,18 +84,17 @@ switch --create $VENDOR_BRANCH
 switch $VENDOR_BRANCH
 ```
 
-For the "why" of the orphan branch, see the [Git page](GIT.md). FIXME: get rid of Git references in the template
-
 ## . empty vendor directory
 
 ```
 cd $LOCAL_VENDOR_DIR
-rm -rfI * # be careful... make sure to cmpletely empty the vendor dir.
+rm -rfI * # be careful... make sure to completely empty the vendor dir.
 ```
 
 ## .. "sibling" vendor drop (i.e. vendor uses XXX)
 
-<!-- using `git subtree` as example. Maybe XXX does not have similar provision, the "alien" drop might be the alternative -->
+<!-- using `git subtree` as example. Maybe XXX does not have similar provision, the "alien" drop might be the only way -->
+
 ```
 
 # first drop
@@ -143,7 +145,7 @@ edit $V_LOCAL_VENDOR_DIR/VENDOR.md # (unless VENDOR.sh runs the vendor drop)
 ```
 
 `VENDOR.md` could also be a `VENDOR.sh` file that executes a vendor drop. 
-As the next vendor drops are similar, a script is recommended! 
+As the next vendor drops are similar, a script is recommended.
 See examples for
 
 - [Git](https://gitlab.com/axd/vendor-branching/-/blob/master/vendor/vendor-branching/VENDOR.sh)
