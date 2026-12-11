@@ -1,4 +1,4 @@
-# Vendor branching : importing external artifacts without copy-pasta
+# Vendor branching : importing external artifacts in a smarter way than only via copy-pasta
 
 Webpage: https://axd1967.github.io/vendor-branching/
 Should some links not work correctly, go to the repo: https://github.com/axd1967/vendor-branching
@@ -48,7 +48,7 @@ There is more: this is related to the concept of the [software supply chain](htt
 
 ## The problem
 
-*In short: copy-pasting artefacts is a seemingly easy way to get things imported in a project. The problem is the maintainance effort that will follow. Do not assume the data is "written in stone" and will never change any more (be it inside your project or externally). Instead, every time you import anything from outside your project, be it code or data, ***do not bluntly copy-paste***; don't just create a "fork" of foreign artefacts unless there really is no other way.*
+*In short: copy-pasting artefacts ("stuffing in some subdirectory") is a seemingly easy way to get things imported in a project. The problem is the maintainance effort that will follow. Do not assume the data is "written in stone" and will never change any more (be it inside your project or externally). Instead, every time you import anything from outside your project, be it code or data, ***do not bluntly copy-paste***; don't just create a "fork" of foreign artefacts unless there really is no other way.*
 
 Unless you want to produce a hostile fork...
 
