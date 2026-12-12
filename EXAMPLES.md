@@ -39,6 +39,7 @@ Note that these and following examples are likely "lost causes"... Because it is
 		- http://www.JavaScriptLint.com (502...)
 	- JQuery seems to be a much-copy-pasta'ed library...
 	- I'm stopping here because several other files already refer to other vendors...
+	- several http links are dead; this is another issue: outdated links. a bot should regularly check for dead links and trigger a manual process to update these (maybe try to find the source), or declare them formally dead. Note to self: maybe check how Wikipedia deals with dead links?
 - Neobot ;-)
 - see also the [special cases](cases/README.md)
 	- https://github.com/Stellarium/stellarium/discussions/1856
