@@ -32,17 +32,6 @@ Many source code comments also refer to countless pages that have disappeared, s
 
 - referring to external libraries is wrong
 	- in src/core/modules/AtmosphereShowMySky.cpp: "// ShowMySky library API is documented online at https://10110111.github.io/CalcMySky/showmysky-api.html" -> this should be taken in a vendor branch instead.
-- to be confirmed: data from https://stellarium.org:
-	- https://stellarium.org/json/MeteorShowers.json (copy of imo.net)
-	- https://www.stellarium.org/json/exoplanets.json
-	- https://stellarium.org/json/novae.json
-	- https://stellarium.org/json/pulsars.json
-	- https://stellarium.org/json/quasars.json
-	- https://stellarium.org/json/supernovae.json
-	- HIPS 
-	- data.stellarium.org/surveys/dss
-	- https://data.stellarium.org/surveys/hipslist
-	- TOAST data
 - other plugins
 	- plate solver: http://nova.astrometry.net/
 	- nebula textures: https://nova.astrometry.net
@@ -59,6 +48,17 @@ Many source code comments also refer to countless pages that have disappeared, s
 		- copy pasta from https://www.geonames.org/recent-changes.html ("recent changes"?)
 	- https://github.com/Stellarium/stellarium-data/tree/master/hipster/ext_src
 		- [std_image.h has version 2.15 dating 2017](https://github.com/Stellarium/stellarium-data/blob/master/hipster/ext_src/stb/stb_image.h), vendor is at [version 2.34 dating 2026-11](https://github.com/nothings/stb/blob/master/stb_image.h)
+- more to be confirmed: data from https://stellarium.org:
+	- https://stellarium.org/json/MeteorShowers.json (copy of imo.net)
+	- https://www.stellarium.org/json/exoplanets.json
+	- https://stellarium.org/json/novae.json
+	- https://stellarium.org/json/pulsars.json
+	- https://stellarium.org/json/quasars.json
+	- https://stellarium.org/json/supernovae.json
+	- HIPS 
+	- data.stellarium.org/surveys/dss
+	- https://data.stellarium.org/surveys/hipslist
+	- TOAST data
 - various libraries under [src/external](https://github.com/Stellarium/stellarium/tree/master/src/external)
 	- note: [src/external/qtcompress/qzip.cpp](https://github.com/Stellarium/stellarium/tree/master/src/external/qtcompress/qzip.cpp) is a copy from QtGui 2013 and which has itself (sic) been modified
 <!-- FIXME 
@@ -67,7 +67,8 @@ Many source code comments also refer to countless pages that have disappeared, s
 -->
 - [CPM.cmake](https://github.com/cpm-cmake/CPM.cmake). This is a simple example where vendoring can further simplify things. For example, the local history of [CPM.cmake](https://github.com/Stellarium/stellarium/commits/master/cmake/modules/CPM.cmake) is no more than a series of *manual* updates that can perfectly be done with successive vendor drops.
 - copying code
-	- plugins/RemoteControl/src/qtwebapp?
+	- plugins/RemoteControl/src/qtwebapp ?
+	- plugins/RemoteControl/webroot ?
 	- solar system editor
 		- references to 
 			- https://minorplanetcenter.net/iau/info/CometOrbitFormat.html
