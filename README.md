@@ -1,7 +1,6 @@
 # Vendor branching : importing external artifacts in a smarter way than only via copy-pasta
 
-Webpage: https://axd1967.github.io/vendor-branching/  
-Should some links not work correctly, go to the repo: https://github.com/axd1967/vendor-branching
+The webpage is easier to read: https://axd1967.github.io/vendor-branching/  
 
 Author: [alex](https://axd1967.github.io/)
 
