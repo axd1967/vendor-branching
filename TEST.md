@@ -25,3 +25,5 @@ The way the vendor drop is done is not relevant (even if it is not always trivia
 git submodules and git subtree could also be accepted as answers, but the concept should be understood. Ask what if subtree or submodules are not available.
 
 Please consider filling in the anonymous [survey](https://docs.google.com/forms/d/e/1FAIpQLSd-cXMhKDxawUUUaBUl9JRiNM1swf-GBgToE8HjgAZC3ZnjCQ/viewform?usp=dialog)!
+
+Nobody fills in the test... Obviously it is considered too simple, not worthwhile.

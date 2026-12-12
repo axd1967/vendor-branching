@@ -26,8 +26,28 @@ All URLs below link to the `master` version, which - ideally - may have dealt wi
 
 ### Examples:
 
-Here are several existing artifacts that (still, and more and more) get copy-pasted in Stellarium without the maintainers understanding the concept and its consequences:
+Here are several existing artifacts that (still, and more and more) get copy-pasted in Stellarium without the maintainers understanding the concept and its consequences.
 
+Many source code comments also refer to countless pages that have disappeared, such as http://astro.ukho.gov.uk/nao/lvm/Table-S15.2020.txt. So if these values change, we will not know.
+
+- referring to external libraries is wrong
+	- in src/core/modules/AtmosphereShowMySky.cpp: "// ShowMySky library API is documented online at https://10110111.github.io/CalcMySky/showmysky-api.html" -> this should be taken in a vendor branch instead.
+- to be confirmed: data from https://stellarium.org:
+	- https://stellarium.org/json/MeteorShowers.json (copy of imo.net)
+	- https://www.stellarium.org/json/exoplanets.json
+	- https://stellarium.org/json/novae.json
+	- https://stellarium.org/json/pulsars.json
+	- https://stellarium.org/json/quasars.json
+	- https://stellarium.org/json/supernovae.json
+	- HIPS 
+	- data.stellarium.org/surveys/dss
+	- https://data.stellarium.org/surveys/hipslist
+	- TOAST data
+- other plugins
+	- plate solver: http://nova.astrometry.net/
+	- nebula textures: https://nova.astrometry.net
+	- solar system editor
+	- GRS data?
 - the [CREDITS](https://github.com/Stellarium/stellarium/blob/master/CREDITS.md) do list copied artefacts
 - the [Washington Double Star Catalog](https://www.astro.gsu.edu/wds/)
 	- updated in issue [#425](https://github.com/Stellarium/stellarium/issues/425) / [PR #5151](https://github.com/Stellarium/stellarium/pull/5151)
@@ -47,6 +67,15 @@ Here are several existing artifacts that (still, and more and more) get copy-pas
 -->
 - [CPM.cmake](https://github.com/cpm-cmake/CPM.cmake). This is a simple example where vendoring can further simplify things. For example, the local history of [CPM.cmake](https://github.com/Stellarium/stellarium/commits/master/cmake/modules/CPM.cmake) is no more than a series of *manual* updates that can perfectly be done with successive vendor drops.
 - copying code
+	- plugins/RemoteControl/src/qtwebapp?
+	- solar system editor
+		- references to 
+			- https://minorplanetcenter.net/iau/info/CometOrbitFormat.html
+			- http://www.minorplanetcenter.org/iau/Ephemerides/Comets/Soft00Cmt.txt
+			- http://www.minorplanetcenter.org/iau/Ephemerides/Bright/2010/Soft00Bright.txt
+			- https://pds-smallbodies.astro.umd.edu/data_sb/resources/designation_formats.shtml ?
+			- https://minorplanetcenter.net/iau/info/PackedDes.html ?
+			- https://www.minorplanetcenter.net/iau/MPCORB/AllCometEls.txt ?
 	- from [Celestia](https://github.com/Stellarium/stellarium/blob/e0750c36b5becfe8704424edb6fd40e5c51531af/ChangeLog#L1444) *(TODO: find out which code that is)*
 - the [JSON parser](https://github.com/Stellarium/stellarium/blob/74b6264d6541f261840a771820262b884a905249/src/core/StelJsonParser.hpp#L28)
 - [quasar data](https://github.com/Stellarium/stellarium/tree/master/plugins/Quasars/util/quasars.tsv)
