@@ -32,6 +32,12 @@ These still copy-paste or clone etc but the artefacts are not stored in the repo
 
 Note that these and following examples are likely "lost causes"... Because it is not easy to change a project once a direction has been chosen.
 
+- [DGS](https://www.dragongoserver.net/forum/read.php?forum=10&thread=53713): 
+	- https://sourceforge.net/p/dragongoserver/dgs-main/ci/master/tree/js/ is the first obvious candidate for copy-pasta:
+		- https://sourceforge.net/p/dragongoserver/dgs-main/ci/master/tree/js/lang-ext.js refers to https://github.com/jkk/eidogo/blob/master/player/js/lang.js
+	- https://sourceforge.net/p/dragongoserver/dgs-main/ci/master/tree/js/jslint-dgs.conf
+		- http://www.JavaScriptLint.com (502...)
+	- I'm stopping here because several other files already refer to other vendors...
 - Neobot ;-)
 - see also the [special cases](cases/README.md)
 	- https://github.com/Stellarium/stellarium/discussions/1856
