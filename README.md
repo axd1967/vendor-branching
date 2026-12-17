@@ -1,6 +1,6 @@
 # Vendor branching : importing external artifacts in a smarter way than only via copy-pasta
 
-The webpage is easier to read: https://axd1967.github.io/vendor-branching/  
+The GitHub Pages mode is easier to read: https://axd1967.github.io/vendor-branching/  
 
 Author: [alex](https://axd1967.github.io/)
 
@@ -12,10 +12,25 @@ Author: [alex](https://axd1967.github.io/)
 And an interactive one: https://nesbitt.io/xkcd-2347/
 
 ## TL;DR?
-Just read [this very short Wikipedia paragraph](https://en.wikipedia.org/wiki/Branching_\(version_control\)#Vendor_branching) that explains the concept.
+
+This is not a normal software project. You won't find scripts to solve your problem. This project tries to 
+
+- *explain* the vendor branch pattern
+- *demonstrate* and *implement* vendor branches (have a look at the branches in the [sibling projects](FORKING.md))
+- if you really want to see some code, search in the sibling projects
+
+Don't know what VB is? Read [this very short Wikipedia paragraph](https://en.wikipedia.org/wiki/Branching_\(version_control\)#Vendor_branching) that explains the concept.
+
 Still here? Read another [Wikipedia paragraph](https://en.wikipedia.org/wiki/Software_rot#Forked_online_forum_example) to find out why it is an important pattern.
 
 > The problem is comparable to people realizing they need tables to run their business. So they think ... *"Spreadsheets, that's what i need!"* And many years later some still don't understand they should have chosen the database path. The brave ones face the challenge to convert spreadsheets to databases. Many will never make the shift.
+
+## Is VB relevant for your project?
+
+1. do you want to **copy** things ("stuff it somewhere") and there is no package manager to help you?
+1. will the things you refer to in your code comments disappear in the future? *(actually, we all know most of the Internet is ephemeral, so even this question is not really relevant...)*
+
+If you reply 'yes' to any of those questions, hop onboard.
 
 ## Big projects that use VB
 
@@ -30,7 +45,7 @@ Please read [this page](TEST.md) to find out.
 
 ---
 
-# Fork it [here](FORKING.md)!
+# Fork it [here](FORKING.md) and contribute with your preferred VCS!
 
 *You may use vendor branching to do that :-J*
 
@@ -59,9 +74,7 @@ There is more: this is related to the concept of the [software supply chain](htt
 
 ## The problem
 
-*In short: copy-pasting artefacts ("stuffing in some subdirectory") is a seemingly easy way to get things imported in a project. The problem is the maintainance effort that will follow. Do not assume the data is "written in stone" and will never change any more (be it inside your project or externally). Instead, every time you import anything from outside your project, be it code or data, ***do not bluntly copy-paste***; don't just create a "fork" of foreign artefacts unless there really is no other way.*
-
-Unless you want to produce a hostile fork...
+*In short: copy-pasting artefacts ("stuffing in some subdirectory") is a seemingly easy way to get things imported in a project. but you will paye the price later:  the problem is the maintainance effort that will follow. Do not assume the stuff you copied is "written in stone" and will never change any more (be it inside your project or externally). Instead, every time you import anything from outside your project, be it code or data, do not bluntly copy-paste but try to apply VB.*
 
 Sometimes this problem is then solved by manual labor: porting external changes is a laborous approach prone to bugs. **Extremely instructive use cases are presented on [Wikipedia](https://en.wikipedia.org/wiki/Software_rot#Forked_online_forum_example)**.
 
@@ -129,15 +142,45 @@ Also, package managers are not always the easiest way to deal with vendors, some
 
 And sometimes there will be no package manager provided with the artefact. Often, the artefacts will live in zip or PDF files or HTML pages...
 
+### counter examples
+
+Following could not be verified but might be similar to VB (but far more complex):
+
+- Quilt:
+	- https://wiki.debian.org/UsingQuilt
+	- https://www.debian.org/doc/manuals/maint-guide/modify
+
 ## Another solution: patches
 
 The idea is not to import the vendor artefacts, but create (and store in the repo) patches that patch the vendor at compile/make/... whatever time.
 
 An advanced solution might be [Not-forking](https://lumosql.org/src/not-forking/doc/trunk/README.md).
 
+- https://shearer.org/articles/not-forking/
+- https://codeberg.org/Not-forking/not-forking
+- https://lumosql.org/src/not-forking/doc/trunk/README.md
+- https://dl.acm.org/doi/10.1145/280277.280280
+- complex!
+
+## attempts to solve the issue
+
+- https://gitslave.sourceforge.net/
+- https://danielcestari.com/git-external/
+- https://github.com/polka-dot-cat/clowder
+- https://github.com/ingydotnet/git-subrepo
+- https://github.com/jmnavarrol/python-multigit
+- https://github.com/jmnavarrol/simplest-git-subrepos
+
+See more solutions on the [examples](EXAMPLES.md) page.
+
 ## And now the KISS solution: **vendor branching**!
 
-Prior note: it is obvious that the problem is widespread, and it is unlikely that the affected projects will change the chosen path *(don't fix what isn't broken?)*... So this whole discussion is mainly oriented to those who are still fresh in the discipline... And especially towards devs that are about to commit a "copy-paste offence".
+Prior notes
+
+1. it is obvious that the problem is widespread, 
+2. it is unlikely that the affected projects will change the chosen path *(don't fix what isn't broken?)*... 
+
+So this whole discussion is mainly oriented to those who are still fresh in the discipline... And especially towards devs that are about to commit a "copy-paste offence".
 
 **Vendor branching is far easier to work with** than working with package managers, as all the required knowledge resides in how to work with branching (and merging).
 
@@ -171,7 +214,7 @@ In https://gcc.gnu.org/git.html?#distrobranches, vendors are assigned a branch *
 
 ## Other options, to discuss
 
-- clone the vendor into a separate repository
+- clone the vendor into a *separate* repository
 	- and import that as a submodule or vendor directory
 	- inconvenience is that each developer has to do a clone or deal with submodules
 - the monorepo approach
@@ -209,8 +252,6 @@ In https://gcc.gnu.org/git.html?#distrobranches, vendors are assigned a branch *
 
 - https://en.wikipedia.org/wiki/Upstream_(software_development)
 - https://en.wikipedia.org/wiki/Dependency_hell
-- https://shearer.org/articles/not-forking/
-- https://lumosql.org/src/not-forking/
 - https://reproducible-builds.org/docs/volatile-inputs/
 - https://reproducible-builds.org/
 - https://medium.com/@larsxschneider/talk-dont-fork-743a1253b8d

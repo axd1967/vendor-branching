@@ -156,17 +156,22 @@ Git tips (TO CONFIRM and maybe to move out of this file):
 *TODO: replace with ``.gitattributes`` ?*
 
 - check line ending handling
+
 ```
 	git config --get-all --show-origin core.autocrlf # empty == 'false'
 	git config --get-all --show-origin core.safecrlf # empty == 'false'
 	git config --get-all --show-origin core.eol # empty = 'native'
 ```
+
 - make sure...
 - as a **Windows** developer, that CRLF is converted to LF when comitting:
+
 ```
 	$ git config --global core.autocrlf true
 ```
+
 - as a **Linux** dev, ensure that
+
 ```
 	git config --global core.autocrlf input
 ```

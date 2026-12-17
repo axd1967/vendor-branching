@@ -279,6 +279,7 @@ When modifying vendor code, stick to the vendor coding style/conventions. Rewrit
 	- v1.1 should fork off v1 
 	- v2.1 off v2
 	- but how to integrate these into `master`?
+- another issue: what if the vendor also uses vendoring (and especially: also publishes the vendor material)? Answer [here](https://github.com/axd1967/vendor-branching/issues/10)...
 
 - [git subtree merging](https://git-scm.com/book/en/v2/Git-Tools-Advanced-Merging.html#_subtree_merge) (which is not the same as the `git subtree` command), applies to vendors using Git only ("sibling vendors").
 - how to convert existing (modified or not) code to a vendor branch`
