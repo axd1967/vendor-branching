@@ -256,6 +256,8 @@ In https://gcc.gnu.org/git.html?#distrobranches, vendors are assigned a branch *
 - https://reproducible-builds.org/
 - https://medium.com/@larsxschneider/talk-dont-fork-743a1253b8d
 
+- could VB be positioned as a relatively neglected form of software reuse and evolution management?
+
 ![image](images/xkcd/519px-disclaimer_2x.png)
 
 > You say no human would reply to a forum thread about Tom Bombadil by writing and editing hundreds of words of text, complete with formatting, fancy punctuation, and two separate uses of the word 'delve'. Unfortunately for both of us, you are wrong. [explainxkcd](https://www.explainxkcd.com/wiki/index.php/3126:_Disclaimer)
