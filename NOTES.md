@@ -42,6 +42,7 @@ Also, it is not that trivial; it demands focus to run all the steps.
 It should become explicit part of every VCS, even if several other VCS do mention it:
 
 - CVS is the only VCS I'm aware of that explicitly deals with vendor branching via the [import](https://www.gnu.org/software/trans-coord/manual/cvs/html_node/import.html#import) command. (See also [Tracking sources](https://www.gnu.org/software/trans-coord/manual/cvs/html_node/Tracking-sources.html#Tracking-sources)). But it is possible that CVS might not be able to handle file renamings?
+- **it looks like CVS is the only VCS that has vendor branching "baked in". it looks like the concept has been overlooked by later VCS**
 - Git has Git-specific support:
 	- submodules are designed to help in vendor management, 
 		- but this is restricted to Git vendor repos
