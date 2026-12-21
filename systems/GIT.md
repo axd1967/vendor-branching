@@ -180,6 +180,7 @@ See also
 
 - `git help config`
 - https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration
+- https://github.com/progit/progit2/issues/2109
 - https://adaptivepatchwork.com/2012/03/01/mind-the-end-of-your-line/
 - https://docs.github.com/en/get-started/git-basics/configuring-git-to-handle-line-endings
 
