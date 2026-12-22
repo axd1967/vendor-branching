@@ -8,7 +8,7 @@ Feel free to suggest more examples. I'm especially looking for GOOD examples.
 
 Projects that use the Vendor Branching approach.
 
-- AOSP? To confirm: https://android.googlesource.com/platform/libcore/+/HEAD/tools/expected_upstream/README.md
+- AOSP? To confirm: https://android.googlesource.com/platform/libcore/+/HEAD/tools/expected_upstream/README.md. `ojluni` is "OpenJDK + libcore". VB is used to incorporate Java class-library implementations originating from OpenJDK, while adapting them where necessary for Android.
 - FreeBSD. Evidence [here](https://docs.freebsd.org/en/articles/committers-guide/#vendor-import-git), [here](https://docs.freebsd.org/en/articles/committers-guide/#vendor-import-git) and [here]((https://docs.freebsd.org/en/articles/committers-guide/#vendor-import-git). Note that they use `git subtree` and a 2-step approach: each vendor is vendored in their own repo, and those repos are then vendored in the main project.
 <!-- - GCC: [here](https://gcc.gnu.org/gitwrite.html?#vendor); see scripts [git-add-vendor-branch.sh](https://github.com/gcc-mirror/gcc/blob/master/contrib/git-add-vendor-branch.sh) and [git-fetch-vendor.sh](https://github.com/gcc-mirror/gcc/blob/master/contrib/git-fetch-vendor.sh) -->
 - MidnightBSD: see [here](https://github-wiki-see.page/m/MidnightBSD/src/wiki/Git)
