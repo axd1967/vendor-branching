@@ -34,6 +34,7 @@ If you reply 'yes' to any of those questions, hop onboard.
 
 ## Big projects that use VB
 
+- **Android Open Source Project**: see [here](https://android.googlesource.com/platform/libcore/+/HEAD/tools/expected_upstream/README.md) for just one example
 - **FreeBSD** is probably the best example. [Here](https://cgit.freebsd.org/src/refs) is their vendor branch structure, just search for `vendor` on that page. [Here](https://docs.freebsd.org/en/books/developers-handbook/policies/#policies-contributed) and [here](https://docs.freebsd.org/en/articles/committers-guide/#vendor-import-git) they explain the vendor branch procedure. Notable vendors: **zlib**, **clang**, **gcc**, **libyaml**, ...
 <!-- - **GCC**: evidence [here](https://gcc.gnu.org/gitwrite.html?#vendor) -->
 - **MidnightBSD**: see [here](https://github-wiki-see.page/m/MidnightBSD/src/wiki/Git)
