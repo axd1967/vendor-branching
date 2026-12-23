@@ -68,3 +68,4 @@ HERE
 
 And merge to master.
 
+Keep an eye on https://github.com/CelesTrak/fundamentals-of-astrodynamics/issues?q=label%3AC%2B%2B
