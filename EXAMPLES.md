@@ -33,7 +33,7 @@ Note that these and following examples are likely "lost causes"... Because it is
 		- https://sourceforge.net/p/dragongoserver/dgs-main/ci/master/tree/js/lang-ext.js refers to https://github.com/jkk/eidogo/blob/master/player/js/lang.js
 	- https://sourceforge.net/p/dragongoserver/dgs-main/ci/master/tree/js/jslint-dgs.conf
 		- http://www.JavaScriptLint.com (502...)
-	- JQuery seems to be a much-copy-pasta'ed library...
+	- JQuery seems to be a much-copy-pasta'ed library... According to Google, JQuery is no longer needed as modern web browsers and native JavaScript have adopted almost all the features jQuery was originally created to provide.
 	- I'm stopping here because several other files already refer to other vendors...
 	- several http links are dead; this is another issue: outdated links. a bot should regularly check for dead links and trigger a manual process to update these (maybe try to find the source), or declare them formally dead. Note to self: maybe check how Wikipedia deals with dead links?
 - Neobot contains copy-pasta:
