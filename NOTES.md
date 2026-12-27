@@ -71,6 +71,7 @@ It should become explicit part of every VCS, even if several other VCS do mentio
 	- see also 
 		- https://fossil-scm.org/forum/forumpost/82b4e73732
 		- https://fossil-scm.org/forum/forumpost/ea0647806364f000 (although this deals with "read-only" artefacts)
+		- https://fossil-scm.org/forum/forumpost/0ef46fe198e15485
 - Mercurial might have support for it:
 	- https://wiki.mercurial-scm.org/subrepos
 	- https://wiki.mercurial-scm.org/ForestExtension
@@ -226,7 +227,7 @@ Note that this even works for a single vendor file, should you have chosen not t
 ### bundle the vendor
 
 Sometimes, it might be preferrable to convert a Git repo to a `git archive` in order to perform the vendor drop.
-Explain?
+This can be used to perform a subsequent vendor drop in an alien VCS.
 
 ## Artefacts embedded in PDF, HTML, ...
 
