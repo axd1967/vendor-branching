@@ -16,7 +16,7 @@ Vendors often have no idea how to publish artefacts so that they can easily be v
 - tarballs
 - copies of similar artefacts across various media (a combination of web pages, tarballs, repositories, ...) as this adds to the confusion where the latest version of the artfacts actually reside. This creates yet another layer of copy-pasta...
 
-### Promote VB, combat pure copy-pasting
+### Promote vendor branch, combat pure copy-pasting
 
 - promote the Vendor Branch approach rather than just let other projects copy your stuff
 - You can't prevent copy-pasting, but it will help THEM as well as YOU

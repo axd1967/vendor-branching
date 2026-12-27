@@ -19,22 +19,22 @@ This is not a normal software project. You won't find scripts to solve your prob
 - *demonstrate* and *implement* vendor branches (have a look at the branches in the [sibling projects](FORKING.md))
 - if you really want to see some code, search in the sibling projects
 
-Don't know what VB is? Read [this very short Wikipedia paragraph](https://en.wikipedia.org/wiki/Branching_\(version_control\)#Vendor_branching) that explains the concept.
+Don't know what vendor branching is? Read [this very short Wikipedia paragraph](https://en.wikipedia.org/wiki/Branching_\(version_control\)#Vendor_branching) that explains the concept.
 
 Still here? Read another [Wikipedia paragraph](https://en.wikipedia.org/wiki/Software_rot#Forked_online_forum_example) to find out why it is an important pattern.
 
 > The problem is comparable to people realizing they need tables to run their business. So they think ... *"Spreadsheets, that's what i need!"* And many years later some still don't understand they should have chosen the database path. The brave ones face the challenge to convert spreadsheets to databases. Many will never make the shift.
 
-## Is VB relevant for your project?
+## Is vendor branching relevant for your project?
 
 1. do you want to **copy** things ("stuff it somewhere") and there is no package manager to help you?
 1. will the things you refer to in your code comments disappear in the future? *(actually, we all know most of the Internet is ephemeral, so even this question is not really relevant...)*
 
 If you reply 'yes' to any of those questions, hop onboard.
 
-## Big projects that use VB
+## Big projects that use vendor branching
 
-- **Android Open Source Project**: see [here](https://android.googlesource.com/platform/libcore/+/HEAD/tools/expected_upstream/README.md) for just one example
+- **Android Open Source Project**: see [here](https://android.googlesource.com/platform/libcore/+/HEAD/tools/expected_upstream/README.md) for just one example. (`ojluni` means *"Open JDK Lang (`java.lang`) Util (`java.util`) Net (`java.net`) IO (`java.io`)"*, see also [here](https://news.ycombinator.com/item?id=10804656)). And see also [this](https://issuetracker.google.com/issues/37076169)...
 - **FreeBSD** is probably the best example. [Here](https://cgit.freebsd.org/src/refs) is their vendor branch structure, just search for `vendor` on that page. [Here](https://docs.freebsd.org/en/books/developers-handbook/policies/#policies-contributed) and [here](https://docs.freebsd.org/en/articles/committers-guide/#vendor-import-git) they explain the vendor branch procedure. Notable vendors: **zlib**, **clang**, **gcc**, **libyaml**, ...
 <!-- - **GCC**: evidence [here](https://gcc.gnu.org/gitwrite.html?#vendor) -->
 - **MidnightBSD**: see [here](https://github-wiki-see.page/m/MidnightBSD/src/wiki/Git)
@@ -75,7 +75,7 @@ There is more: this is related to the concept of the [software supply chain](htt
 
 ## The problem
 
-*In short: copy-pasting artefacts ("stuffing in some subdirectory") is a seemingly easy way to get things imported in a project. but you will paye the price later:  the problem is the maintainance effort that will follow. Do not assume the stuff you copied is "written in stone" and will never change any more (be it inside your project or externally). Instead, every time you import anything from outside your project, be it code or data, do not bluntly copy-paste but try to apply VB.*
+*In short: copy-pasting artefacts ("stuffing in some subdirectory") is a seemingly easy way to get things imported in a project. but you will paye the price later:  the problem is the maintainance effort that will follow. Do not assume the stuff you copied is "written in stone" and will never change any more (be it inside your project or externally). Instead, every time you import anything from outside your project, be it code or data, do not bluntly copy-paste but try to apply vendor branching.*
 
 Sometimes this problem is then solved by manual labor: porting external changes is a laborous approach prone to bugs. **Extremely instructive use cases are presented on [Wikipedia](https://en.wikipedia.org/wiki/Software_rot#Forked_online_forum_example)**.
 
@@ -145,7 +145,7 @@ And sometimes there will be no package manager provided with the artefact. Often
 
 ### counter examples
 
-Following could not be verified but might be similar to VB (but far more complex):
+Following could not be verified but might be similar to vendor branching (but far more complex):
 
 - Quilt:
 	- https://wiki.debian.org/UsingQuilt
@@ -164,6 +164,8 @@ An advanced solution might be [Not-forking](https://lumosql.org/src/not-forking/
 - complex!
 
 ## attempts to solve the issue
+
+Source forges offer countless alternatives to manage vendor branching. This is maybe an indication that VCS should offer vendor branching as a built-in tool, as copying from outside sources (whether sibling, alien or other) is a common technique.
 
 - https://gitslave.sourceforge.net/
 - https://danielcestari.com/git-external/
@@ -197,9 +199,9 @@ Importing external artifacts requires a specific (and in this case a *simple* - 
 
 Importing external artefacts in vendor branches will also provide insight in what changed in those artefacts, just by inspecting the "diff" between successive vendor versions. Normally such changes should also be announced by the vendor.
 
-Even if you think you will never change anything (which cannot be guaranteed), applying the VB pattern will promote the practice.
+Even if you think you will never change anything (which cannot be guaranteed), applying the vendor branching pattern will promote the practice.
 
-This is in fact an important version control pattern.
+This is in fact an important version control pattern and a recognised software-development practice.
 
 ## As a side note: the reverse situation: you are the vendor
 
@@ -257,7 +259,7 @@ In https://gcc.gnu.org/git.html?#distrobranches, vendors are assigned a branch *
 - https://reproducible-builds.org/
 - https://medium.com/@larsxschneider/talk-dont-fork-743a1253b8d
 
-- could VB be positioned as a relatively neglected form of software reuse and evolution management?
+- could vendor branching be positioned as a relatively neglected form of software reuse and evolution management?
 
 ![image](images/xkcd/519px-disclaimer_2x.png)
 

@@ -30,7 +30,7 @@ Although CCSDS exposes a Git repo, we need only a subset. What we need to vendor
 	- OMM format definition
 	- OMM parsers/decoders
 
-SDS provide the schema as well as decoders for various formats that replace the legacy TLE format. Therefore, if possible, use the VB approach rather than bluntly copy-paste their artefacts.
+SDS provide the schema as well as decoders for various formats that replace the legacy TLE format. Therefore, if possible, use the vendor branching approach rather than bluntly copy-paste their artefacts.
 
 Details at [CCSDS](cases/SGP4/vendor/CCSDS/README.md).
 

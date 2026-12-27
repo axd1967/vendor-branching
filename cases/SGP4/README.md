@@ -21,7 +21,7 @@ I'm beginning to understand why: the original code was [published](https://celes
 
 To avoid forking off so far that updates in Vallado's require manual labour, a suggested approach is to use [Vendor Branching](../../README.md). The hard part - should you accept the mission - is to rip out your own code and start over from Vallado's. BUT ... not by simply copy-pasting code.
 
-If you think of writing an SGP propagator, please consider the [VB approach](../../README.md) rather than just copy files and hack away at them.
+If you think of writing an SGP propagator, do consider the [vendor branching approach](../../README.md) rather than just copy files and hack away at them.
 
 The detailed vendor branch approach is documented [here](vendor/README.md).
 
@@ -29,20 +29,20 @@ Maybe this approach will also encourage users to explore the later models (SGP8/
 
 Bugs and contributions should be discussed [there](https://github.com/CelesTrak/fundamentals-of-astrodynamics) (and please read their [CONTRIBUTING](https://github.com/CelesTrak/fundamentals-of-astrodynamics/blob/main/CONTRIBUTING.md)).
 
-Note that SGP4 users might also have the need to decode OMM (successor to the deprecated TLE) data. SDS provides the routines needed to decode such data, and either the VB approach *or a package manager* should be used to decode that data.
+Note that SGP4 users might also have the need to decode OMM (successor to the deprecated TLE) data. SDS provides the routines needed to decode such data, and either the vendor branching approach *or a package manager* should be used to decode that data.
 
 GitHub forks should be safe as long as they keep merging...
 
 - https://github.com/CelesTrak/fundamentals-of-astrodynamics/network
 
-But they too have to be merged somehow in their own project, and that's where Vendor Branching kicks in. Unknowingly, users modifying their version *are actually using the VB approach* because their vendor branch is no more than the remote branch.
+But they too have to be merged somehow in their own project, and that's where Vendor Branching kicks in. Unknowingly, users modifying their version *are actually using the vendor branching approach* because their vendor branch is no more than the remote branch.
 
 ## Celestrak
 
 - [Celestrak.org](https://celestrak.org/) provides TLE data. To query it, one needs to use its HTTPS API.
 - the [Celestrak GitHub repository](https://github.com/CelesTrak/fundamentals-of-astrodynamics) provides SGP4 (and other) routines.
 
-At least for the small fish, I'd say. I cannot imagine [SPICE](https://naif.jpl.nasa.gov/naif/toolkit.html), [STK](https://en.wikipedia.org/wiki/Systems_Tool_Kit), NORAD or USAF even taking the slightest notice of the VB approach...
+At least for the small fish, I'd say. I cannot imagine [SPICE](https://naif.jpl.nasa.gov/naif/toolkit.html), [STK](https://en.wikipedia.org/wiki/Systems_Tool_Kit), NORAD or USAF even taking the slightest notice of the vendor branching approach...
 
 But even [this Celestrak publication](https://celestrak.org/publications/AIAA/2006-6753/AIAA-2006-6753.zip) is already a first invitation to go copy-pasting. BTW - it is unclear how it relates to the [GitHub version](https://github.com/CelesTrak/fundamentals-of-astrodynamics/tree/main/software). **It is different**, for sure; so maybe Celestrak's GitHub could be made the reference and outdated documents removed. In other words, when publishing code, use a VCS (Git is highly recommended...), not a file format. The various copies should be centralised somehow.
 

@@ -171,5 +171,5 @@ push main branch
 
 ## todo
 
-How to deal with vendors that were initially copy-pasted without using the VB pattern
+How to deal with vendors that were initially copy-pasted without using the vendor branching pattern
 

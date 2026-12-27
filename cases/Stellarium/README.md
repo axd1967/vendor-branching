@@ -4,8 +4,8 @@ Stellarium was the project that drew my attention to this issue. It is constantl
 
 This document discusses vendor branching issues in Stellarium.
 
-1. the recipe for a generic vendor branch (VB) strategy is explained [here](../../README.md).
-1. SGP4 related VB aspects (used in the Satellite plugin) are dealt with [here](../SGP4/README.md).
+1. the recipe for a generic vendor branch strategy is explained [here](../../README.md).
+1. SGP4 related vendor branching aspects (used in the Satellite plugin) are dealt with [here](../SGP4/README.md).
 
 ### The problem
 
@@ -22,7 +22,7 @@ Please note: this was (and tends to still be) a common, if not standard approach
 
 Notice how it is not always obvious to trace back original files. For example, in the case of ephemeride routines, these reside in "ancient", core Stellarium files. These routines likely were copied (and *maybe* recent changes have been manually  and painfully incorporated in Stellarium). One aspect of the recommended vendor branch procedure details how to include such *meta information* so as to help find back the (original, root) source at all times.
 
-All URLs below link to the `master` version, which - ideally - may have dealt with the VB issue...
+All URLs below link to the `master` version, which - ideally - may have dealt with the vendor branching issue...
 
 ### Examples:
 
@@ -93,14 +93,14 @@ Many source code comments also refer to countless pages that have disappeared, s
 	- their vendor is [JPL](https://ssd.jpl.nasa.gov/planets/eph_export.html) 
 	- some stuff comes from "[Project Pluto](https://www.projectpluto.com/)"
 		- see also https://www.projectpluto.com/jpl_eph.htm
-		- https://www.projectpluto.com/jpl_eph.htm#eph_differences mentions local modifications due to noon/midnight issues: yet another example where VB might have helped
+		- https://www.projectpluto.com/jpl_eph.htm#eph_differences mentions local modifications due to noon/midnight issues: yet another example where vendor branching might have helped
 	- and VSOP ([FTP](ftp://ftp.imcce.fr/pub/ephem/planets/vsop87)).
 - [Planet.cpp](https://github.com/Stellarium/stellarium/blob/ba80d33d4bc83d72fc15cca53f798cd9439482cf/src/core/modules/Planet.cpp#L1648).
 	- from [SOFA sourcecode](https://www.iausofa.org/) (*Standards Of Fundamental Astronomy*), 
 - tons of tools imported in the web version (https://github.com/Stellarium/stellarium-web-engine/tree/master/ext_src)
 
 All these copied artefacts will understandbly be difficult to convert to vendor branching, although possibly not impossible.
-But the idea should be that at least the *future* intakes of *other* artefacts go via VB.
+But the idea should be that at least the *future* intakes of *other* artefacts go via vendor branching.
 Meanwhile someone might one day tackle the task, but it is not urgent, as *"one shouldn't fix what ain't broken"*...
 
 ### example: VSOP87 data; IMCC
@@ -175,7 +175,7 @@ See [Gaia DR3 PR](https://github.com/Stellarium/stellarium/pull/4991)... Refers 
 	- These are very likely to change over time
 	- most of them don't mention where they can be found
 
-Some random googling shows that the VB problem exists in other projects too (e.g. Celestia):
+Some random googling shows that the vendor branching problem exists in other projects too (e.g. Celestia):
 
 - star catalogs are being corrected after publication (even if they are unlikely to be updated from within Stellarium, so an update might be no more than a basic copy-paste...):
 	- [Gaia DR3](stars/hip_gaia3/) (see the [release notes](https://www.cosmos.esa.int/web/gaia-users/archive/release-notes), look for "VERSION 3.2.1 [2023-02-07]")
