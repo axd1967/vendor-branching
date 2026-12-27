@@ -34,6 +34,7 @@ I'm beginning to suspect that this is a fundamental pattern that is not known en
 
 See, for example,
 
+- https://stackoverflow.com/questions/26217488/what-is-vendoring
 - https://stackoverflow.com/questions/769786/vendor-branches-in-git/
 - https://stackoverflow.com/questions/tagged/vendor-branch
 - https://stackoverflow.com/questions/769786/vendor-branches-in-git
@@ -65,6 +66,7 @@ It should become explicit part of every VCS, even if several other VCS do mentio
 	- TortoiseSVN might not be able to do svn foreign copy
 	- https://blog.bigsmoke.us/2009/07/20/svn-vendor-branches
 - Fossil mentions it vaguely in the [addremove command](https://fossil-scm.org/home/help/addremove)
+	- see also https://fossil-scm.org/forum/forumpost/82b4e73732
 - Mercurial might have support for it:
 	- https://wiki.mercurial-scm.org/subrepos
 	- https://wiki.mercurial-scm.org/ForestExtension
