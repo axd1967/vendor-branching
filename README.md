@@ -1,4 +1,4 @@
-# Vendor branching : importing external artifacts in a smarter way than only via copy-pasta
+# Vendor branching : importing external artefacts in a smarter way than only via copy-pasta
 
 The GitHub Pages mode is easier to read: https://axd1967.github.io/vendor-branching/  
 
@@ -83,7 +83,7 @@ Usually references of some form are added to the source code, e.g. ftp, snail ma
 
 The approach looks daunting, but that is only appearance.
 
-The external (source) version of such artifacts will often continue to evolve, but these modifications obviously will not be magically reflected in your project repository, thus *sometimes, if not often* leading to artifacts slowly getting totally outdated (hence the term "[code rot](https://en.wikipedia.org/wiki/Software_rot)").
+The external (source) version of such artefacts will often continue to evolve, but these modifications obviously will not be magically reflected in your project repository, thus *sometimes, if not often* leading to artifacts slowly getting totally outdated (hence the term "[code rot](https://en.wikipedia.org/wiki/Software_rot)").
 
 ## What can go wrong
 
@@ -195,7 +195,7 @@ The concept already exists:
 	- see also https://svnbook.red-bean.com/nightly/en/svn.advanced.vendorbr.html
 - [FreeBSD](https://github.com/freebsd/freebsd-doc/blob/main/documentation/content/en/articles/committers-guide/_index.adoc#54-vendor-imports-with-git) also explains the Vendor Branch concept (BTW - it uses `git subtree`).
 
-Importing external artifacts requires a specific (and in this case a *simple* - believe me, it is not rocket science - as well as generic) and approach: the **Vendor Branch** approach. The proposed approach is KISS: *simple to apply to novice programmers*. By the way, the approach is valid in any VCS, such as SVN, Git, Mercurial, ClearCase, Fossil, TFS, CVS (where it already exists), you name it.
+Importing external artefacts requires a specific (and in this case a *simple* - believe me, it is not rocket science - as well as generic) and approach: the **Vendor Branch** approach. The proposed approach is KISS: *simple to apply to novice programmers*. By the way, the approach is valid in any VCS, such as SVN, Git, Mercurial, ClearCase, Fossil, TFS, CVS (where it already exists), you name it.
 
 Importing external artefacts in vendor branches will also provide insight in what changed in those artefacts, just by inspecting the "diff" between successive vendor versions. Normally such changes should also be announced by the vendor.
 
@@ -253,6 +253,7 @@ In https://gcc.gnu.org/git.html?#distrobranches, vendors are assigned a branch *
 
 ## still TODO
 
+- https://dep-team.pages.debian.net/deps/dep14/
 - https://en.wikipedia.org/wiki/Upstream_(software_development)
 - https://en.wikipedia.org/wiki/Dependency_hell
 - https://reproducible-builds.org/docs/volatile-inputs/

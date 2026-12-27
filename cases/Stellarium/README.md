@@ -1,6 +1,6 @@
-# Vendor artifacts in Stellarium
+# Vendor artefacts in Stellarium
 
-Stellarium was the project that drew my attention to this issue. It is constantly benefiting from open source artifacts and being enriched with text/data/source files that are **copy-pasted** from places outside Stellarium.
+Stellarium was the project that drew my attention to this issue. It is constantly benefiting from open source artefacts and being enriched with text/data/source files that are **copy-pasted** from places outside Stellarium.
 
 This document discusses vendor branching issues in Stellarium.
 
@@ -26,7 +26,7 @@ All URLs below link to the `master` version, which - ideally - may have dealt wi
 
 ### Examples:
 
-Here are several existing artifacts that (still, and more and more) get copy-pasted in Stellarium without the maintainers understanding the concept and its consequences.
+Here are several existing artefacts that (still, and more and more) get copy-pasted in Stellarium without the maintainers understanding the concept and its consequences.
 
 Many source code comments also refer to countless pages that have disappeared, such as http://astro.ukho.gov.uk/nao/lvm/Table-S15.2020.txt. So if these values change, we will not know.
 
@@ -110,7 +110,7 @@ VSOP87 is outdated, but the approach remains the same for VSOP2013 (as well as J
 - long time ago, a manual (and heroical) merge/transform into [sourcecode file](https://github.com/Stellarium/stellarium/blob/v0.21.2/src/core/planetsephems/vsop87.c):
 	- from VSOP [FTP](ftp://ftp.imcce.fr/pub/ephem/planets/vsop87)
 
-Such a transformed file is very difficult to update should a change appear in the original. Note that the current VSOP87 artifacts seem to be the ultimate (maybe only) version (and at first sight there were no modifications *- wow, code without bugs...*), later ephemeris iterations seem to take a different approach (eg VSOP2010, VSOP2013 using Chebyshev polynomials rather than elliptic elements). In 2013 (after VSOP2013), a small change happened in VSOP2010; such a change could have been identified with correct vendor branching (but was also [announced](ftp://ftp.imcce.fr/pub/ephem/planets/vsop2010/revision-notice.pdf).
+Such a transformed file is very difficult to update should a change appear in the original. Note that the current VSOP87 artefacts seem to be the ultimate (maybe only) version (and at first sight there were no modifications *- wow, code without bugs...*), later ephemeris iterations seem to take a different approach (eg VSOP2010, VSOP2013 using Chebyshev polynomials rather than elliptic elements). In 2013 (after VSOP2013), a small change happened in VSOP2010; such a change could have been identified with correct vendor branching (but was also [announced](ftp://ftp.imcce.fr/pub/ephem/planets/vsop2010/revision-notice.pdf).
 
 Including the raw data files would be ideal, but a massive overkill with an unacceptable impact on executable size as well as startup time.
 

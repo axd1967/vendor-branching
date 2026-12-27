@@ -4,19 +4,19 @@
 
 Vendors often have no idea how to publish artefacts so that they can easily be vendor dropped.
 
-### Artefacts should be exposed as
+### 1. Artefacts should be exposed as
 
 - repositories (any VCS should be fine)
 - text files (example: https://ssd.jpl.nasa.gov/ftp/eph/planets/other_readers.txt)
 
-### Avoid if possible
+### 2. Avoid if possible
 
 - PDF containing source code; prefer LaTeX
 - HTML pages
 - tarballs
 - copies of similar artefacts across various media (a combination of web pages, tarballs, repositories, ...) as this adds to the confusion where the latest version of the artfacts actually reside. This creates yet another layer of copy-pasta...
 
-### Promote vendor branch, combat pure copy-pasting
+### 3. Promote vendor branch, combat pure copy-pasting
 
 - promote the Vendor Branch approach rather than just let other projects copy your stuff
 - You can't prevent copy-pasting, but it will help THEM as well as YOU
@@ -66,7 +66,11 @@ It should become explicit part of every VCS, even if several other VCS do mentio
 	- TortoiseSVN might not be able to do svn foreign copy
 	- https://blog.bigsmoke.us/2009/07/20/svn-vendor-branches
 - Fossil mentions it vaguely in the [addremove command](https://fossil-scm.org/home/help/addremove)
-	- see also https://fossil-scm.org/forum/forumpost/82b4e73732
+	- Fossil itselve has to deal with the [issue](https://fossil-scm.org/forum/forumpost/bcb05fd5f6d471c4), as it depends on [SQLite](https://sqlite.org/src/dir) (which is also [part](https://fossil-scm.org/home/finfo?name=extsrc/sqlite3.c) of Fossil's sourcecode)
+	- SQLite is also copy-pasted ("mirrored", but not identical) to https://github.com/sqlite/sqlite
+	- see also 
+		- https://fossil-scm.org/forum/forumpost/82b4e73732
+		- https://fossil-scm.org/forum/forumpost/ea0647806364f000 (although this deals with "read-only" artefacts)
 - Mercurial might have support for it:
 	- https://wiki.mercurial-scm.org/subrepos
 	- https://wiki.mercurial-scm.org/ForestExtension
@@ -77,9 +81,11 @@ It should become explicit part of every VCS, even if several other VCS do mentio
 A VCS should provide support to import
 
 - from sibling repositories
-- "alien" repository artifacts (entire directories as well as single files)
+- "alien" repository artefacts (entire directories as well as single files)
 
 This is not the same as the initial import/conversion procedures that various VCS offer.
+
+Alternatively, VCS user guides should dedicate a chaper at workflows, including ways to import artefacts from external sources.
 
 ## vendor tag naming
 
@@ -257,7 +263,7 @@ Example with two vendors:
 
 ## Importing vendor code written in other languages
 
-If the artifact is not usable without extensive rewriting (e.g. Fortran code in a C++ project), it might still make sense to vendor the original file; it will serve as an excellent reference.
+If the artefact is not usable without extensive rewriting (e.g. Fortran code in a C++ project), it might still make sense to vendor the original file; it will serve as an excellent reference.
 
 This also applies for cases where explanatory/example (pseudo) sourcecode is offered; this code is essential documentation that the vendor might update occasionally.
 
@@ -270,11 +276,22 @@ Sometimes, packages deflate to directories/files with path names containing vers
 This is a bad practice, sometimes done by developers that do not have access to a good VCS. (Note also the CR/LF issue in that example.)
 
 In such cases, the version information should be removed before committing the vendor drop so that the history of changes can be tracked.
-This is a delicate step, as the "pristine copy" requirement is no longer fulfilled. If filename information is part of the correct functioning of the imported artifacts (e.g. it is also referenced in vendor scripts, in linked data, etc), then you are facing a difficult problem. In such a case (for now), it might be better to not rename the vendor file paths at all and accept that file history must be discovered by other means (e.g. a manual diff). *TODO find a better way here.* Note that Git might be able to find out what changed in renamed files.
+This is a delicate step, as the "pristine copy" requirement is no longer fulfilled. If filename information is part of the correct functioning of the imported artefacts (e.g. it is also referenced in vendor scripts, in linked data, etc), then you are facing a difficult problem. In such a case (for now), it might be better to not rename the vendor file paths at all and accept that file history must be discovered by other means (e.g. a manual diff). *TODO find a better way here.* Note that Git might be able to find out what changed in renamed files.
 
 ## Dealing with coding style/conventions
 
 When modifying vendor code, stick to the vendor coding style/conventions. Rewriting for readbility etc. will likely lead to massive conflicts at the next vendor drop.
+
+## converting existing copy-pasta to vendor branch
+
+This is still experimental, as the conversion is not trivial.
+
+Steps that are likely to be followed:
+
+1. locate the external vendor
+1. identify the vendor artefacts in the project
+1. create the vendor structure (branch, directory)
+1. reapply the local changes
 
 ## To be evaluated:
 
