@@ -35,7 +35,9 @@ Let's say we discovered [single_file_libs](https://github.com/r-lyeh/single_file
 
 We will simulate an import (of v2.1) and a vendor drop (of v2.2).
 
-### 1. create vendor structure
+## 1. one-time: import the vendor
+
+### 1.1 create vendor structure
 
 Note: variables to simplify the CLI work are [here](https://github.com/vendor-branching/my-linalg/blob/master/vendor/sgorten/linalg/VENDOR.md). This "VENDOR" file will become part of the vendor import process as it must document the vendor metadata.
 
@@ -45,19 +47,19 @@ git switch --orphan=$V_VENDOR_BRANCH
 git commit --allow-empty # -m "create vendor $V_VENDOR_REPO"
 ```
 
-### 2. import the artefacts
+### 1.2. initial import of the artefacts
 
-As `linalg` is a ("sibling") Git repo, we just use `git subtree` to import v2.1
+As `linalg` is a ("sibling") Git repo, we can use `git subtree` to import v2.1
 
 ```
 git subtree add --prefix=$V_LOCAL_VENDOR_DIR $V_URL $V_REF
-
 git tag $V_TAG
-
 git push --tags $V_VENDOR_BRANCH
 ```
 
-### 3. record vendor information
+### 1.3. record vendor information
+
+This is needed so that collaborators can import newer versions of the vendor artefacts
 
 ```
 git switch master
@@ -66,20 +68,26 @@ switch -c master
 touch/edit VENDOR.md
 ```
 
-### 4. modify locally (see [here](https://github.com/vendor-branching/my-linalg/commit/631d3e3a16e781cddbf258162a66dec7270d6b91))
+## 2. updates during the project
+
+### 2.1. modify locally (see [here](https://github.com/vendor-branching/my-linalg/commit/631d3e3a16e781cddbf258162a66dec7270d6b91))
 
 ```
 edit vendor/sgorten/linalg/linalg.h
 commit tag etc
 ```
 
-### 5. perform a vendor drop (=update)
+### 2.2. perform a vendor drop (=update)
 
-In this case, we will import [v2.2]()
+In this case, we will import v2.2
+
+Don't forget to consult the [VENDOR file](https://github.com/vendor-branching/my-linalg/blob/master/vendor/sgorten/linalg/VENDOR.md) and update the version.
 
 ```
 git switch $V_VENDOR_BRANCH
-git subtree pull --prefix=$V_LOCAL_VENDOR_DIR $V_URL $V_REF # (which is now v2.2)
+git subtree pull --prefix=$V_LOCAL_VENDOR_DIR $V_URL $V_REF 	# (which is now v2.2)
+git switch master
+git merge $V_REF
 ```
 
 That's it! The project now is in sync with the latest version of `linalg.h` and contains local edits too.
