@@ -11,6 +11,8 @@ Author: [alex](https://axd1967.github.io/)
 
 And an interactive one: https://nesbitt.io/xkcd-2347/
 
+---
+
 ## TL;DR?
 
 This is not a normal software project. You won't find scripts to solve your problem. This project tries to 
@@ -25,7 +27,7 @@ Still here? Read another [Wikipedia paragraph](https://en.wikipedia.org/wiki/Sof
 
 > The problem is comparable to people realizing they need tables to run their business. So they think ... *"Spreadsheets, that's what i need!"* And many years later some still don't understand they should have chosen the database path. The brave ones face the challenge to convert spreadsheets to databases. Many will never make the shift.
 
-## a quick example
+## A quick example
 
 (Using Git, but any VCS will do)
 
@@ -33,7 +35,7 @@ Let's say we discovered [single_file_libs](https://github.com/r-lyeh/single_file
 
 We will simulate an import (of v2.1) and a vendor drop (of v2.2).
 
-1. create vendor structure
+### 1. create vendor structure
 
 Note: variables to simplify the CLI work are [here](https://github.com/vendor-branching/my-linalg/blob/master/vendor/sgorten/linalg/VENDOR.md). This "VENDOR" file will become part of the vendor import process as it must document the vendor metadata.
 
@@ -43,7 +45,7 @@ git switch --orphan=$V_VENDOR_BRANCH
 git commit --allow-empty # -m "create vendor $V_VENDOR_REPO"
 ```
 
-2. import the artefacts
+### 2. import the artefacts
 
 As `linalg` is a ("sibling") Git repo, we just use `git subtree` to import v2.1
 
@@ -55,7 +57,7 @@ git tag $V_TAG
 git push --tags $V_VENDOR_BRANCH
 ```
 
-1. record vendor information
+### 3. record vendor information
 
 ```
 git switch master
@@ -64,14 +66,14 @@ switch -c master
 touch/edit VENDOR.md
 ```
 
-3. modify locally (see [here](https://github.com/vendor-branching/my-linalg/commit/631d3e3a16e781cddbf258162a66dec7270d6b91))
+### 4. modify locally (see [here](https://github.com/vendor-branching/my-linalg/commit/631d3e3a16e781cddbf258162a66dec7270d6b91))
 
 ```
 edit vendor/sgorten/linalg/linalg.h
 commit tag etc
 ```
 
-4. import an update of the vendor
+### 5. perform a vendor drop (=update)
 
 In this case, we will import [v2.2]()
 
@@ -80,7 +82,13 @@ git switch $V_VENDOR_BRANCH
 git subtree pull --prefix=$V_LOCAL_VENDOR_DIR $V_URL $V_REF # (which is now v2.2)
 ```
 
+That's it! The project now is in sync with the latest version of `linalg.h` and contains local edits too.
+
+---
+
 Still interested? For the fine print, continue [here](DETAILS.md).
+
+---
 
 ![image](images/xkcd/519px-disclaimer_2x.png)
 
