@@ -296,6 +296,7 @@ Steps that are likely to be followed:
 
 ## To be evaluated:
 
+- relationship with Dependabot
 - an [interesting question](https://stackoverflow.com/questions/25375400/svn-vendor-branch-with-out-of-order-releases) ('ve created [this issue](https://github.com/axd1967/vendor-branching/issues/7)) to deal with: how to deal with major/minor vendor or maintenance releases (eg the chronological sequence is v1 - v2 - v3 - and then v1.1 - v4 - v2.1 - ...). 
 	- v1.1 should fork off v1 
 	- v2.1 off v2
