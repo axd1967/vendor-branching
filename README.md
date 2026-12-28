@@ -31,7 +31,7 @@ Still here? Read another [Wikipedia paragraph](https://en.wikipedia.org/wiki/Sof
 
 (Using Git, but any VCS will do)
 
-Let's say we discovered [single_file_libs](https://github.com/r-lyeh/single_file_libs) and wanted to import a small header file from the https://github.com/sgorsten/linalg project to my [linalg](https://github.com/vendor-branching/my-linalg.git) project. 
+Let's say we discovered [single_file_libs](https://github.com/r-lyeh/single_file_libs) and wanted to import a small header file from https://github.com/sgorsten/linalg project to my [linalg](https://github.com/vendor-branching/my-linalg.git) project. 
 
 We will simulate an import (of v2.1) and a vendor drop (of v2.2).
 
