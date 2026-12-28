@@ -70,7 +70,7 @@ create/edit VENDOR.md
 
 ## 2. updates during the project
 
-### 2.1. modify locally (see [here](https://github.com/vendor-branching/my-linalg/commit/631d3e3a16e781cddbf258162a66dec7270d6b91))
+### 2.1. modify locally (see [this commit](https://github.com/vendor-branching/my-linalg/commit/631d3e3a16e781cddbf258162a66dec7270d6b91))
 
 ```
 edit vendor/sgorten/linalg/linalg.h 	# this is $V_LOCAL_VENDOR_DIR/linalg.h
