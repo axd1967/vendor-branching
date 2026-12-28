@@ -65,7 +65,7 @@ This is needed so that collaborators can import newer versions of the vendor art
 git switch master
 git merge --allow-unrelated-histories --no-ff $V_TAG
 switch -c master
-touch/edit VENDOR.md
+create/edit VENDOR.md
 ```
 
 ## 2. updates during the project
