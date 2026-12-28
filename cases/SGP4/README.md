@@ -56,7 +56,7 @@ Note that I'm not a scientist and have participated in one single academic paper
 	- https://github.com/orgs/tudat-team/discussions/120#discussioncomment-19352150
 - https://www.projectpluto.com/sat_code.htm = https://github.com/Bill-Gray/sat_code
 	- see also https://github.com/CelesTrak/fundamentals-of-astrodynamics/discussions/173#discussioncomment-19186803
-- https://pypi.org/project/sgp4/ = https://github.com/brandon-rhodes/python-sgp4/ 
+- https://pypi.org/project/sgp4/ = https://github.com/brandon-rhodes/python-sgp4/
 	- compare to https://github.com/CelesTrak/fundamentals-of-astrodynamics/tree/main/software/python
 	- https://github.com/brandon-rhodes/python-sgp4/discussions/176#discussion-11217270
 	- https://github.com/karlhillx/python-sgp4

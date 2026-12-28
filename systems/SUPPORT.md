@@ -24,6 +24,7 @@ It should become explicit part of every VCS, even if several other VCS do mentio
 - https://cvs.nongnu.org/
 
 CVS had vendor branching as an explicit requirement in order to help Prisma track vendor drops.
+The paper discusses the mechanism extensively.
 
 - CVS is the only VCS I'm aware of that explicitly deals with vendor branching via the [import](https://www.gnu.org/software/trans-coord/manual/cvs/html_node/import.html#import) command. (See also [Tracking sources](https://www.gnu.org/software/trans-coord/manual/cvs/html_node/Tracking-sources.html#Tracking-sources)). But it is possible that CVS might not be able to handle file renamings?
 - **it looks like CVS is the only VCS that has vendor branching "baked in". it looks like the concept has been overlooked by later VCS**
@@ -41,7 +42,7 @@ CVS had vendor branching as an explicit requirement in order to help Prisma trac
 -------
 
 - Git has Git-specific support:
-	- submodules are designed to help in vendor management, 
+	- submodules are designed to help in vendor management,
 		- but this is restricted to Git vendor repos
 		- nevertheless, this can be used to import alien vendor drops
 		- submodules feel hairy to use; RTFM is essential...
@@ -55,7 +56,7 @@ CVS had vendor branching as an explicit requirement in order to help Prisma trac
 	- the original (v1.7) page (see ["Vendor Branches - Chapter 4. Branching and Merging"](https://svnbook.red-bean.com/en/1.7/svn.advanced.vendorbr.html)) is almost a reference.
 	- the [version 1.8 page](https://svnbook.red-bean.com/en/1.8/svn.advanced.vendorbr.html#svn.advanced.vendorbr.foreign-repos) (DRAFT as of 2026-11-29)
 	- quote: *"Unfortunately, there is no single best way to manage vendor branches in Subversion."* It looks like this is a fundamental issue for all VCS.
-	- according to [this nightly SVN book page](https://svnbook.red-bean.com/nightly/en/svn.advanced.vendorbr.html) [svn copy](https://svnbook.red-bean.com/nightly/en/svn.ref.svn.c.copy.html) seems to offer support 
+	- according to [this nightly SVN book page](https://svnbook.red-bean.com/nightly/en/svn.advanced.vendorbr.html) [svn copy](https://svnbook.red-bean.com/nightly/en/svn.ref.svn.c.copy.html) seems to offer support
 	- and [this post](https://subversion.apache.org/blog/2013-06-28-foreign-repository-copies.html)
 	- there might be issues with remote svn props
 	- https://svnbook.red-bean.com/nightly/en/svn.advanced.externals.html: externals are only for "read-only" vendoring.

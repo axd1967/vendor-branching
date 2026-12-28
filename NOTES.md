@@ -137,6 +137,7 @@ The vendor will then ingest that in a branch (actually they are doing a kind of 
 ```
 git archive --format=tgz --output=<tarfile>.tgz <head>:<path to vendor directory> [path]
 ```
+
 This creates a tgz file (run `git archive --list` for the formats) of the commit `<head>` relative to the vendor directory dirname.
 
 Note that this even works for a single vendor file, should you have chosen not to use a directory for the vendor artefact.
