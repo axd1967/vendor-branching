@@ -28,6 +28,7 @@ These still copy-paste or clone etc but the artefacts are not stored in the repo
 
 Note that these and following examples are likely "lost causes"... Because it is not easy to change a project once a direction has been chosen.
 
+- not formally bad, but likely to invigte blunt copy-pasta: https://github.com/r-lyeh/single_file_libs
 - [DGS](https://www.dragongoserver.net/forum/read.php?forum=10&thread=53713): 
 	- https://sourceforge.net/p/dragongoserver/dgs-main/ci/master/tree/js/ is the first obvious candidate for copy-pasta:
 		- https://sourceforge.net/p/dragongoserver/dgs-main/ci/master/tree/js/lang-ext.js refers to https://github.com/jkk/eidogo/blob/master/player/js/lang.js
