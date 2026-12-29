@@ -102,9 +102,10 @@ A VCS should provide support to import
 
 This is not the same as the initial import/conversion procedures that various VCS offer.
 
-# alternative
+## workaround/alternative
 
 VCS user guides should dedicate a chapter on ways to import artefacts from external sources.
+It is too naive to think that this project alone will change much.
 
 ## still to do
 
