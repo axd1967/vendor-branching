@@ -20,6 +20,8 @@ read -p 'how do you want to tag this drop? (eg vendor/$V_VENDOR/$V_REPO/$V_REF) 
 
 ## . switch to vendor branch
 
+Tip: use a separate worktree for vendor branch manipulations
+
 ```
 git switch --orphan=$V_VENDOR_BRANCH
 # if you used the orphan option tro create the branch, you will notice that at this point your project directory is now empty
