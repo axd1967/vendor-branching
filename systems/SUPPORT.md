@@ -109,6 +109,10 @@ It is too naive to think that this project alone will change much.
 
 ## still to do
 
+- how to deal with
+	- sibling vendors
+	- alien vendors
+	- other types of artefacts
 - study how different scripts try to bride the VB gap:
 	- how `git subtree` works
 		- https://apenwarr.ca/log/20090430-a-new-alternative-to-git-submodules-git-subtree
