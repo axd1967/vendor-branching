@@ -42,7 +42,6 @@ I will simulate an import (of v2.1) and a vendor drop (of v2.2).
 Note: variables to simplify the CLI work are [here](https://github.com/vendor-branching/my-linalg/blob/master/vendor/sgorten/linalg/VENDOR.md). This "VENDOR" file will become part of the vendor import process as it must document the vendor metadata.
 
 ```
-
 git switch --orphan=$V_VENDOR_BRANCH
 git commit --allow-empty # -m "create vendor $V_VENDOR_REPO"
 ```
