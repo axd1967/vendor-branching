@@ -48,6 +48,7 @@ Suggested vendor contribution branch naming:
 
 ## about the VENDOR file
 
+- every vendor needs a vendor file; "one-file" vendor artefacts might need a separate treatment if an idividual vendor directory is overkill.
 - The VENDOR file should also list the history of vendor drops because VCS history might not be available (eg when publishing as tarfile).
 - Add and commit a ``VENDOR.md`` file to the merged vendor directory (NOT the original vendor directory) that contains relevant **metadata**
 	- consider including the keyword "VENDOR" somewhere so that it can also be grepped if needed
@@ -55,11 +56,11 @@ Suggested vendor contribution branch naming:
 	- Make sure to include any PDF or comparable document that documents the vendor artefact but was not included by the vendor, as well as where that PDF, data file, ... can be found
 - provide example CLI commands (**especially when using `git subtree`!**) that can easily be pasted in a terminal to update the vendor.
 - **in fact, consider turning the VENDOR file into a script so that users can run vendor drops rather than having to type in commands**
-- sometimes the script will be too difficult to write. Start with simple instructions.
+- the script is not trivial to write. Start with simple instructions.
 - if possible, include checksum GPG key fingerprint
 - this file also plays an important role for AI agents. At the time of writing was not aware of the filename convention
 - it is possible that this file will have to describe local modifications in order to help with merge conflicts
-- the vendor file could include [SBOM](https://en.wikipedia.org/wiki/Software_supply_chain#Software_Bill_of_Materials) information:
+- TODO: the vendor file could include [SBOM](https://en.wikipedia.org/wiki/Software_supply_chain#Software_Bill_of_Materials) information:
 	- name and version
 	- supplier info
 	- **LICENSE** confirmation

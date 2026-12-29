@@ -29,65 +29,68 @@ Still here? Read another [Wikipedia paragraph](https://en.wikipedia.org/wiki/Sof
 
 ## A quick example
 
-(Using Git, but any VCS will do)
+(Using Git, but any VCS will do.)
 
 Let's say I discovered [single_file_libs](https://github.com/r-lyeh/single_file_libs) and wanted to import a small header file from https://github.com/sgorsten/linalg project to my [linalg](https://github.com/vendor-branching/my-linalg.git) project. 
 
-I will simulate an import (of v2.1) and a vendor drop (of v2.2).
+I will simulate an import (of linalg v2.1) and a vendor drop (of v2.2).
 
-## 1. one-time: import the vendor
+## 1. create vendor structure
 
-### 1.1 create vendor structure
 
-Note: variables to simplify the CLI work are [here](https://github.com/vendor-branching/my-linalg/blob/master/vendor/sgorten/linalg/VENDOR.md). This "VENDOR" file will become part of the vendor import process as it must document the vendor metadata.
+Start by recording the vendor metadata in the vendor file.
+
+- This is needed so that collaborators can import newer versions of the vendor artefacts
+- It will contain instructions as well as variables to simplify the CLI work (see [here](https://github.com/vendor-branching/my-linalg/blob/master/vendor/sgorten/linalg/VENDOR.md))
+- It also prepares the vendor directory.
+
+```
+git switch master		# or some task branch if needed
+nano $V_VENDOR_VENDOR_FILE 	# initial creation
+git commit
+```
+
+Create the vendor branch that will track pristine vendor artefacts:
 
 ```
 git switch --orphan=$V_VENDOR_BRANCH
-git commit --allow-empty # -m "create vendor $V_VENDOR_REPO"
+git commit --allow-empty -m "create vendor structure for $V_VENDOR_REPO"
+git switch master
+git merge --allow-unrelated-histories --no-ff $V_VENDOR_BRANCH
 ```
+## 2. vendor drop
 
-### 1.2. initial import of the artefacts
+A **vendor drop** is an *initial or subsequent* import of vendor artefacts.
 
-As `linalg` is a ("sibling") Git repo, we can use `git subtree` to import v2.1
+- As `linalg` is a ("sibling") Git repo, `git subtree add/pull` can be used to import `linalg v2.1`
+- We must update the needed vendor version ($V_REF) in the  [VENDOR file](https://github.com/vendor-branching/my-linalg/blob/master/vendor/sgorten/linalg/VENDOR.md).
 
 ```
-git subtree add --prefix=$V_LOCAL_VENDOR_DIR $V_URL $V_REF
+git switch master		# never touch anything in the vendor branch!
+nano $V_VENDOR_FILE		# here, update V_REF to define which version must be imported
+git commit
+
+git switch $V_VENDOR_BRANCH
+git subtree add --prefix=$V_VENDOR_DIR $V_URL $V_REF
+
 git tag $V_TAG
 git push --tags $V_VENDOR_BRANCH
-```
-
-### 1.3. record vendor information
-
-This is needed so that collaborators can import newer versions of the vendor artefacts
-
-```
 git switch master
-git merge --allow-unrelated-histories --no-ff $V_TAG
-switch -c master
-create/edit VENDOR.md
+git merge --no-ff $V_TAG
 ```
 
-## 2. updates during the project
+## 3. hack the vendor artefacts
 
+Now you can edit stuff at will in $V_VENDOR_DIR
+
+## 4. updates during the project
+
+Vendor publishes an update? Re-run the vendor drop, this time to import v2.2!
+The steps are detailed in the vendor file.
+
+<!--
 ### 2.1. modify locally (see [this commit](https://github.com/vendor-branching/my-linalg/commit/631d3e3a16e781cddbf258162a66dec7270d6b91))
-
-```
-edit vendor/sgorten/linalg/linalg.h 	# this is $V_LOCAL_VENDOR_DIR/linalg.h
-commit tag etc
-```
-
-### 2.2. perform a vendor drop (=update)
-
-In this case, we will import v2.2
-
-Don't forget to consult the [VENDOR file](https://github.com/vendor-branching/my-linalg/blob/master/vendor/sgorten/linalg/VENDOR.md) and update the version.
-
-```
-git switch $V_VENDOR_BRANCH
-git subtree pull --prefix=$V_LOCAL_VENDOR_DIR $V_URL $V_REF 	# (which is now v2.2)
-git switch master
-git merge $V_REF
-```
+-->
 
 That's it! The project now is in sync with the latest version of `linalg.h` and contains local edits too.
 
