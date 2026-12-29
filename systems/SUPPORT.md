@@ -90,7 +90,7 @@ More links
 
 ### 6. and beyond
 
-Many libraries have been written to bridge the VB gap.
+Many libraries have been written to bridge the VB gap. Source forges offer countless alternatives to manage vendor branching. This is maybe an indication that VCS should offer vendor branching as a built-in tool, as copying from outside sources (whether sibling, alien or other) is a common technique.
 And much effort is still being spent in forums, trying to explain the concept.
 
 ## support by any VCS
@@ -113,7 +113,7 @@ It is too naive to think that this project alone will change much.
 	- sibling vendors
 	- alien vendors
 	- other types of artefacts
-- study how different scripts try to bride the VB gap:
+- study how different scripts try to bride the VB gap, whay and how they try to solve:
 	- how `git subtree` works
 		- https://apenwarr.ca/log/20090430-a-new-alternative-to-git-submodules-git-subtree
 		- https://github.com/git/git/blob/master/contrib/subtree/git-subtree.adoc
@@ -123,9 +123,9 @@ It is too naive to think that this project alone will change much.
 	- https://github.com/jmnavarrol/python-multigit
 	- https://github.com/thejoshwolfe/git-vendor
 		- a script to automate vendor branching
-		- an interesting and extensive discussion of alternatives: makes a comparison with 
-			- submodules, 
-			- subtree, 
+		- an interesting and extensive discussion of alternatives: makes a comparison with
+			- submodules,
+			- subtree,
 			- [brettlangdon's git-vendor](https://github.com/brettlangdon/git-vendor) (dead?)
 		- can the `subdir` option deal with large vendors?
 		- maybe too complicated?
@@ -134,4 +134,19 @@ It is too naive to think that this project alone will change much.
 	- https://danielcestari.com/git-external/
 	- https://github.com/polka-dot-cat/clowder
 	- https://github.com/ingydotnet/git-subrepo
-- [ ] most VCS have alien import scripts. But can't the same mechanism be used to import *at any moment* during a project lifecycle, rather than as a start-up conversion? Also, shouldn't import scripts *explicitly* use VB?
+	- An advanced solution might be [Not-forking](https://lumosql.org/src/not-forking/doc/trunk/README.md).
+		- https://shearer.org/articles/not-forking/
+		- https://codeberg.org/Not-forking/not-forking
+		- https://lumosql.org/src/not-forking/doc/trunk/README.md
+		- https://dl.acm.org/doi/10.1145/280277.280280
+		- complex!
+	- unclear what to do with it: Quilt
+		- https://wiki.debian.org/UsingQuilt
+		- https://wiki.debian.org/Projects/DebSrc3.0
+		- https://raphaelhertzog.com/2010/11/18/4-tips-to-maintain-a-3-0-quilt-debian-source-package-in-a-vcs/
+		- https://raphaelhertzog.com/2012/08/08/how-to-use-quilt-to-manage-patches-in-debian-packages/
+		- https://www.debian.org/doc/manuals/maint-guide/modify
+		- https://perl-team.pages.debian.net/howto/quilt.html
+- [ ] most VCS have alien import scripts.
+	- But can't the same mechanism be used to import *at any moment* during a project lifecycle, rather than only as a start-up conversion? e.g.
+	- Also, shouldn't import scripts (always?) *explicitly* use VB?

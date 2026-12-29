@@ -122,33 +122,11 @@ And sometimes there will be no package manager provided with the artefact. Often
 
 Following could not be verified but might be similar to vendor branching (but far more complex):
 
-- Quilt:
-	- https://wiki.debian.org/UsingQuilt
-	- https://www.debian.org/doc/manuals/maint-guide/modify
-
 ## Another solution: patches
 
 The idea is not to import the vendor artefacts, but create (and store in the repo) patches that patch the vendor at compile/make/... whatever time.
 
-An advanced solution might be [Not-forking](https://lumosql.org/src/not-forking/doc/trunk/README.md).
-
-- https://shearer.org/articles/not-forking/
-- https://codeberg.org/Not-forking/not-forking
-- https://lumosql.org/src/not-forking/doc/trunk/README.md
-- https://dl.acm.org/doi/10.1145/280277.280280
-- complex!
-
-## attempts to solve the issue
-
-Source forges offer countless alternatives to manage vendor branching. This is maybe an indication that VCS should offer vendor branching as a built-in tool, as copying from outside sources (whether sibling, alien or other) is a common technique.
-
-- https://gitslave.sourceforge.net/
-- https://danielcestari.com/git-external/
-- https://github.com/polka-dot-cat/clowder
-- https://github.com/ingydotnet/git-subrepo
-- https://github.com/jmnavarrol/python-multigit
-- https://github.com/jmnavarrol/simplest-git-subrepos
-
+For more attempts to solve the issue, see [VCS support](systems/SUPPORT.md).
 See more solutions on the [examples](EXAMPLES.md) page.
 
 ## And now the KISS solution: **vendor branching**!
