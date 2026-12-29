@@ -117,8 +117,8 @@ It is too naive to think that this project alone will change much.
 	- how `git subtree` works
 		- https://apenwarr.ca/log/20090430-a-new-alternative-to-git-submodules-git-subtree
 		- https://github.com/git/git/blob/master/contrib/subtree/git-subtree.adoc
-	- https://david.rothlis.net/vendor-branch/
-	- https://www.atlassian.com/git/tutorials/git-subtree
+		- https://david.rothlis.net/vendor-branch/
+		- https://www.atlassian.com/git/tutorials/git-subtree
 	- https://github.com/jmnavarrol/simplest-git-subrepos
 	- https://github.com/jmnavarrol/python-multigit
 	- https://github.com/thejoshwolfe/git-vendor
