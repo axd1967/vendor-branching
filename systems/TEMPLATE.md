@@ -1,5 +1,7 @@
 # Vendor Branching using VCS_XXX
 
+TODO: simplify this template, based on https://github.com/vendor-branching/my-linalg/blob/master/vendor/sgorten/linalg/VENDOR.md
+
 <!--
 	TODO: looks like there is a need for a separate VENDOR.sh template.
 -->
