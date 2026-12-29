@@ -190,21 +190,7 @@ See also
 
 ## todo
 
-- https://github.com/thejoshwolfe/git-vendor
-	- a script to automate vendor branching
-	- an interesting and extensive discussion of alternatives: makes a comparison with 
-		- submodules, 
-		- subtree, 
-		- [brettlangdon's git-vendor](https://github.com/brettlangdon/git-vendor) (dead?)
-	- can the `subdir` option deal with large vendors?
-	- maybe too complicated?
-	- **but... it looks orphaned. a typical (and ironic) issue**
 - git lfs
-- `git subtree`:
-	- https://apenwarr.ca/log/20090430-a-new-alternative-to-git-submodules-git-subtree
-	- https://github.com/git/git/blob/master/contrib/subtree/git-subtree.adoc
-	- https://david.rothlis.net/vendor-branch/
-	- https://www.atlassian.com/git/tutorials/git-subtree
 - https://github.com/git/git/blob/acba8bf9753134d9bde89f94369f775838a8c5fe/Documentation/technical/unit-tests.adoc?plain=1#L92-L94
 - how to correctly vendor drop: search for "vendor" at https://github.com/git/git/blob/master/Documentation/git-rm.adoc#using-git-add--a ; see also ``git help git-rm`` for details. *Do notice BTW that the concept is mentioned in Git*.
 - https://git-man-page-generator.lokaltog.net/

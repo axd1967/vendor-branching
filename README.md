@@ -98,6 +98,8 @@ That's it! The project now is in sync with the latest version of `linalg.h` and 
 
 Still interested? For the fine print, continue [here](DETAILS.md).
 
+[This page](SUPPORT.md) discusses the possibility to implement VB support in every VCS.
+
 ---
 
 ![image](images/xkcd/519px-disclaimer_2x.png)
