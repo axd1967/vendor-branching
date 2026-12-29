@@ -19,7 +19,6 @@ See, for example,
 - https://groups.google.com/g/comp.software.config-mgmt/search?q=vendor%20branch
 
 Manually running vendor branching is not trivial; it demands focus to run all the steps.
-It should become explicit part of every VCS, even if several other VCS do mention it.	
 
 ## evolution of VB support
 
@@ -65,7 +64,6 @@ Git has Git-specific support:
 	- a quote from [git subtrac](https://github.com/apenwarr/git-subtrac) : *"git submodules have been very complicated and hard to use since the earliest days of git, and have not improved much. The complications stem from some major design issues..."*. I think this is yet another indication of the need.
 - in fact, I'm nt sure I can find projects that are *entirely happy* to use submodules. *(Let me know?)* Problems and limitations keep popping up.
 - [`git subtree`](https://github.com/git/git/blob/master/contrib/subtree/git-subtree.adoc) is an improvement, but restricted to Git vendors.
-- last but not least, [`git subtree`](https://github.com/git/git/blob/master/contrib/subtree/git-subtree.adoc) is an evolution
 
 ### 4. Fossil
 Fossil mentions it vaguely in the [addremove command](https://fossil-scm.org/home/help/addremove)
@@ -109,6 +107,7 @@ It is too naive to think that this project alone will change much.
 
 ## still to do
 
+- CVS design/implementation
 - how to deal with
 	- sibling vendors
 	- alien vendors

@@ -20,6 +20,7 @@ This is not a normal software project. You won't find scripts to solve your prob
 - *explain* the vendor branch pattern
 - *demonstrate* and *implement* vendor branches (have a look at the branches in the [sibling projects](FORKING.md))
 - if you really want to see some code, search in the sibling projects
+- this project also [explores the possibility](systems/SUPPORT.md) to include vendor branching in every VCS
 
 Don't know what vendor branching is? Read [this very short Wikipedia paragraph](https://en.wikipedia.org/wiki/Branching_\(version_control\)#Vendor_branching) that explains the concept.
 
