@@ -4,7 +4,7 @@ This page (WIP) explores the idea of incorporating VB support in all VCS.
 
 ## vendor branching is a recurring need
 
-Here is just one blating example of an open door to blunt copy-pasta: https://github.com/r-lyeh/single_file_libs .
+Here is just one blating example of an open door to blunt copy-pasta'ing: https://github.com/r-lyeh/single_file_libs. This project lists hundreds of "single-file" projects that are most easily copy-pasted.
 
 It is my belief that importing external content is far from exceptional, and many developers don't know the pattern. Much effort is spent trying to explain the pattern over and over again; many projects exist that try to bridge the **VB gap**.
 
