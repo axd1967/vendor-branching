@@ -68,6 +68,12 @@ Git has Git-specific support:
 ### 4. Fossil
 Fossil mentions it vaguely in the [addremove command](https://fossil-scm.org/home/help/addremove)
 
+Fossil cannot create orphan branches; a workaround is to branch off the root commit of a project ([post](https://fossil-scm.org/forum/forumpost/d212a44dd7))
+
+```
+fossil open ../project.fossil HASH-OF-INITIAL-EMPTY-CHECKIN
+```
+
 - Fossil itselve has to deal with [VB](https://fossil-scm.org/forum/forumpost/bcb05fd5f6d471c4), as it depends on [SQLite](https://sqlite.org/src/dir) (which is also [part](https://fossil-scm.org/home/finfo?name=extsrc/sqlite3.c) of Fossil's sourcecode). I dn't know (yet) how exactly both are playing together; the advantage is that both are maintained by the same team.
 - SQLite is also copy-pasted ("mirrored", but not identical) to https://github.com/sqlite/sqlite . VB might help.
 
@@ -76,6 +82,7 @@ More links
 - https://fossil-scm.org/forum/forumpost/82b4e73732
 - https://fossil-scm.org/forum/forumpost/ea0647806364f000 (although this deals with "read-only" artefacts)
 - https://fossil-scm.org/forum/forumpost/0ef46fe198e15485
+- https://fossil-scm.org/forum/forumpost/1ac1eb001010ea68
 
 ### 5. Other VCS
 
@@ -104,6 +111,12 @@ This is not the same as the initial import/conversion procedures that various VC
 
 VCS user guides should dedicate a chapter on ways to import artefacts from external sources.
 It is too naive to think that this project alone will change much.
+
+## questions
+
+- are orphan branches fundamental to vendor branch creation?
+- should import scripts use vendor branches?
+- should import scripts be abe to import at any point in a project lifecyle, rather than only at startup?
 
 ## still to do
 
@@ -146,6 +159,3 @@ It is too naive to think that this project alone will change much.
 		- https://raphaelhertzog.com/2012/08/08/how-to-use-quilt-to-manage-patches-in-debian-packages/
 		- https://www.debian.org/doc/manuals/maint-guide/modify
 		- https://perl-team.pages.debian.net/howto/quilt.html
-- [ ] most VCS have alien import scripts.
-	- But can't the same mechanism be used to import *at any moment* during a project lifecycle, rather than only as a start-up conversion? e.g.
-	- Also, shouldn't import scripts (always?) *explicitly* use VB?

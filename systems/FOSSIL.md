@@ -29,7 +29,17 @@ With thanks
 	look also for the Fossil VENDOR.sh script!
 -->
 
-NOTE: Fossil recommends to create the branch at commit time
+NOTES:
+
+- Fossil recommends to create the branch at commit time
+- vendor branches should start from the root commit to simulate orphan branches:
+
+```
+mkdir ../vendor && cd ../vendor
+fossil open ../project.fossil HASH-OF-INITIAL-EMPTY-CHECKIN
+```
+
+(See https://fossil-scm.org/forum/forumpost/d212a44dd7)
 
 See also the [Fossil fork](https://chiselapp.com/user/axd/repository/vendor-branching)!
 
