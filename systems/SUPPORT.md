@@ -4,7 +4,11 @@ This page (WIP) explores the idea of incorporating VB support in all VCS.
 
 ## vendor branching is a recurring need
 
-Here is just one blating example of an open door to blunt copy-pasta'ing: https://github.com/r-lyeh/single_file_libs. This project lists hundreds of "single-file" projects that are most easily copy-pasted.
+Here are several examples where s a blunt copy-pasta is tempting because of the small size/amount of vendor artefacts: 
+
+- https://github.com/r-lyeh/single_file_libs. This project lists hundreds of "single-file" projects that are most easily copy-pasted.
+- https://github.com/nalgeon/zero
+- ...
 
 It is my belief that importing external content is far from exceptional, and many developers don't know the pattern. Much effort is spent trying to explain the pattern over and over again; many projects exist that try to bridge the **VB gap**.
 
@@ -63,7 +67,9 @@ Git has Git-specific support:
 	- submodules are hairy to use. RTFM is essential... for example, you can't use local submods, even for testing...
 	- a quote from [git subtrac](https://github.com/apenwarr/git-subtrac) : *"git submodules have been very complicated and hard to use since the earliest days of git, and have not improved much. The complications stem from some major design issues..."*. I think this is yet another indication of the need.
 - in fact, I'm nt sure I can find projects that are *entirely happy* to use submodules. *(Let me know?)* Problems and limitations keep popping up.
-- [`git subtree`](https://github.com/git/git/blob/master/contrib/subtree/git-subtree.adoc) is an improvement, but restricted to Git vendors.
+- [`git subtree`](https://github.com/git/git/blob/master/contrib/subtree/git-subtree.adoc)
+	- is an improvement, but restricted to Git vendors
+	- I suspect that this is the closest to a full vendor branch import feature
 
 ### 4. Fossil
 Fossil mentions it vaguely in the [addremove command](https://fossil-scm.org/home/help/addremove)
@@ -76,6 +82,7 @@ fossil open ../project.fossil HASH-OF-INITIAL-EMPTY-CHECKIN
 
 - Fossil itselve has to deal with [VB](https://fossil-scm.org/forum/forumpost/bcb05fd5f6d471c4), as it depends on [SQLite](https://sqlite.org/src/dir) (which is also [part](https://fossil-scm.org/home/finfo?name=extsrc/sqlite3.c) of Fossil's sourcecode). I dn't know (yet) how exactly both are playing together; the advantage is that both are maintained by the same team.
 - SQLite is also copy-pasted ("mirrored", but not identical) to https://github.com/sqlite/sqlite . VB might help.
+- https://fossil-scm.org/home/doc/trunk/www/childprojects.wiki
 
 More links
 
@@ -98,7 +105,7 @@ More links
 Many libraries have been written to bridge the VB gap. Source forges offer countless alternatives to manage vendor branching. This is maybe an indication that VCS should offer vendor branching as a built-in tool, as copying from outside sources (whether sibling, alien or other) is a common technique.
 And much effort is still being spent in forums, trying to explain the concept.
 
-## support by any VCS
+## Support by any VCS
 
 A VCS should provide support to import
 
@@ -107,18 +114,22 @@ A VCS should provide support to import
 
 This is not the same as the initial import/conversion procedures that various VCS offer.
 
-## workaround/alternative
+Note that remote branches are in fact vendor branches.
+
+## Workaround/alternative
 
 VCS user guides should dedicate a chapter on ways to import artefacts from external sources.
-It is too naive to think that this project alone will change much.
 
-## questions
+## Questions
 
+- have CVS users never missed the `cvs import` command in later VCS?
+- have VCS developers considered `import`?
 - are orphan branches fundamental to vendor branch creation?
 - should import scripts use vendor branches?
-- should import scripts be abe to import at any point in a project lifecyle, rather than only at startup?
+- should import scripts be able to import at any point in a project lifecyle, rather than only at startup?
+- could vendor branching be positioned as a relatively neglected form of software reuse and evolution management?
 
-## still to do
+## Still to do
 
 - CVS design/implementation
 - how to deal with
@@ -127,6 +138,7 @@ It is too naive to think that this project alone will change much.
 	- other types of artefacts
 - study how different scripts try to bride the VB gap, whay and how they try to solve:
 	- how `git subtree` works
+		- changes 2.25.1..2.98
 		- https://apenwarr.ca/log/20090430-a-new-alternative-to-git-submodules-git-subtree
 		- https://github.com/git/git/blob/master/contrib/subtree/git-subtree.adoc
 		- https://david.rothlis.net/vendor-branch/
@@ -142,6 +154,11 @@ It is too naive to think that this project alone will change much.
 		- can the `subdir` option deal with large vendors?
 		- maybe too complicated?
 		- **but... it looks orphaned. a typical (and ironic) issue**
+	- many more
+		- https://github.com/cristibalan/braid
+		- https://github.com/tim-janik/git-vendor-replay
+		- https://github.com/carvel-dev/vendir
+		- https://github.com/kovetskiy/manul
 	- https://gitslave.sourceforge.net/
 	- https://danielcestari.com/git-external/
 	- https://github.com/polka-dot-cat/clowder

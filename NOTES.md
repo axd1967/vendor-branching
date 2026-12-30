@@ -49,7 +49,7 @@ Suggested vendor contribution branch naming:
 ## about the VENDOR file
 
 - every vendor needs a vendor file; "one-file" vendor artefacts might need a separate treatment if an idividual vendor directory is overkill.
-- The VENDOR file should also list the history of vendor drops because VCS history might not be available (eg when publishing as tarfile).
+- The VENDOR file should also list the history of vendor drops because VCS history might not be available (eg when publishing as tarfile; or when a vendor also uses vendor branching: vendor branches are probably not always available, but the presence of vendor files is helpful).
 - Add and commit a ``VENDOR.md`` file to the merged vendor directory (NOT the original vendor directory) that contains relevant **metadata**
 	- consider including the keyword "VENDOR" somewhere so that it can also be grepped if needed
 	- add instructions to help finding back the source

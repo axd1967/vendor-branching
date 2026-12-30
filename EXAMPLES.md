@@ -24,6 +24,13 @@ Projects that identified the vendor branch issue and chose to delegate vendoring
 
 These still copy-paste or clone etc but the artefacts are not stored in the repo.
 
+## problematic?
+
+Vendor projects where downstream users should most probably use vendor branching rather than simply copy-pasting:
+
+- https://github.com/r-lyeh/single_file_libs
+- https://github.com/nalgeon/zero
+
 ## bad/copy-pasta
 
 Note that these and following examples are likely "lost causes"... Because it is not easy to change a project once a direction has been chosen.

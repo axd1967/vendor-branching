@@ -213,5 +213,3 @@ In https://gcc.gnu.org/git.html?#distrobranches, vendors are assigned a branch *
 - https://reproducible-builds.org/
 - https://medium.com/@larsxschneider/talk-dont-fork-743a1253b8d
 
-- could vendor branching be positioned as a relatively neglected form of software reuse and evolution management?
-
