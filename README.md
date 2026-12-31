@@ -1,4 +1,4 @@
-# Vendor branching : importing external artefacts in a smarter way than only via copy-pasta
+# Vendor branching : a lost art of importing external artefacts?
 
 The GitHub Pages mode is easier to read: https://axd1967.github.io/vendor-branching/  
 
@@ -18,7 +18,7 @@ And an interactive one: https://nesbitt.io/xkcd-2347/
 This is not a normal software project. You won't find scripts to solve your problem. This project tries to 
 
 - *explain* the vendor branch pattern
-- *demonstrate* and *implement* vendor branches (have a look at the branches in the [sibling projects](FORKING.md))
+- *demonstrate* and *implement* vendor branches (have a look at the branches in the [sibling projects](FORKING.md) as well as in the "linalg" example lower)
 - if you really want to see some code, search in the sibling projects
 - this project also [explores the possibility](systems/SUPPORT.md) to include vendor branching in every VCS
 
@@ -37,7 +37,6 @@ Let's say I discovered [single_file_libs](https://github.com/r-lyeh/single_file_
 I will simulate an import (of linalg v2.1) and a vendor drop (of v2.2).
 
 ## 1. create vendor structure
-
 
 Start by recording the vendor metadata in the vendor file.
 
@@ -67,7 +66,7 @@ A **vendor drop** is an *initial or subsequent* import of vendor artefacts.
 - We must update the needed vendor version ($V_REF) in the  [VENDOR file](https://github.com/vendor-branching/my-linalg/blob/master/vendor/sgorten/linalg/VENDOR.md).
 
 ```
-git switch master		# never touch anything in the vendor branch!
+git switch master		# or a task branch. never touch anything in the vendor branch!
 nano $V_VENDOR_FILE		# here, update V_REF to define which version must be imported
 git commit
 

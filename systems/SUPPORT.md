@@ -1,8 +1,8 @@
 # Support by SCM: the "VB gap"
 
-This page (WIP) explores the idea of incorporating VB support in all VCS.
+This page **(WIP)** explores the idea of incorporating VB support in all VCS.
 
-## vendor branching is a recurring need
+## Vendor branching is a recurring need
 
 Here are several examples where s a blunt copy-pasta is tempting because of the small size/amount of vendor artefacts: 
 
@@ -28,7 +28,10 @@ Manually running vendor branching is not trivial; it demands focus to run all th
 
 ### 1. CVS
 
-CVS had vendor branching as an explicit requirement in order to help Prisma track vendor drops. This quite interesting [paper](https://docs-archive.freebsd.org/44doc/psd/28.cvs/paper.pdf) discusses the use case extensively.
+Prisme developed CVS with vendor branching as an explicit requirement. This quite interesting [paper](https://docs-archive.freebsd.org/44doc/psd/28.cvs/paper.pdf) discusses the use case extensively.
+> This tool also addresses the increasing need for tracking third-party vendor source distributions while trying to maintain local modifications to earlier releases.
+
+CVS even touches the concept of "dual derivations of files", "dual-derived files": having to deal with two vebdors (SunOS and BSD).
 
 CVS is the only VCS I'm aware of that explicitly deals with vendor branching (via its [import](https://www.gnu.org/software/trans-coord/manual/cvs/html_node/import.html#import) command). 
 
@@ -82,18 +85,18 @@ fossil open ../project.fossil HASH-OF-INITIAL-EMPTY-CHECKIN
 
 - Fossil itselve has to deal with [VB](https://fossil-scm.org/forum/forumpost/bcb05fd5f6d471c4), as it depends on [SQLite](https://sqlite.org/src/dir) (which is also [part](https://fossil-scm.org/home/finfo?name=extsrc/sqlite3.c) of Fossil's sourcecode). I dn't know (yet) how exactly both are playing together; the advantage is that both are maintained by the same team.
 - SQLite is also copy-pasted ("mirrored", but not identical) to https://github.com/sqlite/sqlite . VB might help.
-- https://fossil-scm.org/home/doc/trunk/www/childprojects.wiki
+- [Child projects](https://fossil-scm.org/home/doc/trunk/www/childprojects.wiki) could be related to a limited form of vendor branching.
 
 More links
 
+- [possibility of creating an empty branch](https://fossil-scm.org/forum/forumpost/1ac1eb001010ea68)
 - https://fossil-scm.org/forum/forumpost/82b4e73732
-- https://fossil-scm.org/forum/forumpost/ea0647806364f000 (although this deals with "read-only" artefacts)
-- https://fossil-scm.org/forum/forumpost/0ef46fe198e15485
-- https://fossil-scm.org/forum/forumpost/1ac1eb001010ea68
+- [3rd party code?](https://fossil-scm.org/forum/forumpost/ea0647806364f000) (although this deals with "read-only" artefacts)
+- [best way to branch and merge from git into fossil?](https://fossil-scm.org/forum/forumpost/0ef46fe198e15485)
 
 ### 5. Other VCS
 
-- Mercurial might have support for it:
+- Mercurial might have sibling support for it:
 	- https://wiki.mercurial-scm.org/subrepos
 	- https://wiki.mercurial-scm.org/ForestExtension
 	- https://mercurial.aragost.com/kick-start/en/subrepositories/
@@ -102,7 +105,7 @@ More links
 
 ### 6. and beyond
 
-Many libraries have been written to bridge the VB gap. Source forges offer countless alternatives to manage vendor branching. This is maybe an indication that VCS should offer vendor branching as a built-in tool, as copying from outside sources (whether sibling, alien or other) is a common technique.
+Many libraries have been written to bridge the VB gap. Source forges offer countless alternatives to manage vendor branching. This is an indication that VCS should offer vendor branching as a built-in tool, as copying from outside sources (whether sibling, alien or other) is a common technique.
 And much effort is still being spent in forums, trying to explain the concept.
 
 ## Support by any VCS
@@ -116,9 +119,23 @@ This is not the same as the initial import/conversion procedures that various VC
 
 Note that remote branches are in fact vendor branches.
 
+## A proposed workflow
+
+WIP
+
+Strictly speaking, every VCS already has the tools to support vendor branching, as it is no more than tracking vendor code in a separate, pristine branch that is kept up-to-date wth vendor releases.
+
+The CVS approach to start off a clone of the vendor (using the vendor's VCS), then import from there.
+
+The import could then detect whether this is 
+
+- a sibling (and thus re-use SHA information such as done by `git subtree`)
+- an alien import
+- other (an exploded tarball)
+
 ## Workaround/alternative
 
-VCS user guides should dedicate a chapter on ways to import artefacts from external sources.
+Following the SVN example, VCS user manuals/guides should **at least** dedicate a section on the ways to import artefacts from external sources.
 
 ## Questions
 
