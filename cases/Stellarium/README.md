@@ -28,7 +28,7 @@ All URLs below link to the `master` version, which - ideally - may have dealt wi
 
 There are lots of artefacts that (still, and more and more) get copy-pasted in Stellarium without the maintainers understanding the concept and its consequences.
 
-Prior note: the [CREDITS](https://github.com/Stellarium/stellarium/blob/master/CREDITS.md) do list copied artefacts
+**Prior note: the [CREDITS](https://github.com/Stellarium/stellarium/blob/master/CREDITS.md) do list copied artefacts.** This can be considered a primitive kind of vendor file.
 
 Many source code comments also refer to countless pages that have disappeared. Just one example: [this comment](https://github.com/Stellarium/stellarium/blob/f5d37231dc87ca5e88d3bdb7e51fe5ab9797e544/src/core/StelUtils.cpp#L2767-L2771). http://astro.ukho.gov.uk/nao/lvm/Table-S15.2020.txt is dead or moved, so if these values ever change (the code refers to 2016 and 202), we will not know.
 
