@@ -26,30 +26,21 @@ All URLs below link to the `master` version, which - ideally - may have dealt wi
 
 ### Examples:
 
-Here are several existing artefacts that (still, and more and more) get copy-pasted in Stellarium without the maintainers understanding the concept and its consequences.
+There are lots of artefacts that (still, and more and more) get copy-pasted in Stellarium without the maintainers understanding the concept and its consequences.
 
-Many source code comments also refer to countless pages that have disappeared, such as http://astro.ukho.gov.uk/nao/lvm/Table-S15.2020.txt. So if these values change, we will not know.
+Prior note: the [CREDITS](https://github.com/Stellarium/stellarium/blob/master/CREDITS.md) do list copied artefacts
 
-- referring to external libraries is wrong
-	- in src/core/modules/AtmosphereShowMySky.cpp: "// ShowMySky library API is documented online at https://10110111.github.io/CalcMySky/showmysky-api.html" -> this should be taken in a vendor branch instead.
-- other plugins
-	- plate solver: http://nova.astrometry.net/
-	- nebula textures: https://nova.astrometry.net
-	- solar system editor
-	- GRS data?
-- the [CREDITS](https://github.com/Stellarium/stellarium/blob/master/CREDITS.md) do list copied artefacts
-- the [Washington Double Star Catalog](https://www.astro.gsu.edu/wds/)
-	- updated in issue [#425](https://github.com/Stellarium/stellarium/issues/425) / [PR #5151](https://github.com/Stellarium/stellarium/pull/5151)
-	- gets copy-pasted
-	- without metadata
-	- transformation scripts are hopefully found in the [separate data repository](https://github.com/Stellarium/stellarium-data/tree/master/WDS) but the link is not mentioned
-- more in https://github.com/Stellarium/stellarium-data/, examples:
-	- geonames data [Stellarium data repository](https://github.com/Stellarium/stellarium-data/tags)
+Many source code comments also refer to countless pages that have disappeared. Just one example: [this comment](https://github.com/Stellarium/stellarium/blob/f5d37231dc87ca5e88d3bdb7e51fe5ab9797e544/src/core/StelUtils.cpp#L2767-L2771). http://astro.ukho.gov.uk/nao/lvm/Table-S15.2020.txt is dead or moved, so if these values ever change (the code refers to 2016 and 202), we will not know.
+
+- the Stellarium data repository](https://github.com/Stellarium/stellarium-data) contains lots of copied data
+	- the [Washington Double Star Catalog](https://www.astro.gsu.edu/wds/)
+		- transformation scripts are hopefully found in the [separate data repository](https://github.com/Stellarium/stellarium-data/tree/master/WDS) but the link is not mentioned
+	- [geonames data](https://github.com/Stellarium/stellarium-data/tree/master/geonames)
 		- copy pasta from https://www.geonames.org/recent-changes.html ("recent changes"?)
 	- https://github.com/Stellarium/stellarium-data/tree/master/hipster/ext_src
-		- [std_image.h has version 2.15 dating 2017](https://github.com/Stellarium/stellarium-data/blob/master/hipster/ext_src/stb/stb_image.h), vendor is at [version 2.34 dating 2026-11](https://github.com/nothings/stb/blob/master/stb_image.h)
+		- [std_image.h has version 2.15 dating 2017](https://github.com/Stellarium/stellarium-data/blob/master/hipster/ext_src/stb/stb_image.h), vendor meanwhile is at [version 2.34 dating 2026-11](https://github.com/nothings/stb/blob/master/stb_image.h)
 - more to be confirmed: data from https://stellarium.org:
-	- https://stellarium.org/json/MeteorShowers.json (copy of imo.net)
+	- https://stellarium.org/json/MeteorShowers.json (copy from imo.net)
 	- https://www.stellarium.org/json/exoplanets.json
 	- https://stellarium.org/json/novae.json
 	- https://stellarium.org/json/pulsars.json
@@ -59,6 +50,13 @@ Many source code comments also refer to countless pages that have disappeared, s
 	- data.stellarium.org/surveys/dss
 	- https://data.stellarium.org/surveys/hipslist
 	- TOAST data
+- referring to external libraries is wrong
+	- in src/core/modules/AtmosphereShowMySky.cpp: *"// ShowMySky library API is documented online at https://10110111.github.io/CalcMySky/showmysky-api.html"* -> this should be moved to a vendor branch instead.
+- code in other plugins
+	- plate solver: http://nova.astrometry.net/
+	- nebula textures: https://nova.astrometry.net
+	- solar system editor
+	- GRS data?
 - various libraries under [src/external](https://github.com/Stellarium/stellarium/tree/master/src/external)
 	- note: [src/external/qtcompress/qzip.cpp](https://github.com/Stellarium/stellarium/tree/master/src/external/qtcompress/qzip.cpp) is a copy from QtGui 2013 and which has itself (sic) been modified
 <!-- FIXME 
