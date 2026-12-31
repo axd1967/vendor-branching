@@ -135,7 +135,7 @@ The import could then detect whether this is
 
 ## Workaround/alternative
 
-Following the SVN example, VCS user manuals/guides should **at least** dedicate a section on the ways to import artefacts from external sources.
+Following the SVN example, VCS user manuals/guides should **at least** dedicate a section on the ways to import artefacts from external sources. This must include how to create and use the vendor file.
 
 ## Questions
 
