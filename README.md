@@ -1,6 +1,6 @@
 # Vendor branching : a lost art of importing external artefacts?
 
-The GitHub Pages mode is easier to read: https://axd1967.github.io/vendor-branching/  
+This project is easier to read via its [The GitHub Pages mode](https://axd1967.github.io/vendor-branching/).
 
 Author: [alex](https://axd1967.github.io/)
 
